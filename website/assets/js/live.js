@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Live content: loads what the admin saved in Supabase and updates the page.
+   - Office info, About Us fields, theme colors/fonts/logo, tax figures, tax law posts.
+   - If Supabase is not configured or unreachable, the built-in page content stays.
+   - Read-only: uses the public (publishable) key; security rules allow reading only.
+   ========================================================================== */
+(function () {
+  "use strict";
+  var CFG = window.MTS_CONFIG || {};
+  var CONFIGURED = CFG.supabaseUrl && CFG.supabaseKey && CFG.supabaseUrl.indexOf("[") === -1 && CFG.supabaseKey.indexOf("[") === -1;
+  var CACHE_KEY = "mts_live_v1";
+  var CATEGORY = { federal: "Federal (IRS)", virginia: "Virginia", business: "Small Business", nonprofit: "Nonprofit" };
+
+  function get(obj, path) {
+    return path.split(".").reduce(function (o, k) { return o && o[k] != null ? o[k] : undefined; }, obj);
+  }
+  function digits(s) { return String(s || "").replace(/\D/g, ""); }
+  function fmtDate(iso) {
+    var p = String(iso || "").slice(0, 10).split("-");
+    if (p.length !== 3) return String(iso || "");
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  }
+  function safeUrl(u) { return /^https:\/\//i.test(String(u || "")) ? String(u) : ""; }
+  function hex(c) { return /^#[0-9a-f]{6}$/i.test(String(c || "")) ? String(c) : ""; }
+  function shade(c, amt) { // amt < 0 darker, > 0 lighter
+    var n = parseInt(c.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    function f(x) { return Math.max(0, Math.min(255, Math.round(amt < 0 ? x * (1 + amt) : x + (255 - x) * amt))); }
+    return "#" + [f(r), f(g), f(b)].map(function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+  }
+  var FONTS = ["Inter", "Source Serif 4", "Merriweather", "Lora", "Playfair Display", "Roboto", "Open Sans", "Lato", "Montserrat", "Poppins", "Nunito Sans", "Libre Baskerville"];
+  var SERIF = ["Source Serif 4", "Merriweather", "Lora", "Playfair Display", "Libre Baskerville"];
+
+  /* ---------- apply content ---------- */
+  function applyContent(c) {
+    // text fields
+    document.querySelectorAll("[data-bind]").forEach(function (el) {
+      var v = get(c, el.getAttribute("data-bind"));
+      if (typeof v === "string" && v.trim() !== "") {
+        el.textContent = v;
+        el.classList.remove("ph");
+      }
+    });
+    document.querySelectorAll("[data-bind-tel]").forEach(function (el) {
+      var d = digits(get(c, el.getAttribute("data-bind-tel")));
+      if (d.length === 10) d = "1" + d;
+      if (d.length >= 11) el.setAttribute("href", "tel:+" + d);
+    });
+    document.querySelectorAll("[data-bind-mail]").forEach(function (el) {
+      var m = String(get(c, el.getAttribute("data-bind-mail")) || "");
+      if (/^[^\s@<>"?&#%]+@[^\s@<>"?&#%]+\.[^\s@<>"?&#%]+$/.test(m)) {
+        var q = (el.getAttribute("href") || "").split("?")[1];
+        el.setAttribute("href", "mailto:" + m + (q ? "?" + q : ""));
+      }
+    });
+    var logo = safeUrl(get(c, "theme.logo_url"));
+    if (logo) document.querySelectorAll("[data-bind-src]").forEach(function (el) { el.setAttribute("src", logo); });
+    applyTheme(c.theme || {});
+    if (c.tax_figures && c.tax_figures.sections && typeof window.renderTaxFigures === "function") {
+      window.TAX_UPDATES = c.tax_figures;
+      window.renderTaxFigures(c.tax_figures);
+    }
+  }
+
+  function applyTheme(t) {
+    var root = document.documentElement.style;
+    var p = hex(t.primary), a = hex(t.accent), bg = hex(t.background_alt);
+    if (p) {
+      root.setProperty("--navy-800", p);
+      root.setProperty("--navy-900", shade(p, -0.3));
+      root.setProperty("--navy-700", shade(p, 0.15));
+      root.setProperty("--navy-100", shade(p, 0.9));
+    }
+    if (a) {
+      root.setProperty("--emerald-700", a);
+      root.setProperty("--emerald-800", shade(a, -0.2));
+      root.setProperty("--emerald-50", shade(a, 0.93));
+      root.setProperty("--emerald-100", shade(a, 0.82));
+    }
+    if (bg) root.setProperty("--cream", bg);
+    var fh = FONTS.indexOf(t.font_heading) !== -1 ? t.font_heading : "";
+    var fb = FONTS.indexOf(t.font_body) !== -1 ? t.font_body : "";
+    var load = [fh, fb].filter(function (f) { return f && f !== "Inter" && f !== "Source Serif 4"; });
+    if (load.length && !document.getElementById("live-fonts")) {
+      var l = document.createElement("link");
+      l.id = "live-fonts"; l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?" + load.map(function (f) { return "family=" + f.replace(/ /g, "+") + ":wght@400;600;700"; }).join("&") + "&display=swap";
+      document.head.appendChild(l);
+    }
+    if (fh) root.setProperty("--font-head", '"' + fh + '", ' + (SERIF.indexOf(fh) !== -1 ? "Georgia, serif" : "system-ui, sans-serif"));
+    if (fb) root.setProperty("--font-body", '"' + fb + '", ' + (SERIF.indexOf(fb) !== -1 ? "Georgia, serif" : "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"));
+  }
+
+  /* ---------- tax law posts ---------- */
+  function postCard(p, withBody) {
+    var art = document.createElement("article");
+    art.className = "card article-card";
+    art.setAttribute("data-category", p.category || "federal");
+    art.id = "post-" + p.id;
+    var meta = document.createElement("div"); meta.className = "meta";
+    var tag = document.createElement("span"); tag.className = "tag"; tag.textContent = CATEGORY[p.category] || "Update";
+    var time = document.createElement("time"); time.setAttribute("datetime", p.published_on || ""); time.textContent = fmtDate(p.published_on);
+    meta.appendChild(tag); meta.appendChild(time);
+    if (p.tax_year) { var ty = document.createElement("span"); ty.textContent = "Tax year " + p.tax_year; meta.appendChild(ty); }
+    var h = document.createElement("h3"); h.textContent = p.title;
+    art.appendChild(meta); art.appendChild(h);
+    if (p.summary) { var s = document.createElement("p"); s.textContent = p.summary; art.appendChild(s); }
+    if (withBody && p.body) {
+      var det = document.createElement("details");
+      var sum = document.createElement("summary"); sum.textContent = "Read the full update";
+      det.appendChild(sum);
+      String(p.body).split(/\n\s*\n/).forEach(function (para) {
+        if (!para.trim()) return;
+        var pe = document.createElement("p"); pe.textContent = para.trim(); det.appendChild(pe);
+      });
+      art.appendChild(det);
+    } else if (!withBody) {
+      var a = document.createElement("a"); a.className = "card-link";
+      a.setAttribute("href", (document.querySelector("[data-latest-posts]").getAttribute("data-link") || "/tax-laws-update/") + "#post-" + p.id);
+      a.textContent = "Read the update →";
+      art.appendChild(a);
+    }
+    return art;
+  }
+  function applyPosts(posts) {
+    if (!posts || !posts.length) return;
+    var list = document.querySelector("[data-tax-posts]");
+    if (list) {
+      list.textContent = "";
+      posts.forEach(function (p) { list.appendChild(postCard(p, true)); });
+      var wrap = list.closest("[data-tax-posts-section]"); if (wrap) wrap.hidden = false;
+      if (location.hash && location.hash.indexOf("#post-") === 0) {
+        var t = document.getElementById(location.hash.slice(1));
+        if (t) { var d = t.querySelector("details"); if (d) d.open = true; t.scrollIntoView(); }
+      }
+    }
+    var latest = document.querySelector("[data-latest-posts]");
+    if (latest) {
+      latest.textContent = "";
+      posts.slice(0, 3).forEach(function (p) { latest.appendChild(postCard(p, false)); });
+    }
+  }
+
+  /* ---------- load ---------- */
+  function readCache() { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || "null"); } catch (e) { return null; } }
+  function writeCache(v) { try { localStorage.setItem(CACHE_KEY, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+
+  function rest(path) {
+    return fetch(CFG.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/" + path, {
+      headers: { apikey: CFG.supabaseKey, Authorization: "Bearer " + CFG.supabaseKey, Accept: "application/json" }
+    }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  }
+
+  function start() {
+    if (!CONFIGURED) return;
+    var cached = readCache();
+    if (cached) { applyContent(cached.content || {}); applyPosts(cached.posts || []); }
+    Promise.all([
+      rest("site_content?select=key,data"),
+      rest("tax_posts?select=id,title,category,tax_year,summary,body,published_on&published=eq.true&order=published_on.desc,created_at.desc&limit=50")
+    ]).then(function (res) {
+      var content = {};
+      (res[0] || []).forEach(function (row) { content[row.key] = row.data || {}; });
+      applyContent(content);
+      applyPosts(res[1] || []);
+      writeCache({ content: content, posts: res[1] || [] });
+    }).catch(function () { /* keep built-in content */ });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

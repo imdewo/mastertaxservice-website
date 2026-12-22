@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f2a44">
+<title>Admin | Master Tax Service, LLC</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="/assets/css/admin.css">
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/vendor/supabase-js-2.121.0.js" defer></script>
+<script src="/assets/js/admin.js" defer></script>
+</head>
+<body class="adm">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="adm-bar">
+  <div class="adm-bar-inner">
+    <a class="adm-brand" href="/admin/">
+      <img id="adm-logo" src="/assets/img/logo.svg" alt="" width="40" height="40">
+      <span><strong>Master Tax Service</strong><span class="adm-brand-sub">Website Admin</span></span>
+    </a>
+    <div class="adm-bar-right">
+      <span class="adm-today" id="adm-today"></span>
+      <a class="adm-bar-link" href="/" target="_blank" rel="noopener">View website<span class="visually-hidden"> (opens in a new tab)</span></a>
+      <span class="adm-user" id="adm-user" hidden>
+        <span class="adm-user-email" id="adm-user-email"></span>
+        <button type="button" class="btn btn-sm btn-ghost-light" id="btn-signout">Sign out</button>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <!-- Loading -->
+  <section class="adm-screen" id="screen-loading">
+    <p class="adm-loading" role="status">Loading the admin page…</p>
+  </section>
+
+  <!-- Not configured / cannot load -->
+  <section class="adm-screen adm-center" id="screen-config" hidden>
+    <div class="card adm-auth-card">
+      <h1 class="adm-h1">Website admin is not connected yet</h1>
+      <div class="notice notice-warn" id="config-msg">
+        <strong>This site isn't connected to Supabase yet.</strong>
+        <p>The site owner needs to open <code>assets/js/config.js</code> and paste the Supabase <b>Project URL</b> and the <b>publishable (anon) key</b>, then upload the site again. Never paste the secret / service_role key.</p>
+      </div>
+      <p class="muted">Until then, the public website keeps showing its built-in content.</p>
+    </div>
+  </section>
+
+  <!-- Auth -->
+  <section class="adm-screen adm-center" id="screen-auth" hidden>
+    <div class="card adm-auth-card">
+
+      <form class="form" id="form-signin" novalidate>
+        <h1 class="adm-h1">Admin sign in</h1>
+        <p class="muted">Sign in to update the website's tax figures, tax law posts, office details and look.</p>
+        <div class="field">
+          <label for="si-email">Email</label>
+          <input id="si-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="si-pass">Password</label>
+          <input id="si-pass" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+        <p class="adm-switch">
+          <button type="button" class="adm-linkbtn" data-goto="forgot">Forgot password?</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="adm-linkbtn" data-goto="signup">Create an admin account</button>
+        </p>
+      </form>
+
+      <form class="form" id="form-signup" novalidate hidden>
+        <h1 class="adm-h1">Create an admin account</h1>
+        <p class="muted">New accounts must be approved by the site owner before they can make changes.</p>
+        <div class="field">
+          <label for="su-name">Full name</label>
+          <input id="su-name" name="full_name" type="text" autocomplete="name" required maxlength="120">
+        </div>
+        <div class="field">
+          <label for="su-email">Email</label>
+          <input id="su-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="su-pass">Password</label>
+          <input id="su-pass" name="password" type="password" autocomplete="new-password" required minlength="10" aria-describedby="su-pass-hint">
+          <p class="hint" id="su-pass-hint">At least 10 characters.</p>
+        </div>
+        <div class="field">
+          <label for="su-pass2">Confirm password</label>
+          <input id="su-pass2" name="password2" type="password" autocomplete="new-password" required>
+        </div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+        <button class="btn btn-primary" type="submit">Create account</button>
+        <p class="adm-switch"><button type="button" class="adm-linkbtn" data-goto="signin">Already have an account? Sign in</button></p>
+      </form>
+
+      <form class="form" id="form-forgot" novalidate hidden>
+        <h1 class="adm-h1">Reset your password</h1>
+        <p class="muted">Enter your account email. We'll send you a link to set a new password.</p>
+        <div class="field">
+          <label for="fp-email">Email</label>
+          <input id="fp-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+        <button class="btn btn-primary" type="submit">Send reset link</button>
+        <p class="adm-switch"><button type="button" class="adm-linkbtn" data-goto="signin">Back to sign in</button></p>
+      </form>
+
+      <form class="form" id="form-newpass" novalidate hidden>
+        <h1 class="adm-h1">Set a new password</h1>
+        <div class="field">
+          <label for="np-pass">New password</label>
+          <input id="np-pass" name="password" type="password" autocomplete="new-password" required minlength="10" aria-describedby="np-pass-hint">
+          <p class="hint" id="np-pass-hint">At least 10 characters.</p>
+        </div>
+        <div class="field">
+          <label for="np-pass2">Confirm new password</label>
+          <input id="np-pass2" name="password2" type="password" autocomplete="new-password" required>
+        </div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+        <button class="btn btn-primary" type="submit">Save new password</button>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- Waiting for approval -->
+  <section class="adm-screen adm-center" id="screen-pending" hidden>
+    <div class="card adm-auth-card">
+      <h1 class="adm-h1">Your account is waiting for approval</h1>
+      <p>Your account is waiting for approval by the site owner. Once approved, sign in again to manage the website.</p>
+      <p class="muted">Signed in as <strong id="pending-email"></strong></p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-outline" id="btn-recheck">Check again</button>
+        <button type="button" class="btn btn-navy" id="btn-signout-pending">Sign out</button>
+      </div>
+      <div class="form-status" id="pending-status" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section class="adm-screen" id="screen-dash" hidden>
+    <div class="adm-layout">
+      <nav class="adm-nav" aria-label="Admin sections">
+        <ul>
+          <li><button type="button" data-tab="figures">Tax figures</button></li>
+          <li><button type="button" data-tab="posts">Tax law posts</button></li>
+          <li><button type="button" data-tab="office">Office &amp; contact</button></li>
+          <li><button type="button" data-tab="about">About Us</button></li>
+          <li><button type="button" data-tab="theme">Look &amp; logo</button></li>
+          <li><button type="button" data-tab="admins">Admins</button></li>
+          <li><button type="button" data-tab="history">History</button></li>
+        </ul>
+      </nav>
+
+      <div class="adm-content">
+
+        <!-- 1. Tax figures -->
+        <section class="adm-panel" id="panel-figures" aria-labelledby="h-figures" hidden>
+          <div class="adm-panel-head">
+            <h1 class="adm-h1" id="h-figures">Tax figures</h1>
+            <p class="muted">The tables on the Tax Laws Update page. Each column is one tax year (for example "For tax year 2026" / "Tax season 2027").</p>
+          </div>
+          <div id="figures-editor"><p class="muted">Loading…</p></div>
+          <div class="adm-savebar">
+            <button type="button" class="btn btn-primary" id="save-figures" disabled>Save tax figures</button>
+            <span class="adm-savemeta" id="meta-figures"></span>
+          </div>
+        </section>
+
+        <!-- 2. Tax law posts -->
+        <section class="adm-panel" id="panel-posts" aria-labelledby="h-posts" hidden>
+          <div id="posts-list-view">
+            <div class="adm-panel-head adm-head-row">
+              <div>
+                <h1 class="adm-h1" id="h-posts">Tax law posts</h1>
+                <p class="muted">News about new IRS and Virginia tax laws. Only posts marked Published appear on the website.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-new-post">New post</button>
+            </div>
+            <div id="posts-list"><p class="muted">Loading…</p></div>
+          </div>
+
+          <form class="form adm-card-form" id="post-form" novalidate hidden>
+            <h1 class="adm-h1" id="post-form-title" tabindex="-1">New post</h1>
+            <div class="field">
+              <label for="pf-title">Title</label>
+              <input id="pf-title" name="title" type="text" required maxlength="200">
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="pf-category">Category</label>
+                <select id="pf-category" name="category">
+                  <option value="federal">Federal (IRS)</option>
+                  <option value="virginia">Virginia</option>
+                  <option value="business">Small Business</option>
+                  <option value="nonprofit">Nonprofit</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pf-year">Tax year</label>
+                <input id="pf-year" name="tax_year" type="text" maxlength="20" placeholder="2026" aria-describedby="pf-year-hint">
+                <p class="hint" id="pf-year-hint">For example "2026".</p>
+              </div>
+            </div>
+            <div class="field adm-field-narrow">
+              <label for="pf-date">Date</label>
+              <input id="pf-date" name="published_on" type="date" required>
+            </div>
+            <div class="field">
+              <label for="pf-summary">Summary</label>
+              <textarea id="pf-summary" name="summary" maxlength="600" rows="3" aria-describedby="pf-summary-count"></textarea>
+              <p class="hint" id="pf-summary-count" aria-live="polite">0 / 600 characters</p>
+            </div>
+            <div class="field">
+              <label for="pf-body">Full text</label>
+              <textarea id="pf-body" name="body" maxlength="20000" rows="12" aria-describedby="pf-body-hint"></textarea>
+              <p class="hint" id="pf-body-hint">Plain text. Leave a blank line to start a new paragraph. <span id="pf-body-count">0 / 20000</span></p>
+            </div>
+            <label class="checkbox"><input type="checkbox" id="pf-published" name="published"> <span><strong>Published</strong> (show this post on the website)</span></label>
+            <div class="form-status" role="status" aria-live="polite"></div>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit">Save post</button>
+              <button class="btn btn-outline" type="button" id="post-cancel">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 3. Office & contact -->
+        <section class="adm-panel" id="panel-office" aria-labelledby="h-office" hidden>
+          <div class="adm-panel-head">
+            <h1 class="adm-h1" id="h-office">Office &amp; contact</h1>
+            <p class="muted">Address, phone numbers, email and hours shown across the website.</p>
+          </div>
+          <form class="form adm-card-form" id="form-office" novalidate>
+            <div class="field"><label for="of-business_name">Business name</label><input id="of-business_name" name="business_name" type="text" maxlength="120"></div>
+            <div class="form-row">
+              <div class="field"><label for="of-street">Street address</label><input id="of-street" name="street" type="text" maxlength="160"></div>
+              <div class="field"><label for="of-city_state_zip">City, state, ZIP</label><input id="of-city_state_zip" name="city_state_zip" type="text" maxlength="120"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="of-phone_office">Office phone</label><input id="of-phone_office" name="phone_office" type="tel" maxlength="40"><p class="error-msg" aria-live="polite"></p></div>
+              <div class="field"><label for="of-phone_cell">Cell phone</label><input id="of-phone_cell" name="phone_cell" type="tel" maxlength="40"><p class="error-msg" aria-live="polite"></p></div>
+            </div>
+            <div class="field"><label for="of-email">Email</label><input id="of-email" name="email" type="email" maxlength="160"><p class="error-msg" aria-live="polite"></p></div>
+            <div class="field"><label for="of-hours">Office hours</label><input id="of-hours" name="hours" type="text" maxlength="160" aria-describedby="of-hours-hint"><p class="hint" id="of-hours-hint">One short line, e.g. "Mon–Fri 9am–6pm · Sat 10am–2pm".</p></div>
+            <div class="field"><label for="of-hours_note">Hours note</label><input id="of-hours_note" name="hours_note" type="text" maxlength="240" aria-describedby="of-hours_note-hint"><p class="hint" id="of-hours_note-hint">Optional, e.g. "Extended hours January–April; evenings by appointment".</p></div>
+            <div class="form-status" role="status" aria-live="polite"></div>
+            <div class="adm-savebar">
+              <button class="btn btn-primary" type="submit" disabled>Save office &amp; contact</button>
+              <span class="adm-savemeta"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- 4. About Us -->
+        <section class="adm-panel" id="panel-about" aria-labelledby="h-about" hidden>
+          <div class="adm-panel-head">
+            <h1 class="adm-h1" id="h-about">About Us</h1>
+            <p class="muted">Owner details and the story shown on the About Us page.</p>
+          </div>
+          <form class="form adm-card-form" id="form-about" novalidate>
+            <div class="form-row">
+              <div class="field"><label for="ab-owner_name">Owner name</label><input id="ab-owner_name" name="owner_name" type="text" maxlength="120"></div>
+              <div class="field"><label for="ab-owner_title">Owner title</label><input id="ab-owner_title" name="owner_title" type="text" maxlength="120"></div>
+            </div>
+            <div class="field adm-field-narrow"><label for="ab-year_founded">Year founded</label><input id="ab-year_founded" name="year_founded" type="text" inputmode="numeric" maxlength="4"><p class="error-msg" aria-live="polite"></p></div>
+            <div class="field"><label for="ab-owner_bio">Owner biography</label><textarea id="ab-owner_bio" name="owner_bio" rows="8" maxlength="5000" aria-describedby="ab-owner_bio-hint"></textarea><p class="hint" id="ab-owner_bio-hint">Plain text. Leave a blank line to start a new paragraph.</p></div>
+            <div class="field"><label for="ab-credentials">Credentials</label><textarea id="ab-credentials" name="credentials" rows="3" maxlength="1000" aria-describedby="ab-credentials-hint"></textarea><p class="hint" id="ab-credentials-hint">Only list credentials you actually hold (for example a PTIN or professional designations).</p></div>
+            <div class="form-status" role="status" aria-live="polite"></div>
+            <div class="adm-savebar">
+              <button class="btn btn-primary" type="submit" disabled>Save About Us</button>
+              <span class="adm-savemeta"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- 5. Look & logo -->
+        <section class="adm-panel" id="panel-theme" aria-labelledby="h-theme" hidden>
+          <div class="adm-panel-head">
+            <h1 class="adm-h1" id="h-theme">Look &amp; logo</h1>
+            <p class="muted">Website colors, fonts and logo. The preview shows your choices before you save.</p>
+          </div>
+          <form class="form" id="form-theme" novalidate>
+            <div class="adm-theme-grid">
+              <div class="adm-card-form">
+                <h2 class="adm-h2">Colors</h2>
+                <div class="adm-color-row">
+                  <label for="th-primary">Main color (navy)</label>
+                  <div class="adm-color-inputs">
+                    <input type="color" id="th-primary" data-color="primary" aria-describedby="th-primary-hint">
+                    <input type="text" id="th-primary-hex" data-hex="primary" maxlength="7" aria-label="Main color hex code" spellcheck="false">
+                  </div>
+                  <p class="hint" id="th-primary-hint">Header, headings, dark bands.</p>
+                </div>
+                <div class="adm-color-row">
+                  <label for="th-accent">Accent color (buttons, links)</label>
+                  <div class="adm-color-inputs">
+                    <input type="color" id="th-accent" data-color="accent">
+                    <input type="text" id="th-accent-hex" data-hex="accent" maxlength="7" aria-label="Accent color hex code" spellcheck="false">
+                  </div>
+                </div>
+                <div class="adm-color-row">
+                  <label for="th-background_alt">Soft background (cream bands)</label>
+                  <div class="adm-color-inputs">
+                    <input type="color" id="th-background_alt" data-color="background_alt">
+                    <input type="text" id="th-background_alt-hex" data-hex="background_alt" maxlength="7" aria-label="Soft background hex code" spellcheck="false">
+                  </div>
+                </div>
+                <p class="adm-contrast" id="th-contrast" aria-live="polite"></p>
+
+                <h2 class="adm-h2">Fonts</h2>
+                <div class="field"><label for="th-font_heading">Heading font</label><select id="th-font_heading" name="font_heading"></select></div>
+                <div class="field"><label for="th-font_body">Body text font</label><select id="th-font_body" name="font_body"></select></div>
+
+                <h2 class="adm-h2">Logo</h2>
+                <div class="adm-logo-row">
+                  <div class="adm-logo-preview"><img id="th-logo-img" src="/assets/img/logo.svg" alt="Current logo preview"></div>
+                  <div>
+                    <div class="field">
+                      <label for="th-logo-file">Upload a new logo</label>
+                      <input type="file" id="th-logo-file" accept="image/png,image/jpeg,image/svg+xml,image/webp" aria-describedby="th-logo-hint">
+                      <p class="hint" id="th-logo-hint">PNG, JPG, SVG or WebP, up to 2 MB. A square logo works best.</p>
+                    </div>
+                    <p class="adm-logo-status" id="th-logo-status" role="status" aria-live="polite"></p>
+                    <button type="button" class="btn btn-sm btn-outline" id="th-logo-default">Use default logo</button>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h2 class="adm-h2">Preview</h2>
+                <div class="adm-preview" id="th-preview" aria-label="Theme preview">
+                  <div class="adm-preview-band">
+                    <img id="th-preview-logo" src="/assets/img/logo.svg" alt="" width="36" height="36">
+                    <span class="adm-preview-brand">Master Tax Service</span>
+                  </div>
+                  <div class="adm-preview-body">
+                    <p class="adm-preview-h">Tax preparation you can trust</p>
+                    <p class="adm-preview-p">Over 18 years helping families and small businesses in Herndon and Northern Virginia file accurately and on time.</p>
+                    <p class="adm-preview-p"><span class="adm-preview-link">A sample link</span></p>
+                    <div class="adm-preview-btns">
+                      <span class="adm-preview-btn adm-preview-btn-primary">Primary button</span>
+                      <span class="adm-preview-btn adm-preview-btn-accent">Accent button</span>
+                    </div>
+                  </div>
+                  <div class="adm-preview-alt"><p class="adm-preview-p">Soft background band</p></div>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline mt-2" id="th-reset">Reset to default theme</button>
+              </div>
+            </div>
+            <div class="form-status" role="status" aria-live="polite"></div>
+            <div class="adm-savebar">
+              <button class="btn btn-primary" type="submit" disabled>Save look &amp; logo</button>
+              <span class="adm-savemeta"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- 6. Admins -->
+        <section class="adm-panel" id="panel-admins" aria-labelledby="h-admins" hidden>
+          <div class="adm-panel-head adm-head-row">
+            <div>
+              <h1 class="adm-h1" id="h-admins">Admins</h1>
+              <p class="muted">People who can sign in to this page. New sign-ups wait here until an approved admin approves them.</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-admins-refresh">Refresh</button>
+          </div>
+          <div id="admins-list"><p class="muted">Loading…</p></div>
+        </section>
+
+        <!-- 7. History -->
+        <section class="adm-panel" id="panel-history" aria-labelledby="h-history" hidden>
+          <div class="adm-panel-head adm-head-row">
+            <div>
+              <h1 class="adm-h1" id="h-history">History</h1>
+              <p class="muted">The last 50 edits and deletions. Each row is the version <em>before</em> that change; restore it to undo a mistake.</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-history-refresh">Refresh</button>
+          </div>
+          <div id="history-list"><p class="muted">Loading…</p></div>
+        </section>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="adm-toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
