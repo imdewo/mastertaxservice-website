@@ -9,7 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="../assets/css/styles.css">
+<script src="../assets/js/config.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/live.js" defer></script>
 
 <title>Tax Deadlines, Checklists &amp; FAQ | Master Tax Service, LLC</title>
 <meta name="description" content="Typical tax filing deadlines, document checklists, FAQs and security tips from Master Tax Service, LLC, serving Herndon and Northern Virginia for 18+ years.">
@@ -67,11 +69,12 @@
 <div class="topbar">
   <div class="container">
     <div class="topbar-group">
-      <a href="tel:+17036570344"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>703-657-0344</a>
-      <span class="hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>1020 Elden St, Suite 203, Herndon, VA</span>
+      <a data-bind-tel="office.phone_office" href="tel:+17036570344"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Office <span data-bind="office.phone_office">703-657-0344</span></a>
+      <a data-bind-tel="office.phone_cell" href="tel:+12022880771">Cell <span data-bind="office.phone_cell">202-288-0771</span></a>
+      <span class="hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="office.street">1020 Elden St, Suite 203</span>, Herndon, VA</span>
     </div>
     <div class="topbar-group">
-      <span class="hide-sm">Hours: <span class="ph">[OFFICE_HOURS]</span></span>
+      <span class="hide-sm">Hours: <span class="ph" data-bind="office.hours">[OFFICE_HOURS]</span></span>
       <a href="../our-apps/master-tax-service-app/index.html">Client App &amp; Portal</a>
     </div>
   </div>
@@ -79,7 +82,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="../index.html" aria-label="Master Tax Service, LLC home">
-      <img src="../assets/img/logo.svg" alt="" width="44" height="44">
+      <img data-bind-src="theme.logo_url" src="../assets/img/logo.svg" alt="" width="44" height="44">
       <span class="brand-text"><span class="brand-name">Master Tax Service</span><span class="brand-tag">Herndon, VA · 18+ years</span></span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
@@ -117,7 +120,8 @@
       </ul>
       <div class="drawer-cta">
         <a class="btn btn-primary" href="../about-us/index.html#appointment">Book a Consultation</a>
-        <a class="btn btn-outline" href="tel:+17036570344">Call 703-657-0344</a>
+        <a class="btn btn-outline" data-bind-tel="office.phone_office" href="tel:+17036570344">Call office <span data-bind="office.phone_office">703-657-0344</span></a>
+        <a class="btn btn-outline" data-bind-tel="office.phone_cell" href="tel:+12022880771">Call cell <span data-bind="office.phone_cell">202-288-0771</span></a>
       </div>
     </nav>
     <div class="header-cta">
@@ -286,7 +290,7 @@
 
       <div class="notice notice-secure mt-2">
         <strong>Two easy ways to share your documents</strong>
-        <p>Bring your documents to our office at 1020 Elden St, Suite 203, Herndon, or scan them with your phone camera and send them securely through the <a href="../our-apps/master-tax-service-app/index.html">Master Tax Service app</a>. The app also includes a document checklist you can follow at home.</p>
+        <p>Bring your documents to our office at <span data-bind="office.street">1020 Elden St, Suite 203</span>, Herndon, or scan them with your phone camera and send them securely through the <a href="../our-apps/master-tax-service-app/index.html">Master Tax Service app</a>. The app also includes a document checklist you can follow at home.</p>
       </div>
     </div>
   </section>
@@ -297,13 +301,13 @@
       <div class="section-head">
         <span class="eyebrow">Questions &amp; answers</span>
         <h2 id="faq-title">Frequently Asked Questions</h2>
-        <p>Don't see your question? Call us at <a href="tel:+17036570344">703-657-0344</a>. We are happy to help.</p>
+        <p>Don't see your question? Call us at <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a>. We are happy to help.</p>
       </div>
 
       <div class="faq">
         <details>
           <summary>I am a new client. How do I get started?</summary>
-          <div class="faq-body"><p>Call us at <a href="tel:+17036570344">703-657-0344</a>, <a href="../about-us/index.html#appointment">request an appointment online</a>, or book in the <a href="../our-apps/master-tax-service-app/index.html">Master Tax Service app</a>. We will confirm a time, send you a document checklist, and explain the best way to share your documents securely.</p></div>
+          <div class="faq-body"><p>Call us at <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a>, <a href="../about-us/index.html#appointment">request an appointment online</a>, or book in the <a href="../our-apps/master-tax-service-app/index.html">Master Tax Service app</a>. We will confirm a time, send you a document checklist, and explain the best way to share your documents securely.</p></div>
         </details>
         <details>
           <summary>How long does it take to prepare my return?</summary>
@@ -347,7 +351,7 @@
         </details>
         <details>
           <summary>How do I book an appointment?</summary>
-          <div class="faq-body"><p>Book in the <a href="../our-apps/master-tax-service-app/index.html">Master Tax Service app</a>, call <a href="tel:+17036570344">703-657-0344</a>, or use the <a href="../about-us/index.html#appointment">appointment request form</a>. We offer in-person appointments at our Herndon office and remote appointments.</p></div>
+          <div class="faq-body"><p>Book in the <a href="../our-apps/master-tax-service-app/index.html">Master Tax Service app</a>, call <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a>, or use the <a href="../about-us/index.html#appointment">appointment request form</a>. We offer in-person appointments at our Herndon office and remote appointments.</p></div>
         </details>
       </div>
     </div>
@@ -372,7 +376,7 @@
           <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
           <h3>How to share documents safely</h3>
           <ul class="check-list">
-            <li><strong>In person</strong> at our office: 1020 Elden St, Suite 203, Herndon, VA 20170.</li>
+            <li><strong>In person</strong> at our office: <span data-bind="office.street">1020 Elden St, Suite 203</span>, <span data-bind="office.city_state_zip">Herndon, VA 20170</span>.</li>
             <li><strong>In the app:</strong> use secure scan-and-send in the <a href="../our-apps/master-tax-service-app/index.html">Master Tax Service app</a> to photograph and upload documents.</li>
             <li><strong>Secure links we send you:</strong> our office may send a secure upload or signing link (for example, Dropbox or Adobe Acrobat Sign). Only use links you were expecting from us; if unsure, call to confirm.</li>
             <li>Do not put Social Security numbers, ITINs, EINs or bank numbers in our website forms.</li>
@@ -392,7 +396,7 @@
 
       <div class="notice notice-warn mt-2">
         <strong>Something seem suspicious?</strong>
-        <p>Stop, do not respond or pay, and call us at <a href="tel:+17036570344">703-657-0344</a>. We can help you check whether a letter or call is genuine. You can also look up official guidance on reporting scams and identity theft at <a href="https://www.irs.gov/identity-theft-fraud-scams" target="_blank" rel="noopener">IRS.gov identity theft and scams<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
+        <p>Stop, do not respond or pay, and call us at <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a>. We can help you check whether a letter or call is genuine. You can also look up official guidance on reporting scams and identity theft at <a href="https://www.irs.gov/identity-theft-fraud-scams" target="_blank" rel="noopener">IRS.gov identity theft and scams<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
       </div>
 
       <p class="disclaimer">The information on this page is general information only and is not tax, legal or financial advice. Deadlines and rules can change; verify current deadlines at IRS.gov and tax.virginia.gov. No advisor-client relationship is created until an engagement letter is signed.</p>
@@ -408,7 +412,7 @@
       </div>
       <div class="btn-row">
         <a class="btn btn-light" href="../about-us/index.html#appointment">Request an Appointment</a>
-        <a class="btn btn-ghost-light" href="tel:+17036570344">Call 703-657-0344</a>
+        <a class="btn btn-ghost-light" data-bind-tel="office.phone_office" href="tel:+17036570344">Call <span data-bind="office.phone_office">703-657-0344</span></a>
       </div>
       </div>
     </div>
@@ -418,9 +422,9 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="../index.html" aria-label="Master Tax Service, LLC home"><img src="../assets/img/logo.svg" alt="" width="40" height="40"><span class="brand-name" style="color:#fff">Master Tax Service, LLC</span></a>
+        <a class="brand" href="../index.html" aria-label="Master Tax Service, LLC home"><img data-bind-src="theme.logo_url" src="../assets/img/logo.svg" alt="" width="40" height="40"><span class="brand-name" style="color:#fff">Master Tax Service, LLC</span></a>
         <p class="mt-2">Individual, small business, and nonprofit tax returns for Herndon, Fairfax County, Northern Virginia, and remote clients for over 18 years.</p>
-        <p>1020 Elden St, Suite 203<br>Herndon, VA 20170<br><a href="tel:+17036570344">703-657-0344</a><br><a href="mailto:info@imuleta.com">info@imuleta.com</a></p>
+        <p><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br>Office: <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a><br>Cell: <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a><br><a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a></p>
       </div>
       <div>
         <h2>Services</h2>
@@ -457,6 +461,7 @@
       <ul>
         <li><a href="../privacy-policy/index.html">Privacy Policy</a></li>
         <li><a href="../terms-of-use/index.html">Terms of Use</a></li>
+        <li><a href="../admin/index.html">Staff sign-in</a></li>
       </ul>
     </div>
   </div>

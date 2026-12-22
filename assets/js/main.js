@@ -215,10 +215,10 @@
   const filterBar = document.querySelector("[data-filter-bar]");
   if (filterBar) {
     const buttons = filterBar.querySelectorAll("button[data-filter]");
-    const items = document.querySelectorAll("[data-category]");
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         const f = btn.dataset.filter;
+        const items = document.querySelectorAll("[data-category]");
         buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
         items.forEach(function (it) {
           const cats = (it.dataset.category || "").split(" ");
@@ -228,3 +228,46 @@
     });
   }
 })();
+
+/* ---------- 6. Tax Laws Update: key figures (data in assets/data/tax-updates.js) ---------- */
+window.renderTaxFigures = function (data) {
+  "use strict";
+  if (!data) return;
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmtDate(iso) {
+    var p = String(iso).split("-");
+    if (p.length !== 3) return String(iso);
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  }
+  document.querySelectorAll("[data-tax-updated]").forEach(function (el) {
+    el.textContent = fmtDate(data.lastUpdated);
+    if (el.tagName === "TIME") el.setAttribute("datetime", data.lastUpdated);
+  });
+  var box = document.querySelector("[data-tax-panels]");
+  if (!box || !Array.isArray(data.sections)) return;
+  var years = Array.isArray(data.years) ? data.years : [];
+  var head = '<thead><tr><th scope="col">Item</th>' + years.map(function (y) {
+    return '<th scope="col">' + esc(y.label) + '<small>' + esc(y.sub || "") + '</small></th>';
+  }).join("") + '</tr></thead>';
+  var html = "";
+  data.sections.forEach(function (sec) {
+    html += '<div class="figures-block"><h3>' + esc(sec.title) + '</h3><div class="table-wrap"><table class="figures-table">' + head + '<tbody>';
+    (Array.isArray(sec.rows) ? sec.rows : []).forEach(function (r) {
+      if (!Array.isArray(r)) return;
+      html += '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map(function (v, j) {
+        var y = years[j] || {};
+        return '<td data-label="' + esc((y.label || "") + (y.sub ? " (" + y.sub + ")" : "")) + '"' + (v === "Pending" ? ' class="is-pending"' : '') + '>' + esc(v) + '</td>';
+      }).join("") + '</tr>';
+    });
+    html += '</tbody></table></div></div>';
+  });
+  if (Array.isArray(data.sources) && data.sources.length) {
+    html += '<p class="figures-sources"><strong>Sources:</strong> ' + data.sources.map(function (s) {
+      var u = String((s && s.url) || "").trim();
+      if (!/^https?:\/\//i.test(u)) return esc((s && s.name) || ""); // never render javascript:/data: links
+      return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(s.name || u) + '<span class="visually-hidden"> (opens in a new tab)</span></a>';
+    }).join(" · ") + '</p>';
+  }
+  box.innerHTML = html;
+};
+document.addEventListener("DOMContentLoaded", function () { window.renderTaxFigures(window.TAX_UPDATES); });

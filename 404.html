@@ -9,7 +9,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <link rel="stylesheet" href="/assets/css/styles.css">
+<script src="/assets/js/config.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/live.js" defer></script>
 
 <title>Page Not Found | Master Tax Service, LLC — Herndon, VA</title>
 <meta name="description" content="Sorry, we couldn't find that page. Explore tax preparation, eFiling, our client app, and contact details for Master Tax Service in Herndon, VA.">
@@ -24,11 +26,12 @@
 <div class="topbar">
   <div class="container">
     <div class="topbar-group">
-      <a href="tel:+17036570344"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>703-657-0344</a>
-      <span class="hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>1020 Elden St, Suite 203, Herndon, VA</span>
+      <a data-bind-tel="office.phone_office" href="tel:+17036570344"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Office <span data-bind="office.phone_office">703-657-0344</span></a>
+      <a data-bind-tel="office.phone_cell" href="tel:+12022880771">Cell <span data-bind="office.phone_cell">202-288-0771</span></a>
+      <span class="hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="office.street">1020 Elden St, Suite 203</span>, Herndon, VA</span>
     </div>
     <div class="topbar-group">
-      <span class="hide-sm">Hours: <span class="ph">[OFFICE_HOURS]</span></span>
+      <span class="hide-sm">Hours: <span class="ph" data-bind="office.hours">[OFFICE_HOURS]</span></span>
       <a href="/our-apps/master-tax-service-app/">Client App &amp; Portal</a>
     </div>
   </div>
@@ -36,7 +39,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="/" aria-label="Master Tax Service, LLC home">
-      <img src="/assets/img/logo.svg" alt="" width="44" height="44">
+      <img data-bind-src="theme.logo_url" src="/assets/img/logo.svg" alt="" width="44" height="44">
       <span class="brand-text"><span class="brand-name">Master Tax Service</span><span class="brand-tag">Herndon, VA · 18+ years</span></span>
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
@@ -74,7 +77,8 @@
       </ul>
       <div class="drawer-cta">
         <a class="btn btn-primary" href="/about-us/#appointment">Book a Consultation</a>
-        <a class="btn btn-outline" href="tel:+17036570344">Call 703-657-0344</a>
+        <a class="btn btn-outline" data-bind-tel="office.phone_office" href="tel:+17036570344">Call office <span data-bind="office.phone_office">703-657-0344</span></a>
+        <a class="btn btn-outline" data-bind-tel="office.phone_cell" href="tel:+12022880771">Call cell <span data-bind="office.phone_cell">202-288-0771</span></a>
       </div>
     </nav>
     <div class="header-cta">
@@ -92,7 +96,7 @@
     <p class="lead">The page may have moved, or the link may be out of date. Here are some helpful places to start.</p>
     <div class="btn-row mt-2">
       <a class="btn btn-primary" href="/">Go to the homepage</a>
-      <a class="btn btn-ghost-light" href="tel:+17036570344">Call 703-657-0344</a>
+      <a class="btn btn-ghost-light" data-bind-tel="office.phone_office" href="tel:+17036570344">Call <span data-bind="office.phone_office">703-657-0344</span></a>
     </div>
   </div></section>
 
@@ -132,9 +136,9 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="/" aria-label="Master Tax Service, LLC home"><img src="/assets/img/logo.svg" alt="" width="40" height="40"><span class="brand-name" style="color:#fff">Master Tax Service, LLC</span></a>
+        <a class="brand" href="/" aria-label="Master Tax Service, LLC home"><img data-bind-src="theme.logo_url" src="/assets/img/logo.svg" alt="" width="40" height="40"><span class="brand-name" style="color:#fff">Master Tax Service, LLC</span></a>
         <p class="mt-2">Individual, small business, and nonprofit tax returns for Herndon, Fairfax County, Northern Virginia, and remote clients for over 18 years.</p>
-        <p>1020 Elden St, Suite 203<br>Herndon, VA 20170<br><a href="tel:+17036570344">703-657-0344</a><br><a href="mailto:info@imuleta.com">info@imuleta.com</a></p>
+        <p><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br>Office: <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a><br>Cell: <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a><br><a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a></p>
       </div>
       <div>
         <h2>Services</h2>
@@ -171,6 +175,7 @@
       <ul>
         <li><a href="/privacy-policy/">Privacy Policy</a></li>
         <li><a href="/terms-of-use/">Terms of Use</a></li>
+        <li><a href="/admin/">Staff sign-in</a></li>
       </ul>
     </div>
   </div>

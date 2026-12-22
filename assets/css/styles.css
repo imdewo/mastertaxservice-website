@@ -441,3 +441,38 @@ html { scroll-padding-top: calc(var(--header-h) + 72px); }
 .store-badge.is-soon { background: #334155; cursor: default; }
 .store-badge.is-soon:hover { background: #334155; }
 .store-badge.is-soon em { font-style: normal; font-size: .72rem; color: #a7f3d0; }
+
+/* ---------- Tax figures (Tax Laws Update) ---------- */
+.update-stamp { display: inline-block; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: .3rem .9rem; font-weight: 700; color: #fff; font-size: .95rem; margin: 0 0 1rem; }
+.update-stamp time { color: #6ee7b7; }
+.year-tabs button { display: inline-flex; flex-direction: column; align-items: flex-start; text-align: left; border-radius: 12px; padding: .55rem 1rem; line-height: 1.25; }
+.year-tabs button small { font-weight: 400; font-size: .78rem; opacity: .85; }
+.year-tabs button[aria-selected="true"] { background: var(--navy-800); color: var(--white); border-color: var(--navy-800); }
+.figures-grid { align-items: start; }
+.figures-card { padding: 1.25rem; }
+.figures-card h3 { font-size: 1.1rem; margin-bottom: .7rem; }
+.figures-card .table-wrap { border: 0; }
+.figures-card th[scope="row"] { background: none; font-weight: 600; color: var(--slate-700); width: 55%; }
+.figures-card td { font-weight: 700; color: var(--navy-900); }
+.figures-wide { grid-column: 1 / -1; }
+.figures-wide th[scope="row"] { width: auto; font-weight: 700; color: var(--navy-900); }
+.figures-wide td { font-weight: 400; }
+.figures-sources { font-size: .9rem; color: var(--text-muted); margin-top: 1.2rem; }
+@media (max-width: 600px) {
+  .figures-card th[scope="row"] { width: auto; padding-top: .6rem; }
+  .figures-card td { padding-bottom: .5rem; }
+}
+tr:last-child th { border-bottom: 0; }
+/* Figures v2: one table per topic, one column per tax year */
+.figures-block { margin-bottom: 2rem; }
+.figures-block h3 { font-size: 1.15rem; margin-bottom: .6rem; }
+.figures-table thead th { vertical-align: bottom; }
+.figures-table thead th small { display: block; font-weight: 400; font-size: .8rem; color: var(--slate-600); }
+.figures-table tbody th[scope="row"] { background: none; font-weight: 600; color: var(--slate-700); width: 40%; }
+.figures-table td { font-weight: 700; color: var(--navy-900); white-space: nowrap; }
+.figures-table td.is-pending { font-weight: 400; color: var(--text-muted); font-style: italic; }
+@media (min-width: 901px) { .figures-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; } }
+@media (max-width: 600px) {
+  .figures-table td { white-space: normal; padding-left: 1rem; }
+  .figures-table tbody th[scope="row"] { width: auto; padding-top: .5rem; color: var(--navy-900); }
+}
