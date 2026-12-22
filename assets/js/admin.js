@@ -57,7 +57,7 @@
   var FONTS = ["Inter", "Source Serif 4", "Merriweather", "Lora", "Playfair Display", "Roboto", "Open Sans",
     "Lato", "Montserrat", "Poppins", "Nunito Sans", "Libre Baskerville"];
   var SERIF = ["Source Serif 4", "Merriweather", "Lora", "Playfair Display", "Libre Baskerville"];
-  var DEFAULT_THEME = { primary: "#0f2a44", accent: "#047857", background_alt: "#f7f5f0",
+  var DEFAULT_THEME = { primary: "#0454b6", accent: "#2a7d2e", background_alt: "#f2f6fb",
     font_heading: "Source Serif 4", font_body: "Inter", logo_url: "" };
   // taken from the page so it also works in the --relative (preview / sub-folder) build
   var DEFAULT_LOGO = (document.getElementById("adm-logo") && document.getElementById("adm-logo").getAttribute("src")) || "/assets/img/logo.svg";

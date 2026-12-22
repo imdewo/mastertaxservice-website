@@ -7,7 +7,7 @@ body.adm { background: #f3f5f8; min-height: 100vh; }
 .adm-bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .6rem clamp(1rem, 3vw, 1.75rem); min-height: 64px; }
 .adm-brand { display: flex; align-items: center; gap: .65rem; color: #fff; text-decoration: none; line-height: 1.15; }
 .adm-brand:hover { color: #fff; }
-.adm-brand img { width: 40px; height: 40px; border-radius: 8px; object-fit: contain; background: #fff; }
+.adm-brand img { width: auto; height: 44px; border-radius: 8px; object-fit: contain; background: #fff; padding: 3px 6px; }
 .adm-brand strong { display: block; font-family: var(--font-head); font-size: 1.1rem; }
 .adm-brand-sub { display: block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #9fb3c8; }
 .adm-bar-right { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; font-size: .92rem; }
