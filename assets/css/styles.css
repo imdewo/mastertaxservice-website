@@ -507,3 +507,44 @@ tr:last-child th { border-bottom: 0; }
 .brand { flex: none; }
 .nav-toggle .chev { flex: none; }
 @media (min-width: 1201px) { .nav-link, .nav-toggle { padding: .55rem .5rem; font-size: .93rem; } .brand .brand-mark { height: 38px; } .header-inner { gap: .75rem; } }
+
+/* ==========================================================================
+   v4: calmer look. White pages; logo colors as accents only.
+   Only the home page banner and the footer use solid brand color.
+   ========================================================================== */
+.brand .brand-logo { height: 64px; width: auto; display: block; }
+@media (max-width: 560px) { .brand .brand-logo { height: 48px; } }
+.site-header { border-bottom: 1px solid var(--slate-200); }
+/* Inner page headers: light */
+.page-hero { background: #fff; color: var(--text); border-bottom: 1px solid var(--slate-200); }
+.page-hero h1 { color: var(--navy-800); }
+.page-hero .lead { color: var(--text-muted); }
+.page-hero .eyebrow { color: var(--emerald-700); }
+.page-hero .breadcrumbs li { color: var(--text-muted); }
+.page-hero .breadcrumbs a { color: var(--emerald-700); }
+.page-hero .ph { background: var(--amber-100); color: var(--amber-800); }
+.page-hero .btn-light { background: var(--emerald-700); color: #fff; }
+.page-hero .btn-ghost-light { border-color: var(--navy-800); color: var(--navy-800); }
+.page-hero .btn-ghost-light:hover { background: var(--navy-800); color: #fff; }
+.update-stamp { background: var(--navy-100); border-color: transparent; color: var(--navy-900); }
+.update-stamp time { color: var(--navy-800); }
+/* Former dark bands: light */
+.band-dark { background: var(--cream); color: var(--text); }
+.band-dark h2, .band-dark h3 { color: var(--navy-800); }
+.band-dark .eyebrow { color: var(--emerald-700); }
+.band-dark .section-head p, .band-dark .card p { color: var(--text-muted); }
+.band-dark .card { background: #fff; border-color: var(--slate-200); box-shadow: var(--shadow-sm); }
+.band-dark .card-link { color: var(--emerald-700) !important; }
+.band-dark .btn-light { background: var(--navy-800); color: #fff; }
+.band-dark .btn-light:hover { background: var(--navy-900); color: #fff; }
+.band-dark .btn-ghost-light { border-color: var(--navy-800); color: var(--navy-800); }
+.band-dark .ph { background: var(--amber-100); color: var(--amber-800); }
+/* Call-to-action box: light */
+.cta-band { background: var(--navy-100); color: var(--text); border-bottom: 0; border-left: 5px solid var(--gold); }
+.cta-band h2 { color: var(--navy-800); }
+.cta-band p { color: var(--text-muted); }
+.cta-band .btn-light { background: var(--emerald-700); color: #fff; }
+.cta-band .btn-light:hover { background: var(--emerald-800); color: #fff; }
+.cta-band .btn-ghost-light { border-color: var(--navy-800); color: var(--navy-800); }
+.cta-band .btn-ghost-light:hover { background: var(--navy-800); color: #fff; }
+.steps li::before { box-shadow: none; }
