@@ -663,6 +663,7 @@
     $("#post-form-title").textContent = p ? "Edit post" : "New post";
     f.title.value = p ? p.title : "";
     f.category.value = p ? p.category : "federal";
+    if (!f.category.value) f.category.value = "federal"; // older posts may use a category no longer offered (e.g. Virginia)
     f.tax_year.value = p ? p.tax_year || "" : String(new Date().getFullYear());
     f.published_on.value = p ? p.published_on || todayISO() : todayISO();
     f.summary.value = p ? p.summary || "" : "";
