@@ -213,3 +213,13 @@ td > strong + .adm-badge, .adm-badge + .adm-badge { margin-left: .4rem; }
   color: var(--navy-800); font: 700 .85rem var(--font-body); padding: .35rem .7rem; border-radius: 6px; cursor: pointer; }
 .adm-pw-toggle:hover { background: var(--navy-800); color: #fff; }
 .adm-pw-toggle[hidden] { display: none; }
+
+/* Page text editor */
+.adm-pt-controls .form-row { align-items: end; }
+.adm-pt-ctx { margin: 1.6rem 0 .6rem; font-size: 1.05rem; }
+.adm-pt-item { background: #fff; border: 1px solid var(--slate-200); border-radius: 10px; padding: .75rem .9rem; margin-bottom: .6rem; }
+.adm-pt-item.is-changed { border-color: var(--emerald-700); box-shadow: inset 4px 0 0 var(--emerald-700); }
+.adm-pt-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .35rem; }
+.adm-pt-kind { font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--slate-600); }
+.adm-pt-text { width: 100%; resize: vertical; font: 400 1rem var(--font-body); line-height: 1.5; }
+.adm-pt-orig { margin: .35rem 0 0; }

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="mts-page" content="p/privacy-policy">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0454b6">
@@ -30,11 +31,11 @@
     <div class="topbar-group">
       <a data-bind-tel="office.phone_office" href="tel:+17036570344"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Office <span data-bind="office.phone_office">703-657-0344</span></a>
       <a data-bind-tel="office.phone_cell" href="tel:+12022880771">Cell <span data-bind="office.phone_cell">202-288-0771</span></a>
-      <span class="hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="office.street">1020 Elden St, Suite 203</span>, Herndon, VA</span>
+      <span class="hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="office.street">1020 Elden St, Suite 203</span><span data-text="g#94accd8add">, Herndon, VA</span></span>
     </div>
     <div class="topbar-group">
-      <span class="hide-sm">Hours: <span class="ph" data-bind="office.hours">[OFFICE_HOURS]</span></span>
-      <a href="../our-apps/master-tax-service-app/index.html">Client App &amp; Portal</a>
+      <span class="hide-sm"><span data-text="g#5c0a29f837">Hours:</span> <span class="ph" data-bind="office.hours">[OFFICE_HOURS]</span></span>
+      <a href="../our-apps/master-tax-service-app/index.html" data-text="g#6f7ba23071">Client App &amp; Portal</a>
     </div>
   </div>
 </div>
@@ -44,47 +45,47 @@
       <img class="brand-logo" data-bind-src="theme.logo_url" src="../assets/img/logo.png" alt="Master Tax Service, LLC: Customers’ First Choice!" width="1351" height="649">
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
-      <div class="drawer-head"><strong>Menu</strong><button type="button" class="drawer-close" aria-label="Close menu">Close ✕</button></div>
+      <div class="drawer-head"><strong data-text="g#57f5f5efbc">Menu</strong><button type="button" class="drawer-close" aria-label="Close menu" data-text="g#feb3e25b7f">Close ✕</button></div>
       <ul>
-        <li><a class="nav-link" href="../index.html">Home</a></li>
+        <li><a class="nav-link" href="../index.html" data-text="g#70f8bb9a8a">Home</a></li>
         <li class="has-dropdown">
-          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-services">Our Services <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-services"><span data-text="g#7a772597f4">Our Services</span> <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
           <ul class="dropdown" id="menu-services">
-            <li><a href="../services/tax-preparation/index.html">Tax Preparation<small>Individual 1040, small business &amp; nonprofit returns</small></a></li>
-            <li><a href="../services/efiling/index.html">eFiling with IRS &amp; States<small>Secure electronic filing</small></a></li>
-            <li><a href="../services/tax-consultancy/index.html">Tax Consultancy<small>Planning, entity choice &amp; IRS notices</small></a></li>
-            <li><a href="../services/other-services/index.html">Other Services<small>Bookkeeping, amendments, ITIN/EIN &amp; more</small></a></li>
+            <li><a href="../services/tax-preparation/index.html"><span data-text="g#4ee93017ac">Tax Preparation</span><small data-text="g#1562707595">Individual 1040, small business &amp; nonprofit returns</small></a></li>
+            <li><a href="../services/efiling/index.html"><span data-text="g#4537c9e5e9">eFiling with IRS &amp; States</span><small data-text="g#8906dd8115">Secure electronic filing</small></a></li>
+            <li><a href="../services/tax-consultancy/index.html"><span data-text="g#1f0cf037a3">Tax Consultancy</span><small data-text="g#1ee6af5b0e">Planning, entity choice &amp; IRS notices</small></a></li>
+            <li><a href="../services/other-services/index.html"><span data-text="g#2e1cb49818">Other Services</span><small data-text="g#b620ac83b2">Bookkeeping, amendments, ITIN/EIN &amp; more</small></a></li>
           </ul>
         </li>
-        <li><a class="nav-link" href="../general-information/index.html">General Information</a></li>
-        <li><a class="nav-link" href="../tax-laws-update/index.html">Tax Laws Update</a></li>
+        <li><a class="nav-link" href="../general-information/index.html" data-text="g#c593abd61b">General Information</a></li>
+        <li><a class="nav-link" href="../tax-laws-update/index.html" data-text="g#d770ec8e09">Tax Laws Update</a></li>
         <li class="has-dropdown">
-          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-apps">Our Apps <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-apps"><span data-text="g#caba669f02">Our Apps</span> <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
           <ul class="dropdown" id="menu-apps">
-            <li><a href="../our-apps/index.html">All Apps<small>Overview of our mobile apps</small></a></li>
-            <li><a href="../our-apps/master-tax-service-app/index.html">Master Tax Service App<small>Our virtual office — book, scan, sign</small></a></li>
-            <li><a href="../our-apps/tax-office-platform/index.html">Tax Service Office Platform<small>For tax offices — coming soon</small></a></li>
+            <li><a href="../our-apps/index.html"><span data-text="g#429449aba6">All Apps</span><small data-text="g#b62c325eec">Overview of our mobile apps</small></a></li>
+            <li><a href="../our-apps/master-tax-service-app/index.html"><span data-text="g#307c162eb1">Master Tax Service App</span><small data-text="g#f1d15c44a9">Our virtual office — book, scan, sign</small></a></li>
+            <li><a href="../our-apps/tax-office-platform/index.html"><span data-text="g#7d10c9a5ab">Tax Service Office Platform</span><small data-text="g#d4f54a3fed">For tax offices — coming soon</small></a></li>
           </ul>
         </li>
         <li class="has-dropdown">
-          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-about">About Us <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-about"><span data-text="g#c887b9d3b3">About Us</span> <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
           <ul class="dropdown" id="menu-about">
-            <li><a href="../about-us/index.html">Our Story<small>18+ years serving Herndon, VA</small></a></li>
-            <li><a href="../about-us/index.html#contact">Contact &amp; Office Hours</a></li>
-            <li><a href="../about-us/index.html#directions">Driving Directions &amp; Map</a></li>
-            <li><a href="../about-us/index.html#appointment">Request an Appointment</a></li>
+            <li><a href="../about-us/index.html"><span data-text="g#c8927cf4e8">Our Story</span><small data-text="g#f05d614e51">18+ years serving Herndon, VA</small></a></li>
+            <li><a href="../about-us/index.html#contact" data-text="g#788b61ba45">Contact &amp; Office Hours</a></li>
+            <li><a href="../about-us/index.html#directions" data-text="g#bf83663bf5">Driving Directions &amp; Map</a></li>
+            <li><a href="../about-us/index.html#appointment" data-text="g#6c4a1dd83b">Request an Appointment</a></li>
           </ul>
         </li>
       </ul>
       <div class="drawer-cta">
-        <a class="btn btn-primary" href="../about-us/index.html#appointment">Book a Consultation</a>
+        <a class="btn btn-primary" href="../about-us/index.html#appointment" data-text="g#685ab823b2">Book a Consultation</a>
         <a class="btn btn-outline" data-bind-tel="office.phone_office" href="tel:+17036570344">Call office <span data-bind="office.phone_office">703-657-0344</span></a>
         <a class="btn btn-outline" data-bind-tel="office.phone_cell" href="tel:+12022880771">Call cell <span data-bind="office.phone_cell">202-288-0771</span></a>
       </div>
     </nav>
     <div class="header-cta">
-      <a class="btn btn-primary btn-sm" href="../about-us/index.html#appointment">Book a Consultation</a>
-      <button type="button" class="menu-button" aria-controls="main-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+      <a class="btn btn-primary btn-sm" href="../about-us/index.html#appointment" data-text="g#685ab823b2">Book a Consultation</a>
+      <button type="button" class="menu-button" aria-controls="main-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span data-text="g#57f5f5efbc">Menu</span></button>
     </div>
   </div>
 </header>
@@ -92,79 +93,79 @@
 
 <main id="main">
   <section class="page-hero"><div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Privacy Policy</li></ol></nav>
-    <span class="eyebrow">Legal</span>
-    <h1>Website Privacy Policy</h1>
-    <p class="lead">Effective date: <span class="ph">[EFFECTIVE_DATE]</span></p>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html" data-text="p/privacy-policy#70f8bb9a8a">Home</a></li><li aria-current="page" data-text="p/privacy-policy#9db108ba6b">Privacy Policy</li></ol></nav>
+    <span class="eyebrow" data-text="p/privacy-policy#902c91d94e">Legal</span>
+    <h1 data-text="p/privacy-policy#71ef19c140">Website Privacy Policy</h1>
+    <p class="lead"><span data-text="p/privacy-policy#e727784b75">Effective date:</span> <span class="ph">[EFFECTIVE_DATE]</span></p>
   </div></section>
 
   <section class="section"><div class="container narrow prose">
     <!-- OWNER REVIEW: have these policy reviewed by a qualified professional before launch. -->
 
-    <p>Master Tax Service, LLC ("Master Tax Service," "we," "us" or "our") respects your privacy. This policy explains how we collect, use and protect information when you visit this website. Our mobile apps have their own privacy policies, linked <a href="#apps">below</a>.</p>
+    <p><span data-text="p/privacy-policy#61292d2053">Master Tax Service, LLC ("Master Tax Service," "we," "us" or "our") respects your privacy. This policy explains how we collect, use and protect information when you visit this website. Our mobile apps have their own privacy policies, linked</span> <a href="#apps" data-text="p/privacy-policy#489c7fc833">below</a>.</p>
 
-    <h2>Information we collect</h2>
-    <h3>Information you give us</h3>
-    <p>When you use our contact or appointment request form, we collect the details you choose to enter, such as your name, email address, phone number, preferred contact method, the service you are interested in and your message.</p>
-    <p><strong>Please do not enter Social Security numbers, ITINs, bank account numbers or tax documents in our website forms or regular email.</strong> Our forms do not ask for this information. Use the Master Tax Service app's secure scan-and-send or a secure link from our office instead.</p>
-    <h3>Information collected automatically</h3>
-    <p>Like most websites, our hosting provider automatically records basic technical information in server logs, such as your IP address, browser type, device type, pages visited, referring page and the date and time of your visit. If we use website analytics, it is used to understand how the site is used in aggregate (analytics provider, if any: <span class="ph">[ANALYTICS_PROVIDER]</span>).</p>
-    <h3>Cookies and third-party services</h3>
-    <p>This website does not use advertising cookies. Some pages load content from third parties that may collect information or set cookies under their own privacy policies:</p>
+    <h2 data-text="p/privacy-policy#ca195d50ca">Information we collect</h2>
+    <h3 data-text="p/privacy-policy#67c25b4dfa">Information you give us</h3>
+    <p data-text="p/privacy-policy#a4b5da2e77">When you use our contact or appointment request form, we collect the details you choose to enter, such as your name, email address, phone number, preferred contact method, the service you are interested in and your message.</p>
+    <p><strong data-text="p/privacy-policy#5a37500ba9">Please do not enter Social Security numbers, ITINs, bank account numbers or tax documents in our website forms or regular email.</strong> <span data-text="p/privacy-policy#258884bd75">Our forms do not ask for this information. Use the Master Tax Service app's secure scan-and-send or a secure link from our office instead.</span></p>
+    <h3 data-text="p/privacy-policy#8a91412513">Information collected automatically</h3>
+    <p><span data-text="p/privacy-policy#fc12ecd572">Like most websites, our hosting provider automatically records basic technical information in server logs, such as your IP address, browser type, device type, pages visited, referring page and the date and time of your visit. If we use website analytics, it is used to understand how the site is used in aggregate (analytics provider, if any:</span> <span class="ph">[ANALYTICS_PROVIDER]</span>).</p>
+    <h3 data-text="p/privacy-policy#476f35aa85">Cookies and third-party services</h3>
+    <p data-text="p/privacy-policy#df94fcce5d">This website does not use advertising cookies. Some pages load content from third parties that may collect information or set cookies under their own privacy policies:</p>
     <ul>
-      <li><strong>Google Fonts</strong>, which delivers the typefaces on this site; your browser connects to Google's servers, which receive your IP address.</li>
-      <li><strong>Google Maps</strong>, embedded on our directions page, which may set cookies and collect usage and location-related data under Google's privacy policy.</li>
+      <li><strong data-text="p/privacy-policy#a761434c8c">Google Fonts</strong><span data-text="p/privacy-policy#cd8bd8f907">, which delivers the typefaces on this site; your browser connects to Google's servers, which receive your IP address.</span></li>
+      <li><strong data-text="p/privacy-policy#40cd7fa704">Google Maps</strong><span data-text="p/privacy-policy#8ddfecdcd9">, embedded on our directions page, which may set cookies and collect usage and location-related data under Google's privacy policy.</span></li>
     </ul>
-    <p>You can control or delete cookies through your browser settings.</p>
+    <p data-text="p/privacy-policy#3d03758f44">You can control or delete cookies through your browser settings.</p>
 
-    <h2>How we use information</h2>
+    <h2 data-text="p/privacy-policy#98a72067ee">How we use information</h2>
     <ul>
-      <li>To respond to your questions and appointment requests</li>
-      <li>To provide, maintain and improve this website</li>
-      <li>To keep the website secure and prevent spam and misuse</li>
-      <li>To comply with legal obligations</li>
-    </ul>
-
-    <h2>We do not sell personal information</h2>
-    <p>We do not sell your personal information, and we do not share it for targeted advertising.</p>
-
-    <h2>How we share information</h2>
-    <p>We share information only as needed to run this website and serve you, including with:</p>
-    <ul>
-      <li><strong>Service providers</strong>, such as our website hosting provider and our form-processing service, which handle information on our behalf.</li>
-      <li><strong>Legal and safety purposes</strong>, when required by law, subpoena or court order, or to protect our rights, our clients or others.</li>
+      <li data-text="p/privacy-policy#a70a5fa874">To respond to your questions and appointment requests</li>
+      <li data-text="p/privacy-policy#ae7eb717ed">To provide, maintain and improve this website</li>
+      <li data-text="p/privacy-policy#399b7b5054">To keep the website secure and prevent spam and misuse</li>
+      <li data-text="p/privacy-policy#0c9fbbe4ca">To comply with legal obligations</li>
     </ul>
 
-    <h2>Confidentiality of tax return information</h2>
-    <p>As a tax return preparer, we are subject to federal rules on the use and disclosure of tax return information, including Internal Revenue Code section 7216 and related regulations. We do not use or disclose your tax return information without your consent, except as permitted or required by law. Information you share as a tax client is governed by your engagement with us, in addition to this policy.</p>
+    <h2 data-text="p/privacy-policy#5a4002fb17">We do not sell personal information</h2>
+    <p data-text="p/privacy-policy#49c74fbef1">We do not sell your personal information, and we do not share it for targeted advertising.</p>
 
-    <h2>Data security</h2>
-    <p>We use administrative, technical and physical safeguards designed to protect client information. No website or internet transmission is completely secure, so please use our secure app or secure links for anything sensitive.</p>
-
-    <h2>Data retention</h2>
-    <p>We keep website form submissions only as long as needed to respond to you and for reasonable business records, unless a longer period is required by law. Tax records belonging to clients are kept for the periods required or permitted by law and professional obligations, then securely disposed of.</p>
-
-    <h2>Children's privacy</h2>
-    <p>This website is not directed to children under 13, and we do not knowingly collect personal information from them through this website. If you believe a child has submitted information to us, contact us and we will delete it.</p>
-
-    <h2>Your choices and Virginia privacy rights</h2>
-    <p>You may ask us to access, correct or delete personal information you submitted through this website by contacting us. To the extent the Virginia Consumer Data Protection Act (VCDPA) or other privacy laws apply to us, Virginia residents may have rights to confirm whether we process their personal data, access it, correct it, delete it, obtain a copy, and opt out of certain processing, and to appeal a decision about their request. Some information may need to be kept to meet legal or tax record-keeping obligations.</p>
-
-    <h2 id="apps">Our mobile apps</h2>
-    <p>Our apps are covered by their own privacy policies:</p>
+    <h2 data-text="p/privacy-policy#2ae72056a6">How we share information</h2>
+    <p data-text="p/privacy-policy#1458c409fa">We share information only as needed to run this website and serve you, including with:</p>
     <ul>
-      <li>Master Tax Service client app: <a href="https://imdewo.github.io/mastertaxservice-privacy" target="_blank" rel="noopener">client app privacy policy<span class="visually-hidden">(opens in a new tab)</span></a></li>
-      <li>Tax Service Office Platform: <a href="https://legal.imuleta.com/privacy/" target="_blank" rel="noopener">platform privacy policy<span class="visually-hidden">(opens in a new tab)</span></a></li>
+      <li><strong data-text="p/privacy-policy#705dfc74a0">Service providers</strong><span data-text="p/privacy-policy#58fbf95b78">, such as our website hosting provider and our form-processing service, which handle information on our behalf.</span></li>
+      <li><strong data-text="p/privacy-policy#dc3ad6e510">Legal and safety purposes</strong><span data-text="p/privacy-policy#7427781637">, when required by law, subpoena or court order, or to protect our rights, our clients or others.</span></li>
     </ul>
 
-    <h2>External links</h2>
-    <p>This website links to other sites, such as IRS.gov, the Virginia Department of Taxation, and the App Store and Google Play. We are not responsible for the privacy practices of those sites.</p>
+    <h2 data-text="p/privacy-policy#10a10e873d">Confidentiality of tax return information</h2>
+    <p data-text="p/privacy-policy#eee0137c2f">As a tax return preparer, we are subject to federal rules on the use and disclosure of tax return information, including Internal Revenue Code section 7216 and related regulations. We do not use or disclose your tax return information without your consent, except as permitted or required by law. Information you share as a tax client is governed by your engagement with us, in addition to this policy.</p>
 
-    <h2>Changes to this policy</h2>
-    <p>We may update this policy from time to time. The effective date at the top shows when it was last changed.</p>
+    <h2 data-text="p/privacy-policy#b449d8c73e">Data security</h2>
+    <p data-text="p/privacy-policy#a216a9ad3d">We use administrative, technical and physical safeguards designed to protect client information. No website or internet transmission is completely secure, so please use our secure app or secure links for anything sensitive.</p>
 
-    <h2>Contact us</h2>
-    <p>Master Tax Service, LLC<br><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br>Phone: <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a> (office), <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a> (cell)<br>Email: <a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a> (please do not email sensitive information)</p>
+    <h2 data-text="p/privacy-policy#15cba5e42a">Data retention</h2>
+    <p data-text="p/privacy-policy#b9d6275572">We keep website form submissions only as long as needed to respond to you and for reasonable business records, unless a longer period is required by law. Tax records belonging to clients are kept for the periods required or permitted by law and professional obligations, then securely disposed of.</p>
+
+    <h2 data-text="p/privacy-policy#eb4d03483e">Children's privacy</h2>
+    <p data-text="p/privacy-policy#0c22b3f339">This website is not directed to children under 13, and we do not knowingly collect personal information from them through this website. If you believe a child has submitted information to us, contact us and we will delete it.</p>
+
+    <h2 data-text="p/privacy-policy#2238c77159">Your choices and Virginia privacy rights</h2>
+    <p data-text="p/privacy-policy#0584678719">You may ask us to access, correct or delete personal information you submitted through this website by contacting us. To the extent the Virginia Consumer Data Protection Act (VCDPA) or other privacy laws apply to us, Virginia residents may have rights to confirm whether we process their personal data, access it, correct it, delete it, obtain a copy, and opt out of certain processing, and to appeal a decision about their request. Some information may need to be kept to meet legal or tax record-keeping obligations.</p>
+
+    <h2 id="apps" data-text="p/privacy-policy#b56a8bc085">Our mobile apps</h2>
+    <p data-text="p/privacy-policy#d7a10e31b7">Our apps are covered by their own privacy policies:</p>
+    <ul>
+      <li><span data-text="p/privacy-policy#0b50af48ff">Master Tax Service client app:</span> <a href="https://imdewo.github.io/mastertaxservice-privacy" target="_blank" rel="noopener"><span data-text="p/privacy-policy#44dce96538">client app privacy policy</span><span class="visually-hidden">(opens in a new tab)</span></a></li>
+      <li><span data-text="p/privacy-policy#709ab34f42">Tax Service Office Platform:</span> <a href="https://legal.imuleta.com/privacy/" target="_blank" rel="noopener"><span data-text="p/privacy-policy#f965115b24">platform privacy policy</span><span class="visually-hidden">(opens in a new tab)</span></a></li>
+    </ul>
+
+    <h2 data-text="p/privacy-policy#f92e601eb8">External links</h2>
+    <p data-text="p/privacy-policy#17602b2ed0">This website links to other sites, such as IRS.gov, the Virginia Department of Taxation, and the App Store and Google Play. We are not responsible for the privacy practices of those sites.</p>
+
+    <h2 data-text="p/privacy-policy#615043a551">Changes to this policy</h2>
+    <p data-text="p/privacy-policy#18c9667f98">We may update this policy from time to time. The effective date at the top shows when it was last changed.</p>
+
+    <h2 data-text="p/privacy-policy#4832e45812">Contact us</h2>
+    <p><span data-text="p/privacy-policy#9d5a5a609b">Master Tax Service, LLC</span><br><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br><span data-text="p/privacy-policy#daeea4d0cc">Phone:</span> <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a> <span data-text="p/privacy-policy#22e70943ab">(office),</span> <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a> <span data-text="p/privacy-policy#bb001c1b07">(cell)</span><br><span data-text="p/privacy-policy#4c4e6b2d1d">Email:</span> <a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a> <span data-text="p/privacy-policy#850e2e34a8">(please do not email sensitive information)</span></p>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -172,45 +173,45 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="footer-logo" href="../index.html" aria-label="Master Tax Service, LLC home"><img data-bind-src="theme.logo_url" src="../assets/img/logo.png" alt="Master Tax Service, LLC" width="1351" height="649"></a>
-        <p class="mt-2">Individual, small business, and nonprofit tax returns for over 18 years. Serving Northern Virginia, Maryland and Washington, DC, and filing for clients in all 50 states and U.S. territories.</p>
-        <p><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br>Office: <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a><br>Cell: <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a><br><a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a></p>
+        <p class="mt-2" data-text="g#04267ed6be">Individual, small business, and nonprofit tax returns for over 18 years. Serving Northern Virginia, Maryland and Washington, DC, and filing for clients in all 50 states and U.S. territories.</p>
+        <p><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br><span data-text="g#0e06bf04ec">Office:</span> <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a><br><span data-text="g#5f275311f3">Cell:</span> <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a><br><a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a></p>
       </div>
       <div>
-        <h2>Services</h2>
+        <h2 data-text="g#5cbd584046">Services</h2>
         <ul class="footer-links">
-          <li><a href="../services/tax-preparation/index.html">Tax Preparation</a></li>
-          <li><a href="../services/efiling/index.html">eFiling with IRS &amp; States</a></li>
-          <li><a href="../services/tax-consultancy/index.html">Tax Consultancy</a></li>
-          <li><a href="../services/other-services/index.html">Other Services</a></li>
+          <li><a href="../services/tax-preparation/index.html" data-text="g#4ee93017ac">Tax Preparation</a></li>
+          <li><a href="../services/efiling/index.html" data-text="g#4537c9e5e9">eFiling with IRS &amp; States</a></li>
+          <li><a href="../services/tax-consultancy/index.html" data-text="g#1f0cf037a3">Tax Consultancy</a></li>
+          <li><a href="../services/other-services/index.html" data-text="g#2e1cb49818">Other Services</a></li>
         </ul>
       </div>
       <div>
-        <h2>Resources</h2>
+        <h2 data-text="g#87df60de33">Resources</h2>
         <ul class="footer-links">
-          <li><a href="../general-information/index.html">General Information</a></li>
-          <li><a href="../general-information/index.html#checklists">Document Checklists</a></li>
-          <li><a href="../general-information/index.html#faq">FAQ</a></li>
-          <li><a href="../tax-laws-update/index.html">Tax Laws Update</a></li>
+          <li><a href="../general-information/index.html" data-text="g#c593abd61b">General Information</a></li>
+          <li><a href="../general-information/index.html#checklists" data-text="g#945ba77ec9">Document Checklists</a></li>
+          <li><a href="../general-information/index.html#faq" data-text="g#03688ba6aa">FAQ</a></li>
+          <li><a href="../tax-laws-update/index.html" data-text="g#d770ec8e09">Tax Laws Update</a></li>
         </ul>
       </div>
       <div>
-        <h2>Company</h2>
+        <h2 data-text="g#7a1994999d">Company</h2>
         <ul class="footer-links">
-          <li><a href="../about-us/index.html">About Us</a></li>
-          <li><a href="../about-us/index.html#appointment">Book a Consultation</a></li>
-          <li><a href="../our-apps/master-tax-service-app/index.html">Client App</a></li>
-          <li><a href="../our-apps/tax-office-platform/index.html">For Tax Offices</a></li>
-          <li><a href="../support/index.html">App Support</a></li>
+          <li><a href="../about-us/index.html" data-text="g#c887b9d3b3">About Us</a></li>
+          <li><a href="../about-us/index.html#appointment" data-text="g#685ab823b2">Book a Consultation</a></li>
+          <li><a href="../our-apps/master-tax-service-app/index.html" data-text="g#5bc845bd04">Client App</a></li>
+          <li><a href="../our-apps/tax-office-platform/index.html" data-text="g#60487253d5">For Tax Offices</a></li>
+          <li><a href="../support/index.html" data-text="g#3fc82c85ac">App Support</a></li>
         </ul>
       </div>
     </div>
-    <p class="footer-disclaimer mt-2">The information on this website is general in nature and is not tax, legal, or financial advice. A preparer–client relationship begins only after an engagement letter is signed. Please do not send Social Security numbers, tax documents, or other sensitive information through our contact form or by regular email.</p>
+    <p class="footer-disclaimer mt-2" data-text="g#972f69d8cb">The information on this website is general in nature and is not tax, legal, or financial advice. A preparer–client relationship begins only after an engagement letter is signed. Please do not send Social Security numbers, tax documents, or other sensitive information through our contact form or by regular email.</p>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Master Tax Service, LLC. All rights reserved.</span>
+      <span>© <span data-year>2026</span> <span data-text="g#8c5bf00019">Master Tax Service, LLC. All rights reserved.</span></span>
       <ul>
-        <li><a href="../privacy-policy/index.html">Privacy Policy</a></li>
-        <li><a href="../terms-of-use/index.html">Terms of Use</a></li>
-        <li><a href="../admin/index.html">Staff sign-in</a></li>
+        <li><a href="../privacy-policy/index.html" data-text="g#9db108ba6b">Privacy Policy</a></li>
+        <li><a href="../terms-of-use/index.html" data-text="g#97738411d6">Terms of Use</a></li>
+        <li><a href="../admin/index.html" data-text="g#ed04210b04">Staff sign-in</a></li>
       </ul>
     </div>
   </div>

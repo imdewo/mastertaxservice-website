@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="mts-page" content="p/our-apps">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0454b6">
@@ -40,11 +41,11 @@
     <div class="topbar-group">
       <a data-bind-tel="office.phone_office" href="tel:+17036570344"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Office <span data-bind="office.phone_office">703-657-0344</span></a>
       <a data-bind-tel="office.phone_cell" href="tel:+12022880771">Cell <span data-bind="office.phone_cell">202-288-0771</span></a>
-      <span class="hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="office.street">1020 Elden St, Suite 203</span>, Herndon, VA</span>
+      <span class="hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="office.street">1020 Elden St, Suite 203</span><span data-text="g#94accd8add">, Herndon, VA</span></span>
     </div>
     <div class="topbar-group">
-      <span class="hide-sm">Hours: <span class="ph" data-bind="office.hours">[OFFICE_HOURS]</span></span>
-      <a href="../our-apps/master-tax-service-app/index.html">Client App &amp; Portal</a>
+      <span class="hide-sm"><span data-text="g#5c0a29f837">Hours:</span> <span class="ph" data-bind="office.hours">[OFFICE_HOURS]</span></span>
+      <a href="../our-apps/master-tax-service-app/index.html" data-text="g#6f7ba23071">Client App &amp; Portal</a>
     </div>
   </div>
 </div>
@@ -54,47 +55,47 @@
       <img class="brand-logo" data-bind-src="theme.logo_url" src="../assets/img/logo.png" alt="Master Tax Service, LLC: Customers’ First Choice!" width="1351" height="649">
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
-      <div class="drawer-head"><strong>Menu</strong><button type="button" class="drawer-close" aria-label="Close menu">Close ✕</button></div>
+      <div class="drawer-head"><strong data-text="g#57f5f5efbc">Menu</strong><button type="button" class="drawer-close" aria-label="Close menu" data-text="g#feb3e25b7f">Close ✕</button></div>
       <ul>
-        <li><a class="nav-link" href="../index.html">Home</a></li>
+        <li><a class="nav-link" href="../index.html" data-text="g#70f8bb9a8a">Home</a></li>
         <li class="has-dropdown">
-          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-services">Our Services <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-services"><span data-text="g#7a772597f4">Our Services</span> <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
           <ul class="dropdown" id="menu-services">
-            <li><a href="../services/tax-preparation/index.html">Tax Preparation<small>Individual 1040, small business &amp; nonprofit returns</small></a></li>
-            <li><a href="../services/efiling/index.html">eFiling with IRS &amp; States<small>Secure electronic filing</small></a></li>
-            <li><a href="../services/tax-consultancy/index.html">Tax Consultancy<small>Planning, entity choice &amp; IRS notices</small></a></li>
-            <li><a href="../services/other-services/index.html">Other Services<small>Bookkeeping, amendments, ITIN/EIN &amp; more</small></a></li>
+            <li><a href="../services/tax-preparation/index.html"><span data-text="g#4ee93017ac">Tax Preparation</span><small data-text="g#1562707595">Individual 1040, small business &amp; nonprofit returns</small></a></li>
+            <li><a href="../services/efiling/index.html"><span data-text="g#4537c9e5e9">eFiling with IRS &amp; States</span><small data-text="g#8906dd8115">Secure electronic filing</small></a></li>
+            <li><a href="../services/tax-consultancy/index.html"><span data-text="g#1f0cf037a3">Tax Consultancy</span><small data-text="g#1ee6af5b0e">Planning, entity choice &amp; IRS notices</small></a></li>
+            <li><a href="../services/other-services/index.html"><span data-text="g#2e1cb49818">Other Services</span><small data-text="g#b620ac83b2">Bookkeeping, amendments, ITIN/EIN &amp; more</small></a></li>
           </ul>
         </li>
-        <li><a class="nav-link" href="../general-information/index.html">General Information</a></li>
-        <li><a class="nav-link" href="../tax-laws-update/index.html">Tax Laws Update</a></li>
+        <li><a class="nav-link" href="../general-information/index.html" data-text="g#c593abd61b">General Information</a></li>
+        <li><a class="nav-link" href="../tax-laws-update/index.html" data-text="g#d770ec8e09">Tax Laws Update</a></li>
         <li class="has-dropdown">
-          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-apps">Our Apps <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-apps"><span data-text="g#caba669f02">Our Apps</span> <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
           <ul class="dropdown" id="menu-apps">
-            <li><a href="../our-apps/index.html">All Apps<small>Overview of our mobile apps</small></a></li>
-            <li><a href="../our-apps/master-tax-service-app/index.html">Master Tax Service App<small>Our virtual office — book, scan, sign</small></a></li>
-            <li><a href="../our-apps/tax-office-platform/index.html">Tax Service Office Platform<small>For tax offices — coming soon</small></a></li>
+            <li><a href="../our-apps/index.html"><span data-text="g#429449aba6">All Apps</span><small data-text="g#b62c325eec">Overview of our mobile apps</small></a></li>
+            <li><a href="../our-apps/master-tax-service-app/index.html"><span data-text="g#307c162eb1">Master Tax Service App</span><small data-text="g#f1d15c44a9">Our virtual office — book, scan, sign</small></a></li>
+            <li><a href="../our-apps/tax-office-platform/index.html"><span data-text="g#7d10c9a5ab">Tax Service Office Platform</span><small data-text="g#d4f54a3fed">For tax offices — coming soon</small></a></li>
           </ul>
         </li>
         <li class="has-dropdown">
-          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-about">About Us <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-about"><span data-text="g#c887b9d3b3">About Us</span> <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
           <ul class="dropdown" id="menu-about">
-            <li><a href="../about-us/index.html">Our Story<small>18+ years serving Herndon, VA</small></a></li>
-            <li><a href="../about-us/index.html#contact">Contact &amp; Office Hours</a></li>
-            <li><a href="../about-us/index.html#directions">Driving Directions &amp; Map</a></li>
-            <li><a href="../about-us/index.html#appointment">Request an Appointment</a></li>
+            <li><a href="../about-us/index.html"><span data-text="g#c8927cf4e8">Our Story</span><small data-text="g#f05d614e51">18+ years serving Herndon, VA</small></a></li>
+            <li><a href="../about-us/index.html#contact" data-text="g#788b61ba45">Contact &amp; Office Hours</a></li>
+            <li><a href="../about-us/index.html#directions" data-text="g#bf83663bf5">Driving Directions &amp; Map</a></li>
+            <li><a href="../about-us/index.html#appointment" data-text="g#6c4a1dd83b">Request an Appointment</a></li>
           </ul>
         </li>
       </ul>
       <div class="drawer-cta">
-        <a class="btn btn-primary" href="../about-us/index.html#appointment">Book a Consultation</a>
+        <a class="btn btn-primary" href="../about-us/index.html#appointment" data-text="g#685ab823b2">Book a Consultation</a>
         <a class="btn btn-outline" data-bind-tel="office.phone_office" href="tel:+17036570344">Call office <span data-bind="office.phone_office">703-657-0344</span></a>
         <a class="btn btn-outline" data-bind-tel="office.phone_cell" href="tel:+12022880771">Call cell <span data-bind="office.phone_cell">202-288-0771</span></a>
       </div>
     </nav>
     <div class="header-cta">
-      <a class="btn btn-primary btn-sm" href="../about-us/index.html#appointment">Book a Consultation</a>
-      <button type="button" class="menu-button" aria-controls="main-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+      <a class="btn btn-primary btn-sm" href="../about-us/index.html#appointment" data-text="g#685ab823b2">Book a Consultation</a>
+      <button type="button" class="menu-button" aria-controls="main-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span data-text="g#57f5f5efbc">Menu</span></button>
     </div>
   </div>
 </header>
@@ -102,74 +103,74 @@
 
 <main id="main">
   <section class="page-hero"><div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li aria-current="page">Our Apps</li></ol></nav>
-    <span class="eyebrow">Our physical office, our virtual office, and a platform for tax offices</span>
-    <h1>Our Apps</h1>
-    <p class="lead">Master Tax Service, LLC serves clients from our Herndon office and through our virtual office, the Master Tax Service app. Building on 18+ years of experience, we also created the Tax Service Office Platform so other tax offices can serve their clients remotely under their own name.</p>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html" data-text="p/our-apps#70f8bb9a8a">Home</a></li><li aria-current="page" data-text="p/our-apps#caba669f02">Our Apps</li></ol></nav>
+    <span class="eyebrow" data-text="p/our-apps#3c572e1d11">Our physical office, our virtual office, and a platform for tax offices</span>
+    <h1 data-text="p/our-apps#caba669f02">Our Apps</h1>
+    <p class="lead" data-text="p/our-apps#8b3bc655c5">Master Tax Service, LLC serves clients from our Herndon office and through our virtual office, the Master Tax Service app. Building on 18+ years of experience, we also created the Tax Service Office Platform so other tax offices can serve their clients remotely under their own name.</p>
   </div></section>
 
   <section class="section"><div class="container">
     <div class="grid grid-2">
       <article class="card card-accent">
         <div class="icon-badge"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
-        <span class="eyebrow">For Master Tax Service clients</span>
-        <h2>Master Tax Service App</h2>
-        <p>Our virtual office, free for our clients. Book appointments, scan and send tax documents securely from your phone, review and sign documents we send you, and reach our Herndon office with one tap.</p>
+        <span class="eyebrow" data-text="p/our-apps#be244797db">For Master Tax Service clients</span>
+        <h2 data-text="p/our-apps#307c162eb1">Master Tax Service App</h2>
+        <p data-text="p/our-apps#3f9076ecd2">Our virtual office, free for our clients. Book appointments, scan and send tax documents securely from your phone, review and sign documents we send you, and reach our Herndon office with one tap.</p>
         <ul class="check-list">
-          <li>Book and manage appointments</li>
-          <li>Scan documents with your camera and send them securely</li>
-          <li>Review and sign documents from our office</li>
-          <li>Refund status link, reminders, document checklist and FAQs</li>
+          <li data-text="p/our-apps#39c2c29e6a">Book and manage appointments</li>
+          <li data-text="p/our-apps#2ae7696bb8">Scan documents with your camera and send them securely</li>
+          <li data-text="p/our-apps#8491799599">Review and sign documents from our office</li>
+          <li data-text="p/our-apps#55332787aa">Refund status link, reminders, document checklist and FAQs</li>
         </ul>
         <div class="store-badges mb-2">
-          <a class="store-badge" href="https://apps.apple.com/us/app/id6759472758" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span>Download on the<strong>App Store</strong></span><span class="visually-hidden">(opens in a new tab)</span></a>
+          <a class="store-badge" href="https://apps.apple.com/us/app/id6759472758" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><span data-text="p/our-apps#aa63e0133e">Download on the</span><strong data-text="p/our-apps#c3e0734239">App Store</strong></span><span class="visually-hidden">(opens in a new tab)</span></a>
           <!-- OWNER: when approved, replace this "coming soon" badge with the live link below (Google Play review pending):
 <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.mastertaxservice.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#45b53b" d="M4.2 2.3 13.6 12l-9.4 9.7c-.4-.2-.7-.7-.7-1.2V3.5c0-.5.3-1 .7-1.2z"/><path fill="#60a5fa" d="M14.8 10.8 17.6 8 6 1.6z"/><path fill="#f87171" d="M14.8 13.2 6 22.4 17.6 16z"/><path fill="#fbbf24" d="M18.8 8.7l2.4 1.4c1.1.6 1.1 1.9 0 2.5l-2.4 1.4-3-2.9z"/></svg><span>Get it on<strong>Google Play</strong></span><span class="visually-hidden">(opens in a new tab)</span></a> -->
-<span class="store-badge is-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#45b53b" d="M4.2 2.3 13.6 12l-9.4 9.7c-.4-.2-.7-.7-.7-1.2V3.5c0-.5.3-1 .7-1.2z"/><path fill="#60a5fa" d="M14.8 10.8 17.6 8 6 1.6z"/><path fill="#f87171" d="M14.8 13.2 6 22.4 17.6 16z"/><path fill="#fbbf24" d="M18.8 8.7l2.4 1.4c1.1.6 1.1 1.9 0 2.5l-2.4 1.4-3-2.9z"/></svg><span><em>Coming soon to</em><strong>Google Play</strong></span></span>
+<span class="store-badge is-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#45b53b" d="M4.2 2.3 13.6 12l-9.4 9.7c-.4-.2-.7-.7-.7-1.2V3.5c0-.5.3-1 .7-1.2z"/><path fill="#60a5fa" d="M14.8 10.8 17.6 8 6 1.6z"/><path fill="#f87171" d="M14.8 13.2 6 22.4 17.6 16z"/><path fill="#fbbf24" d="M18.8 8.7l2.4 1.4c1.1.6 1.1 1.9 0 2.5l-2.4 1.4-3-2.9z"/></svg><span><em data-text="p/our-apps#d9803a486b">Coming soon to</em><strong data-text="p/our-apps#da68b612ec">Google Play</strong></span></span>
         </div>
-        <a class="card-link" href="../our-apps/master-tax-service-app/index.html">Explore the client app &rarr;</a>
+        <a class="card-link" href="../our-apps/master-tax-service-app/index.html" data-text="p/our-apps#c95b2771dc">Explore the client app &rarr;</a>
       </article>
 
       <article class="card card-accent">
         <div class="icon-badge"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
-        <span class="eyebrow">For tax offices nationwide</span>
-        <h2>Tax Service Office Platform</h2>
-        <p>Give your clients a professional app with your office name and logo, without building one yourself. Manage clients, appointments, documents and announcements from your phone.</p>
+        <span class="eyebrow" data-text="p/our-apps#48cd98c1eb">For tax offices nationwide</span>
+        <h2 data-text="p/our-apps#7d10c9a5ab">Tax Service Office Platform</h2>
+        <p data-text="p/our-apps#bb8e1ba32e">Give your clients a professional app with your office name and logo, without building one yourself. Manage clients, appointments, documents and announcements from your phone.</p>
         <ul class="check-list">
-          <li>Your office name and logo throughout the app</li>
-          <li>Private invite codes so only your clients join</li>
-          <li>Each office sees only its own clients</li>
-          <li>Simple monthly or yearly subscription; cancel anytime</li>
+          <li data-text="p/our-apps#e10e8755f7">Your office name and logo throughout the app</li>
+          <li data-text="p/our-apps#776003ea5d">Private invite codes so only your clients join</li>
+          <li data-text="p/our-apps#2eee8d9804">Each office sees only its own clients</li>
+          <li data-text="p/our-apps#d619713149">Simple monthly or yearly subscription; cancel anytime</li>
         </ul>
         <div class="store-badges mb-2">
           <!-- OWNER: when Apple approves the platform, replace this badge with a link to its App Store page ([PLATFORM_IOS_URL]). -->
-<span class="store-badge is-soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><em>Coming soon to</em><strong>App Store</strong></span></span>
+<span class="store-badge is-soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><em data-text="p/our-apps#d9803a486b">Coming soon to</em><strong data-text="p/our-apps#c3e0734239">App Store</strong></span></span>
           <!-- OWNER: when approved, replace this "coming soon" badge with the live link below ([PLATFORM_ANDROID_URL] — confirm the Play listing is live first):
 <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.mastertaxservice.platform" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#45b53b" d="M4.2 2.3 13.6 12l-9.4 9.7c-.4-.2-.7-.7-.7-1.2V3.5c0-.5.3-1 .7-1.2z"/><path fill="#60a5fa" d="M14.8 10.8 17.6 8 6 1.6z"/><path fill="#f87171" d="M14.8 13.2 6 22.4 17.6 16z"/><path fill="#fbbf24" d="M18.8 8.7l2.4 1.4c1.1.6 1.1 1.9 0 2.5l-2.4 1.4-3-2.9z"/></svg><span>Get it on<strong>Google Play</strong></span><span class="visually-hidden">(opens in a new tab)</span></a> -->
-<span class="store-badge is-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#45b53b" d="M4.2 2.3 13.6 12l-9.4 9.7c-.4-.2-.7-.7-.7-1.2V3.5c0-.5.3-1 .7-1.2z"/><path fill="#60a5fa" d="M14.8 10.8 17.6 8 6 1.6z"/><path fill="#f87171" d="M14.8 13.2 6 22.4 17.6 16z"/><path fill="#fbbf24" d="M18.8 8.7l2.4 1.4c1.1.6 1.1 1.9 0 2.5l-2.4 1.4-3-2.9z"/></svg><span><em>Coming soon to</em><strong>Google Play</strong></span></span>
+<span class="store-badge is-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#45b53b" d="M4.2 2.3 13.6 12l-9.4 9.7c-.4-.2-.7-.7-.7-1.2V3.5c0-.5.3-1 .7-1.2z"/><path fill="#60a5fa" d="M14.8 10.8 17.6 8 6 1.6z"/><path fill="#f87171" d="M14.8 13.2 6 22.4 17.6 16z"/><path fill="#fbbf24" d="M18.8 8.7l2.4 1.4c1.1.6 1.1 1.9 0 2.5l-2.4 1.4-3-2.9z"/></svg><span><em data-text="p/our-apps#d9803a486b">Coming soon to</em><strong data-text="p/our-apps#da68b612ec">Google Play</strong></span></span>
         </div>
-        <a class="card-link" href="../our-apps/tax-office-platform/index.html">Explore the office platform &rarr;</a>
+        <a class="card-link" href="../our-apps/tax-office-platform/index.html" data-text="p/our-apps#06bb06c0ed">Explore the office platform &rarr;</a>
       </article>
     </div>
   </div></section>
 
   <section class="section section-alt"><div class="container">
     <div class="section-head">
-      <h2>Which app is right for you?</h2>
-      <p>A quick side-by-side comparison.</p>
+      <h2 data-text="p/our-apps#614aadb84b">Which app is right for you?</h2>
+      <p data-text="p/our-apps#4a11573764">A quick side-by-side comparison.</p>
     </div>
     <div class="table-wrap">
       <table>
         <caption class="visually-hidden">Comparison of the Master Tax Service App and the Tax Service Office Platform</caption>
         <thead>
-          <tr><th scope="col">&nbsp;</th><th scope="col">Master Tax Service App</th><th scope="col">Tax Service Office Platform</th></tr>
+          <tr><th scope="col" data-text="p/our-apps#da39a3ee5e">&nbsp;</th><th scope="col" data-text="p/our-apps#307c162eb1">Master Tax Service App</th><th scope="col" data-text="p/our-apps#7d10c9a5ab">Tax Service Office Platform</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Who it's for</th><td data-label="Master Tax Service App">Individuals, families and businesses who are clients of Master Tax Service, LLC</td><td data-label="Tax Service Office Platform">Tax preparers and tax offices that want a branded app for their own clients</td></tr>
-          <tr><th scope="row">Cost</th><td data-label="Master Tax Service App">Free</td><td data-label="Tax Service Office Platform">Office subscription: $25/month (first month $15 for first-time offices) or $260/year. Free for the office's clients. Prices subject to change.</td></tr>
-          <tr><th scope="row">Platforms</th><td data-label="Master Tax Service App">iPhone and iPad (App Store) now; Android (Google Play) coming soon</td><td data-label="Tax Service Office Platform">Coming soon to the App Store and Google Play</td></tr>
-          <tr><th scope="row">What it does</th><td data-label="Master Tax Service App">Appointments, secure document scan-and-send, document review and signing, fee schedule, refund status link, reminders, estimator, checklist and FAQs</td><td data-label="Tax Service Office Platform">Office dashboard for clients, appointments, documents, FAQs, tax updates and announcements, plus a client-facing app branded with your office</td></tr>
-          <tr><th scope="row">Learn more</th><td data-label="Master Tax Service App"><a href="../our-apps/master-tax-service-app/index.html">Client app details</a></td><td data-label="Tax Service Office Platform"><a href="../our-apps/tax-office-platform/index.html">Office platform details</a></td></tr>
+          <tr><th scope="row" data-text="p/our-apps#380adc200f">Who it's for</th><td data-label="Master Tax Service App" data-text="p/our-apps#63840e2cf5">Individuals, families and businesses who are clients of Master Tax Service, LLC</td><td data-label="Tax Service Office Platform" data-text="p/our-apps#af2ec1ff39">Tax preparers and tax offices that want a branded app for their own clients</td></tr>
+          <tr><th scope="row" data-text="p/our-apps#64ae43e8fe">Cost</th><td data-label="Master Tax Service App" data-text="p/our-apps#75f527181b">Free</td><td data-label="Tax Service Office Platform" data-text="p/our-apps#2daa7fdd85">Office subscription: $25/month (first month $15 for first-time offices) or $260/year. Free for the office's clients. Prices subject to change.</td></tr>
+          <tr><th scope="row" data-text="p/our-apps#ac1a42f5ac">Platforms</th><td data-label="Master Tax Service App" data-text="p/our-apps#38918df1ae">iPhone and iPad (App Store) now; Android (Google Play) coming soon</td><td data-label="Tax Service Office Platform" data-text="p/our-apps#424754e5bd">Coming soon to the App Store and Google Play</td></tr>
+          <tr><th scope="row" data-text="p/our-apps#ca032b5844">What it does</th><td data-label="Master Tax Service App" data-text="p/our-apps#88d24ee40e">Appointments, secure document scan-and-send, document review and signing, fee schedule, refund status link, reminders, estimator, checklist and FAQs</td><td data-label="Tax Service Office Platform" data-text="p/our-apps#67c9c33466">Office dashboard for clients, appointments, documents, FAQs, tax updates and announcements, plus a client-facing app branded with your office</td></tr>
+          <tr><th scope="row" data-text="p/our-apps#824d76b124">Learn more</th><td data-label="Master Tax Service App"><a href="../our-apps/master-tax-service-app/index.html" data-text="p/our-apps#52d0f56ac5">Client app details</a></td><td data-label="Tax Service Office Platform"><a href="../our-apps/tax-office-platform/index.html" data-text="p/our-apps#3eb20b8c52">Office platform details</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -178,11 +179,11 @@
   <section class="section"><div class="container">
     <div class="cta-band">
       <div>
-        <h2>Need help with either app?</h2>
-        <p>Sign-in, scanning, notifications, invite codes and account deletion: our support page covers it.</p>
+        <h2 data-text="p/our-apps#2e120ebe1e">Need help with either app?</h2>
+        <p data-text="p/our-apps#65d2f40606">Sign-in, scanning, notifications, invite codes and account deletion: our support page covers it.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-light" href="../support/index.html">Visit App Support</a>
+        <a class="btn btn-light" href="../support/index.html" data-text="p/our-apps#7cc9ec9f06">Visit App Support</a>
         <a class="btn btn-ghost-light" data-bind-tel="office.phone_office" href="tel:+17036570344">Call <span data-bind="office.phone_office">703-657-0344</span></a>
       </div>
     </div>
@@ -193,45 +194,45 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="footer-logo" href="../index.html" aria-label="Master Tax Service, LLC home"><img data-bind-src="theme.logo_url" src="../assets/img/logo.png" alt="Master Tax Service, LLC" width="1351" height="649"></a>
-        <p class="mt-2">Individual, small business, and nonprofit tax returns for over 18 years. Serving Northern Virginia, Maryland and Washington, DC, and filing for clients in all 50 states and U.S. territories.</p>
-        <p><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br>Office: <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a><br>Cell: <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a><br><a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a></p>
+        <p class="mt-2" data-text="g#04267ed6be">Individual, small business, and nonprofit tax returns for over 18 years. Serving Northern Virginia, Maryland and Washington, DC, and filing for clients in all 50 states and U.S. territories.</p>
+        <p><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br><span data-text="g#0e06bf04ec">Office:</span> <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a><br><span data-text="g#5f275311f3">Cell:</span> <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a><br><a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a></p>
       </div>
       <div>
-        <h2>Services</h2>
+        <h2 data-text="g#5cbd584046">Services</h2>
         <ul class="footer-links">
-          <li><a href="../services/tax-preparation/index.html">Tax Preparation</a></li>
-          <li><a href="../services/efiling/index.html">eFiling with IRS &amp; States</a></li>
-          <li><a href="../services/tax-consultancy/index.html">Tax Consultancy</a></li>
-          <li><a href="../services/other-services/index.html">Other Services</a></li>
+          <li><a href="../services/tax-preparation/index.html" data-text="g#4ee93017ac">Tax Preparation</a></li>
+          <li><a href="../services/efiling/index.html" data-text="g#4537c9e5e9">eFiling with IRS &amp; States</a></li>
+          <li><a href="../services/tax-consultancy/index.html" data-text="g#1f0cf037a3">Tax Consultancy</a></li>
+          <li><a href="../services/other-services/index.html" data-text="g#2e1cb49818">Other Services</a></li>
         </ul>
       </div>
       <div>
-        <h2>Resources</h2>
+        <h2 data-text="g#87df60de33">Resources</h2>
         <ul class="footer-links">
-          <li><a href="../general-information/index.html">General Information</a></li>
-          <li><a href="../general-information/index.html#checklists">Document Checklists</a></li>
-          <li><a href="../general-information/index.html#faq">FAQ</a></li>
-          <li><a href="../tax-laws-update/index.html">Tax Laws Update</a></li>
+          <li><a href="../general-information/index.html" data-text="g#c593abd61b">General Information</a></li>
+          <li><a href="../general-information/index.html#checklists" data-text="g#945ba77ec9">Document Checklists</a></li>
+          <li><a href="../general-information/index.html#faq" data-text="g#03688ba6aa">FAQ</a></li>
+          <li><a href="../tax-laws-update/index.html" data-text="g#d770ec8e09">Tax Laws Update</a></li>
         </ul>
       </div>
       <div>
-        <h2>Company</h2>
+        <h2 data-text="g#7a1994999d">Company</h2>
         <ul class="footer-links">
-          <li><a href="../about-us/index.html">About Us</a></li>
-          <li><a href="../about-us/index.html#appointment">Book a Consultation</a></li>
-          <li><a href="../our-apps/master-tax-service-app/index.html">Client App</a></li>
-          <li><a href="../our-apps/tax-office-platform/index.html">For Tax Offices</a></li>
-          <li><a href="../support/index.html">App Support</a></li>
+          <li><a href="../about-us/index.html" data-text="g#c887b9d3b3">About Us</a></li>
+          <li><a href="../about-us/index.html#appointment" data-text="g#685ab823b2">Book a Consultation</a></li>
+          <li><a href="../our-apps/master-tax-service-app/index.html" data-text="g#5bc845bd04">Client App</a></li>
+          <li><a href="../our-apps/tax-office-platform/index.html" data-text="g#60487253d5">For Tax Offices</a></li>
+          <li><a href="../support/index.html" data-text="g#3fc82c85ac">App Support</a></li>
         </ul>
       </div>
     </div>
-    <p class="footer-disclaimer mt-2">The information on this website is general in nature and is not tax, legal, or financial advice. A preparer–client relationship begins only after an engagement letter is signed. Please do not send Social Security numbers, tax documents, or other sensitive information through our contact form or by regular email.</p>
+    <p class="footer-disclaimer mt-2" data-text="g#972f69d8cb">The information on this website is general in nature and is not tax, legal, or financial advice. A preparer–client relationship begins only after an engagement letter is signed. Please do not send Social Security numbers, tax documents, or other sensitive information through our contact form or by regular email.</p>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Master Tax Service, LLC. All rights reserved.</span>
+      <span>© <span data-year>2026</span> <span data-text="g#8c5bf00019">Master Tax Service, LLC. All rights reserved.</span></span>
       <ul>
-        <li><a href="../privacy-policy/index.html">Privacy Policy</a></li>
-        <li><a href="../terms-of-use/index.html">Terms of Use</a></li>
-        <li><a href="../admin/index.html">Staff sign-in</a></li>
+        <li><a href="../privacy-policy/index.html" data-text="g#9db108ba6b">Privacy Policy</a></li>
+        <li><a href="../terms-of-use/index.html" data-text="g#97738411d6">Terms of Use</a></li>
+        <li><a href="../admin/index.html" data-text="g#ed04210b04">Staff sign-in</a></li>
       </ul>
     </div>
   </div>

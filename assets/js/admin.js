@@ -62,7 +62,7 @@
   // taken from the page so it also works in the --relative (preview / sub-folder) build
   var DEFAULT_LOGO = (document.getElementById("adm-logo") && document.getElementById("adm-logo").getAttribute("src")) || "/assets/img/logo.svg";
   var CATEGORIES = { federal: "Federal (IRS)", virginia: "Virginia", business: "Small Business", nonprofit: "Nonprofit" };
-  var CONTENT_LABELS = { office: "Office & contact", about: "About Us", theme: "Look & logo", tax_figures: "Tax figures", deadlines: "Filing deadlines" };
+  var CONTENT_LABELS = { office: "Office & contact", about: "About Us", theme: "Look & logo", tax_figures: "Tax figures", deadlines: "Filing deadlines", page_text: "Page text" };
 
   /* Supabase errors in plain words */
   function friendly(err) {
@@ -344,7 +344,7 @@
   }
 
   /* ---------------------------------------------------------------- dashboard shell */
-  var TABS = ["figures", "posts", "office", "about", "theme", "admins", "history"];
+  var TABS = ["figures", "posts", "pagetext", "office", "about", "theme", "admins", "history"];
   var loaders = {};
   function bindDashboard() {
     $$(".adm-nav [data-tab]").forEach(function (b) {
@@ -352,6 +352,7 @@
     });
     bindFigures();
     bindPosts();
+    bindPageText();
     bindSimpleForm("office", "#form-office", "of-");
     bindSimpleForm("about", "#form-about", "ab-");
     bindTheme();
@@ -369,6 +370,7 @@
     if (tab === "admins") loadAdmins();
     if (tab === "history") loadHistory();
     if (tab === "posts" && $("#post-form").hidden) loadPosts();
+    if (tab === "pagetext") ensurePageText();
     if (focus) { var h = $("#panel-" + tab + " h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); } }
   }
 
@@ -394,6 +396,7 @@
       if (!onlyKey || onlyKey === "office") fillSimpleForm("office");
       if (!onlyKey || onlyKey === "about") fillSimpleForm("about");
       if (!onlyKey || onlyKey === "theme") initTheme();
+      if ((!onlyKey || onlyKey === "page_text") && pt.loaded && !state.dirty.pagetext) loadPtValues();
     }).catch(function (err) { toast("Couldn't load website content: " + friendly(err), true); });
   }
 
@@ -641,6 +644,140 @@
         toast("Saved \u2713 " + FIG_LABEL[key] + " updated at " + fmtTime(new Date()));
       }).catch(function (err) {
         busy(btn, false); setDirty("figures", true);
+        toast("Not saved: " + friendly(err), true);
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------------- page text */
+  var pt = { loaded: false, pageId: null, items: [], values: {}, reqId: 0 };
+  function siteRoot() { return new URL("../", location.href).href; }
+  function normText(t) { return String(t || "").replace(/\s+/g, " ").trim(); }
+  function kindOf(node) {
+    var host = node.tagName.toLowerCase() === "span" ? node.parentElement : node;
+    var t = host ? host.tagName.toLowerCase() : "";
+    var where = node.closest(".topbar") ? "Top bar \u00b7 " : node.closest(".main-nav, .drawer-cta") ? "Menu \u00b7 " : node.closest("footer") ? "Footer \u00b7 " : "";
+    var k = node.closest(".btn, button") ? "Button" :
+      ({ h1: "Main title", h2: "Heading", h3: "Subheading", h4: "Subheading", th: "Column heading", td: "Table cell", li: "List item",
+         summary: "Question", label: "Form label", option: "Choice", a: "Link", p: "Paragraph", small: "Small text", strong: "Bold text",
+         time: "Date", figcaption: "Caption", caption: "Table caption", dt: "Term", dd: "Description" })[t] || "Text";
+    if (node.tagName.toLowerCase() === "span" && k !== "Button") k = "Part of " + k.toLowerCase();
+    return where + k;
+  }
+  function ptPageOptions() {
+    var sel = $("#pt-page"); clear(sel);
+    sel.appendChild(el("option", { value: "__global", text: "Menu, header & footer (every page)" }));
+    (window.MTS_PAGES || []).forEach(function (p) { sel.appendChild(el("option", { value: p.id, text: p.title })); });
+  }
+  function ensurePageText() {
+    if (pt.loaded) return;
+    pt.loaded = true;
+    ptPageOptions();
+    loadPtPage($("#pt-page").value);
+  }
+  function ptPage(id) {
+    var pages = window.MTS_PAGES || [];
+    if (id === "__global") return pages[0] || { id: "p/home", file: "index.html" };
+    return pages.filter(function (p) { return p.id === id; })[0];
+  }
+  function loadPtPage(id) {
+    var page = ptPage(id), list = $("#pt-list");
+    if (!page) { clear(list); list.appendChild(el("p", { class: "form-status is-error", text: "Page list is missing. Please reload." })); return; }
+    pt.pageId = id; pt.items = [];
+    var my = ++pt.reqId;
+    $("#pt-view").setAttribute("href", siteRoot() + page.file.replace(/index\.html$/, ""));
+    clear(list); list.appendChild(el("p", { class: "muted", text: "Loading\u2026" }));
+    fetch(siteRoot() + page.file, { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function (text) {
+      if (my !== pt.reqId) return;
+      var doc = new DOMParser().parseFromString(text, "text/html");
+      var prefix = id === "__global" ? "g#" : id + "#";
+      var items = [], seen = {}, heading = "";
+      if (id !== "__global") items.push({ key: id + ":title", kind: "Browser tab title", context: "Shown on the browser tab and in Google results", orig: normText(doc.title).replace(/\s*\|.*$/, "") });
+      Array.prototype.forEach.call(doc.body.querySelectorAll("h1, h2, h3, [data-text]"), function (n) {
+        if (/^H[1-3]$/.test(n.tagName)) heading = normText(n.textContent);
+        var k = n.getAttribute("data-text");
+        if (!k || k.indexOf(prefix) !== 0 || seen[k]) return;
+        seen[k] = true;
+        items.push({ key: k, kind: kindOf(n), context: n.closest("header, .topbar, footer, .main-nav") ? "" : heading, orig: normText(n.textContent) });
+      });
+      pt.items = items;
+      loadPtValues();
+    }).catch(function (err) {
+      if (my !== pt.reqId) return;
+      clear(list); list.appendChild(el("p", { class: "form-status is-error", text: "Couldn't open that page (" + err.message + "). Check your connection and try again." }));
+    });
+  }
+  function loadPtValues() {
+    var saved = state.content.page_text || {};
+    pt.values = {};
+    pt.items.forEach(function (it) { pt.values[it.key] = typeof saved[it.key] === "string" && saved[it.key].trim() ? saved[it.key] : it.orig; });
+    setDirty("pagetext", false);
+    savedMeta($("#meta-pagetext"), "page_text");
+    renderPt();
+  }
+  function renderPt() {
+    var list = $("#pt-list"); clear(list);
+    var q = normText($("#pt-search").value).toLowerCase();
+    var shown = 0, changed = 0, lastCtx = null;
+    pt.items.forEach(function (it, i) {
+      var cur = pt.values[it.key];
+      var isChanged = normText(cur) !== it.orig;
+      if (isChanged) changed++;
+      if (q && (it.orig + " " + cur + " " + it.kind + " " + it.context).toLowerCase().indexOf(q) === -1) return;
+      shown++;
+      if (it.context && it.context !== lastCtx) { list.appendChild(el("h2", { class: "adm-h2 adm-pt-ctx", text: it.context })); lastCtx = it.context; }
+      var id = "pt-" + i;
+      var ta = el("textarea", { id: id, class: "adm-input adm-pt-text", maxlength: 2000, rows: Math.min(8, Math.ceil(String(cur).length / 75) + 1) });
+      ta.value = cur;
+      var reset = el("button", { type: "button", class: "btn btn-sm btn-outline", hidden: !isChanged, onclick: function () {
+        pt.values[it.key] = it.orig; ta.value = it.orig; mark(); setDirty("pagetext", true); ta.focus();
+      } }, "Reset");
+      var row = el("div", { class: "adm-pt-item" + (isChanged ? " is-changed" : "") },
+        el("div", { class: "adm-pt-head" }, el("label", { for: id, class: "adm-pt-kind", text: it.kind }), reset),
+        ta,
+        el("p", { class: "muted adm-small adm-pt-orig", hidden: !isChanged, text: "Original: " + it.orig }));
+      function mark() {
+        var ch = normText(pt.values[it.key]) !== it.orig;
+        row.classList.toggle("is-changed", ch); reset.hidden = !ch; row.querySelector(".adm-pt-orig").hidden = !ch;
+        ptCount();
+      }
+      ta.addEventListener("input", function () { pt.values[it.key] = ta.value; mark(); setDirty("pagetext", true); });
+      list.appendChild(row);
+    });
+    if (!shown) list.appendChild(el("p", { class: "muted", text: q ? "No text on this page matches \u201c" + q + "\u201d." : "This page has no editable text." }));
+    ptCount();
+  }
+  function ptCount() {
+    var changed = pt.items.filter(function (it) { return normText(pt.values[it.key]) !== it.orig; }).length;
+    $("#pt-count").textContent = pt.items.length + " text items on this page \u00b7 " + changed + " changed from the original";
+  }
+  function bindPageText() {
+    $("#pt-page").addEventListener("change", function () {
+      if (state.dirty.pagetext && !window.confirm("You have unsaved text changes on this page. Discard them and open another page?")) {
+        this.value = pt.pageId; return;
+      }
+      $("#pt-search").value = "";
+      loadPtPage(this.value);
+    });
+    $("#pt-search").addEventListener("input", function () { renderPt(); });
+    $("#form-pagetext").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = $("#form-pagetext button[type=submit]");
+      var data = clone(state.content.page_text || {}) || {};
+      pt.items.forEach(function (it) {
+        var v = normText(pt.values[it.key]);
+        if (!v || v === it.orig) delete data[it.key]; else data[it.key] = v;
+      });
+      busy(btn, true);
+      saveContent("page_text", data).then(function () {
+        busy(btn, false);
+        loadPtValues();
+        toast("Saved \u2713 Page text updated at " + fmtTime(new Date()) + ". Refresh the website page to see it.");
+      }).catch(function (err) {
+        busy(btn, false); setDirty("pagetext", true);
         toast("Not saved: " + friendly(err), true);
       });
     });
@@ -1035,7 +1172,7 @@
         tb)));
     }).catch(function (err) { clear(box); box.appendChild(el("p", { class: "form-status is-error", text: "Couldn't load history: " + friendly(err) })); });
   }
-  var PANEL_OF = { tax_figures: "figures", deadlines: "figures", office: "office", about: "about", theme: "theme" };
+  var PANEL_OF = { tax_figures: "figures", deadlines: "figures", page_text: "pagetext", office: "office", about: "about", theme: "theme" };
   function restore(h) {
     var what = historyWhat(h), od = h.old_data || {};
     var panel = h.table_name === "site_content" ? PANEL_OF[h.record_key] : "post";

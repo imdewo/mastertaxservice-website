@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="mts-page" content="p/services/other-services">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0454b6">
@@ -41,11 +42,11 @@
     <div class="topbar-group">
       <a data-bind-tel="office.phone_office" href="tel:+17036570344"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Office <span data-bind="office.phone_office">703-657-0344</span></a>
       <a data-bind-tel="office.phone_cell" href="tel:+12022880771">Cell <span data-bind="office.phone_cell">202-288-0771</span></a>
-      <span class="hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="office.street">1020 Elden St, Suite 203</span>, Herndon, VA</span>
+      <span class="hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="office.street">1020 Elden St, Suite 203</span><span data-text="g#94accd8add">, Herndon, VA</span></span>
     </div>
     <div class="topbar-group">
-      <span class="hide-sm">Hours: <span class="ph" data-bind="office.hours">[OFFICE_HOURS]</span></span>
-      <a href="../../our-apps/master-tax-service-app/index.html">Client App &amp; Portal</a>
+      <span class="hide-sm"><span data-text="g#5c0a29f837">Hours:</span> <span class="ph" data-bind="office.hours">[OFFICE_HOURS]</span></span>
+      <a href="../../our-apps/master-tax-service-app/index.html" data-text="g#6f7ba23071">Client App &amp; Portal</a>
     </div>
   </div>
 </div>
@@ -55,47 +56,47 @@
       <img class="brand-logo" data-bind-src="theme.logo_url" src="../../assets/img/logo.png" alt="Master Tax Service, LLC: Customers’ First Choice!" width="1351" height="649">
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Main">
-      <div class="drawer-head"><strong>Menu</strong><button type="button" class="drawer-close" aria-label="Close menu">Close ✕</button></div>
+      <div class="drawer-head"><strong data-text="g#57f5f5efbc">Menu</strong><button type="button" class="drawer-close" aria-label="Close menu" data-text="g#feb3e25b7f">Close ✕</button></div>
       <ul>
-        <li><a class="nav-link" href="../../index.html">Home</a></li>
+        <li><a class="nav-link" href="../../index.html" data-text="g#70f8bb9a8a">Home</a></li>
         <li class="has-dropdown">
-          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-services">Our Services <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-services"><span data-text="g#7a772597f4">Our Services</span> <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
           <ul class="dropdown" id="menu-services">
-            <li><a href="../../services/tax-preparation/index.html">Tax Preparation<small>Individual 1040, small business &amp; nonprofit returns</small></a></li>
-            <li><a href="../../services/efiling/index.html">eFiling with IRS &amp; States<small>Secure electronic filing</small></a></li>
-            <li><a href="../../services/tax-consultancy/index.html">Tax Consultancy<small>Planning, entity choice &amp; IRS notices</small></a></li>
-            <li><a href="../../services/other-services/index.html">Other Services<small>Bookkeeping, amendments, ITIN/EIN &amp; more</small></a></li>
+            <li><a href="../../services/tax-preparation/index.html"><span data-text="g#4ee93017ac">Tax Preparation</span><small data-text="g#1562707595">Individual 1040, small business &amp; nonprofit returns</small></a></li>
+            <li><a href="../../services/efiling/index.html"><span data-text="g#4537c9e5e9">eFiling with IRS &amp; States</span><small data-text="g#8906dd8115">Secure electronic filing</small></a></li>
+            <li><a href="../../services/tax-consultancy/index.html"><span data-text="g#1f0cf037a3">Tax Consultancy</span><small data-text="g#1ee6af5b0e">Planning, entity choice &amp; IRS notices</small></a></li>
+            <li><a href="../../services/other-services/index.html"><span data-text="g#2e1cb49818">Other Services</span><small data-text="g#b620ac83b2">Bookkeeping, amendments, ITIN/EIN &amp; more</small></a></li>
           </ul>
         </li>
-        <li><a class="nav-link" href="../../general-information/index.html">General Information</a></li>
-        <li><a class="nav-link" href="../../tax-laws-update/index.html">Tax Laws Update</a></li>
+        <li><a class="nav-link" href="../../general-information/index.html" data-text="g#c593abd61b">General Information</a></li>
+        <li><a class="nav-link" href="../../tax-laws-update/index.html" data-text="g#d770ec8e09">Tax Laws Update</a></li>
         <li class="has-dropdown">
-          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-apps">Our Apps <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-apps"><span data-text="g#caba669f02">Our Apps</span> <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
           <ul class="dropdown" id="menu-apps">
-            <li><a href="../../our-apps/index.html">All Apps<small>Overview of our mobile apps</small></a></li>
-            <li><a href="../../our-apps/master-tax-service-app/index.html">Master Tax Service App<small>Our virtual office — book, scan, sign</small></a></li>
-            <li><a href="../../our-apps/tax-office-platform/index.html">Tax Service Office Platform<small>For tax offices — coming soon</small></a></li>
+            <li><a href="../../our-apps/index.html"><span data-text="g#429449aba6">All Apps</span><small data-text="g#b62c325eec">Overview of our mobile apps</small></a></li>
+            <li><a href="../../our-apps/master-tax-service-app/index.html"><span data-text="g#307c162eb1">Master Tax Service App</span><small data-text="g#f1d15c44a9">Our virtual office — book, scan, sign</small></a></li>
+            <li><a href="../../our-apps/tax-office-platform/index.html"><span data-text="g#7d10c9a5ab">Tax Service Office Platform</span><small data-text="g#d4f54a3fed">For tax offices — coming soon</small></a></li>
           </ul>
         </li>
         <li class="has-dropdown">
-          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-about">About Us <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
+          <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-about"><span data-text="g#c887b9d3b3">About Us</span> <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
           <ul class="dropdown" id="menu-about">
-            <li><a href="../../about-us/index.html">Our Story<small>18+ years serving Herndon, VA</small></a></li>
-            <li><a href="../../about-us/index.html#contact">Contact &amp; Office Hours</a></li>
-            <li><a href="../../about-us/index.html#directions">Driving Directions &amp; Map</a></li>
-            <li><a href="../../about-us/index.html#appointment">Request an Appointment</a></li>
+            <li><a href="../../about-us/index.html"><span data-text="g#c8927cf4e8">Our Story</span><small data-text="g#f05d614e51">18+ years serving Herndon, VA</small></a></li>
+            <li><a href="../../about-us/index.html#contact" data-text="g#788b61ba45">Contact &amp; Office Hours</a></li>
+            <li><a href="../../about-us/index.html#directions" data-text="g#bf83663bf5">Driving Directions &amp; Map</a></li>
+            <li><a href="../../about-us/index.html#appointment" data-text="g#6c4a1dd83b">Request an Appointment</a></li>
           </ul>
         </li>
       </ul>
       <div class="drawer-cta">
-        <a class="btn btn-primary" href="../../about-us/index.html#appointment">Book a Consultation</a>
+        <a class="btn btn-primary" href="../../about-us/index.html#appointment" data-text="g#685ab823b2">Book a Consultation</a>
         <a class="btn btn-outline" data-bind-tel="office.phone_office" href="tel:+17036570344">Call office <span data-bind="office.phone_office">703-657-0344</span></a>
         <a class="btn btn-outline" data-bind-tel="office.phone_cell" href="tel:+12022880771">Call cell <span data-bind="office.phone_cell">202-288-0771</span></a>
       </div>
     </nav>
     <div class="header-cta">
-      <a class="btn btn-primary btn-sm" href="../../about-us/index.html#appointment">Book a Consultation</a>
-      <button type="button" class="menu-button" aria-controls="main-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button>
+      <a class="btn btn-primary btn-sm" href="../../about-us/index.html#appointment" data-text="g#685ab823b2">Book a Consultation</a>
+      <button type="button" class="menu-button" aria-controls="main-nav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span data-text="g#57f5f5efbc">Menu</span></button>
     </div>
   </div>
 </header>
@@ -103,12 +104,12 @@
 
 <main id="main">
   <section class="page-hero"><div class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html">Home</a></li><li><a href="../../services/tax-preparation/index.html">Our Services</a></li><li aria-current="page">Other Services</li></ol></nav>
-    <span class="eyebrow">Our Services · Other Services</span>
-    <h1>Other Tax &amp; Business Services</h1>
-    <p class="lead">Beyond annual returns, life brings other tax tasks: fixing a past return, catching up on missed years, getting an ITIN or EIN, or keeping business books in order. Our Herndon team handles these with the same care and confidentiality we have provided for over 18 years.</p>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html" data-text="p/services/other-services#70f8bb9a8a">Home</a></li><li><a href="../../services/tax-preparation/index.html" data-text="p/services/other-services#7a772597f4">Our Services</a></li><li aria-current="page" data-text="p/services/other-services#2e1cb49818">Other Services</li></ol></nav>
+    <span class="eyebrow" data-text="p/services/other-services#9f19b39f9d">Our Services · Other Services</span>
+    <h1 data-text="p/services/other-services#9faf33f5ca">Other Tax &amp; Business Services</h1>
+    <p class="lead" data-text="p/services/other-services#bcb68414de">Beyond annual returns, life brings other tax tasks: fixing a past return, catching up on missed years, getting an ITIN or EIN, or keeping business books in order. Our Herndon team handles these with the same care and confidentiality we have provided for over 18 years.</p>
     <div class="btn-row mt-2">
-      <a class="btn btn-primary" href="../../about-us/index.html#appointment">Request an Appointment</a>
+      <a class="btn btn-primary" href="../../about-us/index.html#appointment" data-text="p/services/other-services#6c4a1dd83b">Request an Appointment</a>
       <a class="btn btn-ghost-light" data-bind-tel="office.phone_office" href="tel:+17036570344">Call <span data-bind="office.phone_office">703-657-0344</span></a>
     </div>
   </div></section>
@@ -117,56 +118,56 @@
 
   <section class="section"><div class="container">
     <div class="section-head">
-      <span class="eyebrow">Additional services</span>
-      <h2>Help with the tax tasks in between</h2>
-      <p>Not sure whether your situation fits? Call us or request an appointment and we will tell you honestly whether we can help.</p>
+      <span class="eyebrow" data-text="p/services/other-services#93eeee0ee9">Additional services</span>
+      <h2 data-text="p/services/other-services#0a68658150">Help with the tax tasks in between</h2>
+      <p data-text="p/services/other-services#86ef04dc1b">Not sure whether your situation fits? Call us or request an appointment and we will tell you honestly whether we can help.</p>
     </div>
     <div class="grid grid-3">
       <div class="card">
         <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span>
-        <h3>Bookkeeping support</h3>
-        <p>Organized income and expense records for small businesses and nonprofits, so tax time is smoother and you have a clearer view of how your business is doing.</p>
+        <h3 data-text="p/services/other-services#9431b64dc4">Bookkeeping support</h3>
+        <p data-text="p/services/other-services#8300f55106">Organized income and expense records for small businesses and nonprofits, so tax time is smoother and you have a clearer view of how your business is doing.</p>
       </div>
       <div class="card">
         <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
-        <h3>Amended returns (Form 1040-X)</h3>
-        <p>Received a corrected W-2 or 1099, forgot a credit, or need to change filing status? We review the original return and prepare an amended federal and state return when appropriate.</p>
+        <h3 data-text="p/services/other-services#d3b4cf46f1">Amended returns (Form 1040-X)</h3>
+        <p data-text="p/services/other-services#213dbe43f3">Received a corrected W-2 or 1099, forgot a credit, or need to change filing status? We review the original return and prepare an amended federal and state return when appropriate.</p>
       </div>
       <div class="card">
         <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M14 10h5M14 14h4"/></svg></span>
-        <h3>ITIN applications (Form W-7)</h3>
-        <p>Assistance preparing Form W-7 for taxpayers, spouses and dependents who need an Individual Taxpayer Identification Number, usually filed together with a tax return.</p>
+        <h3 data-text="p/services/other-services#d8d9e7677d">ITIN applications (Form W-7)</h3>
+        <p data-text="p/services/other-services#5793fc9ed6">Assistance preparing Form W-7 for taxpayers, spouses and dependents who need an Individual Taxpayer Identification Number, usually filed together with a tax return.</p>
       </div>
       <div class="card">
         <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg></span>
-        <h3>EIN assistance</h3>
-        <p>Help obtaining an Employer Identification Number for a new business, LLC, partnership, estate or nonprofit organization.</p>
+        <h3 data-text="p/services/other-services#d7b308e1d9">EIN assistance</h3>
+        <p data-text="p/services/other-services#0a1d238484">Help obtaining an Employer Identification Number for a new business, LLC, partnership, estate or nonprofit organization.</p>
       </div>
       <div class="card">
         <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
-        <h3>Prior-year &amp; unfiled returns</h3>
-        <p>Behind on filing? It happens. We help you gather records and prepare past-due returns so you can get back in good standing, without judgment.</p>
+        <h3 data-text="p/services/other-services#f93dbe4086">Prior-year &amp; unfiled returns</h3>
+        <p data-text="p/services/other-services#f613d722ae">Behind on filing? It happens. We help you gather records and prepare past-due returns so you can get back in good standing, without judgment.</p>
       </div>
       <div class="card">
         <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
-        <h3>Extensions</h3>
-        <p>Need more time? We file extension requests for individuals and businesses. Remember, an extension gives more time to file, not more time to pay any tax owed.</p>
+        <h3 data-text="p/services/other-services#656bcfe284">Extensions</h3>
+        <p data-text="p/services/other-services#e1ca98ea8b">Need more time? We file extension requests for individuals and businesses. Remember, an extension gives more time to file, not more time to pay any tax owed.</p>
       </div>
       <div class="card">
         <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg></span>
-        <h3>Tax transcripts help</h3>
-        <p>Need proof of income for a mortgage, student aid or immigration paperwork, or missing old records? We help you request IRS transcripts and understand what they show.</p>
+        <h3 data-text="p/services/other-services#2d41816986">Tax transcripts help</h3>
+        <p data-text="p/services/other-services#f8d7c3c23a">Need proof of income for a mortgage, student aid or immigration paperwork, or missing old records? We help you request IRS transcripts and understand what they show.</p>
       </div>
       <div class="card">
         <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
-        <h3>Multi-state returns</h3>
-        <p>Moved during the year, or live in Virginia and work in another state? We prepare resident, part-year and nonresident returns for all 50 states and U.S. territories.</p>
+        <h3 data-text="p/services/other-services#c5090e1cd0">Multi-state returns</h3>
+        <p data-text="p/services/other-services#2202dcae7d">Moved during the year, or live in Virginia and work in another state? We prepare resident, part-year and nonresident returns for all 50 states and U.S. territories.</p>
       </div>
       <div class="card">
         <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
-        <h3>Document scanning &amp; secure delivery</h3>
-        <p>Scan W-2s, 1099s and receipts with your phone camera and send them securely through our free client app. No email attachments needed.</p>
-        <a class="card-link" href="../../our-apps/master-tax-service-app/index.html">About the client app →</a>
+        <h3 data-text="p/services/other-services#b74d4ce86f">Document scanning &amp; secure delivery</h3>
+        <p data-text="p/services/other-services#08714a8755">Scan W-2s, 1099s and receipts with your phone camera and send them securely through our free client app. No email attachments needed.</p>
+        <a class="card-link" href="../../our-apps/master-tax-service-app/index.html" data-text="p/services/other-services#00c3fda01c">About the client app →</a>
       </div>
     </div>
   </div></section>
@@ -174,34 +175,34 @@
   <section class="section section-alt"><div class="container">
     <div class="split">
       <div class="prose">
-        <span class="eyebrow">Getting started</span>
-        <h2>What to have ready</h2>
-        <p>Each service needs slightly different paperwork. In general, it helps to bring:</p>
+        <span class="eyebrow" data-text="p/services/other-services#76e7a3a3f9">Getting started</span>
+        <h2 data-text="p/services/other-services#09270361f2">What to have ready</h2>
+        <p data-text="p/services/other-services#42a20ee4e5">Each service needs slightly different paperwork. In general, it helps to bring:</p>
         <ul class="check-list">
-          <li>Photo ID and identification documents for each person involved</li>
-          <li>Any prior returns related to the request, especially for amended or past-due returns</li>
-          <li>Letters or notices you have received from the IRS or a state tax agency</li>
-          <li>Income records (W-2s, 1099s) for each year being filed</li>
-          <li>For ITIN applications, original or certified identity documents as required by the IRS</li>
+          <li data-text="p/services/other-services#80ddcfc314">Photo ID and identification documents for each person involved</li>
+          <li data-text="p/services/other-services#a8fbaffaf2">Any prior returns related to the request, especially for amended or past-due returns</li>
+          <li data-text="p/services/other-services#25ce0b6bce">Letters or notices you have received from the IRS or a state tax agency</li>
+          <li data-text="p/services/other-services#f59db7c6ed">Income records (W-2s, 1099s) for each year being filed</li>
+          <li data-text="p/services/other-services#a12dcd5814">For ITIN applications, original or certified identity documents as required by the IRS</li>
         </ul>
-        <p>See our complete <a href="../../general-information/index.html#checklists">document checklists</a>. Got a tax letter? Our <a href="../../services/tax-consultancy/index.html">tax consultancy service</a> explains how we help with notices.</p>
+        <p><span data-text="p/services/other-services#4189dcf1e8">See our complete</span> <a href="../../general-information/index.html#checklists" data-text="p/services/other-services#6a46db35cb">document checklists</a><span data-text="p/services/other-services#4544a22ecc">. Got a tax letter? Our</span> <a href="../../services/tax-consultancy/index.html" data-text="p/services/other-services#113ff2a6a7">tax consultancy service</a> <span data-text="p/services/other-services#39db533ba1">explains how we help with notices.</span></p>
       </div>
       <div>
         <div class="card card-accent">
           <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
-          <h3>Use the Master Tax Service app</h3>
-          <p>Our free client app, our virtual office on iPhone (Android coming soon), lets you:</p>
+          <h3 data-text="p/services/other-services#336a054d5a">Use the Master Tax Service app</h3>
+          <p data-text="p/services/other-services#2d257876db">Our free client app, our virtual office on iPhone (Android coming soon), lets you:</p>
           <ul class="check-list">
-            <li>Book and manage appointments</li>
-            <li>Scan and send documents securely</li>
-            <li>Review and sign documents from our office</li>
-            <li>Check the document checklist and our fee schedule</li>
+            <li data-text="p/services/other-services#39c2c29e6a">Book and manage appointments</li>
+            <li data-text="p/services/other-services#512cfad1f3">Scan and send documents securely</li>
+            <li data-text="p/services/other-services#8491799599">Review and sign documents from our office</li>
+            <li data-text="p/services/other-services#c54e955b6a">Check the document checklist and our fee schedule</li>
           </ul>
-          <a class="btn btn-navy btn-sm mt-2" href="../../our-apps/master-tax-service-app/index.html">Learn about the app</a>
+          <a class="btn btn-navy btn-sm mt-2" href="../../our-apps/master-tax-service-app/index.html" data-text="p/services/other-services#08c7b19765">Learn about the app</a>
         </div>
         <div class="notice notice-secure">
-          <strong>Keep sensitive information secure</strong>
-          <p>Please never email Social Security numbers, ITINs, bank details or tax documents, and never enter them in our website forms. Use the app or a secure link from our office.</p>
+          <strong data-text="p/services/other-services#1b62658901">Keep sensitive information secure</strong>
+          <p data-text="p/services/other-services#6f1f628dea">Please never email Social Security numbers, ITINs, bank details or tax documents, and never enter them in our website forms. Use the app or a secure link from our office.</p>
         </div>
       </div>
     </div>
@@ -209,36 +210,36 @@
 
   <section class="section"><div class="container narrow">
     <div class="section-head">
-      <span class="eyebrow">FAQ</span>
-      <h2>Common questions</h2>
+      <span class="eyebrow" data-text="p/services/other-services#03688ba6aa">FAQ</span>
+      <h2 data-text="p/services/other-services#f07ac22a9e">Common questions</h2>
     </div>
     <div class="faq">
-      <details><summary>I haven't filed in a few years. What should I do?</summary><div class="faq-body"><p>Contact us as soon as you can. Filing sooner rather than later generally limits additional penalties and interest, and if you are owed refunds for past years, there are time limits for claiming them. We help you gather records, request IRS transcripts if documents are missing, and prepare each past-due return.</p></div></details>
-      <details><summary>When should I file an amended return?</summary><div class="faq-body"><p>An amended return may be needed if you receive a corrected tax form, discover income you left out, or missed a credit or deduction you qualified for. Not every error requires an amendment, and the IRS often corrects simple math errors on its own. Bring us your original return and the new information, and we will tell you whether amending makes sense.</p></div></details>
-      <details><summary>Does an extension give me more time to pay?</summary><div class="faq-body"><p>No. An extension gives you more time to file your return, but any tax owed is still generally due by the original deadline, typically April 15 (or the next business day) for individuals. Verify current deadlines at IRS.gov.</p></div></details>
+      <details><summary data-text="p/services/other-services#94795539f2">I haven't filed in a few years. What should I do?</summary><div class="faq-body"><p data-text="p/services/other-services#06bfc38049">Contact us as soon as you can. Filing sooner rather than later generally limits additional penalties and interest, and if you are owed refunds for past years, there are time limits for claiming them. We help you gather records, request IRS transcripts if documents are missing, and prepare each past-due return.</p></div></details>
+      <details><summary data-text="p/services/other-services#c42f928b6a">When should I file an amended return?</summary><div class="faq-body"><p data-text="p/services/other-services#d4ada61000">An amended return may be needed if you receive a corrected tax form, discover income you left out, or missed a credit or deduction you qualified for. Not every error requires an amendment, and the IRS often corrects simple math errors on its own. Bring us your original return and the new information, and we will tell you whether amending makes sense.</p></div></details>
+      <details><summary data-text="p/services/other-services#bef0f94730">Does an extension give me more time to pay?</summary><div class="faq-body"><p data-text="p/services/other-services#4d4ae4c797">No. An extension gives you more time to file your return, but any tax owed is still generally due by the original deadline, typically April 15 (or the next business day) for individuals. Verify current deadlines at IRS.gov.</p></div></details>
     </div>
   </div></section>
 
   <section class="section section-alt"><div class="container">
     <div class="section-head center">
-      <span class="eyebrow">Our core services</span>
-      <h2>Explore more ways we can help</h2>
+      <span class="eyebrow" data-text="p/services/other-services#b74f3cd93f">Our core services</span>
+      <h2 data-text="p/services/other-services#c11edd59f3">Explore more ways we can help</h2>
     </div>
     <div class="grid grid-3">
       <div class="card">
-        <h3>Tax Preparation</h3>
-        <p>Individual, small business and tax-exempt organization returns.</p>
-        <a class="card-link" href="../../services/tax-preparation/index.html">Tax preparation →</a>
+        <h3 data-text="p/services/other-services#4ee93017ac">Tax Preparation</h3>
+        <p data-text="p/services/other-services#6f553afa83">Individual, small business and tax-exempt organization returns.</p>
+        <a class="card-link" href="../../services/tax-preparation/index.html" data-text="p/services/other-services#856d9d34b8">Tax preparation →</a>
       </div>
       <div class="card">
-        <h3>eFiling with IRS &amp; States</h3>
-        <p>Secure electronic filing with acceptance confirmation and refund tracking.</p>
-        <a class="card-link" href="../../services/efiling/index.html">eFiling →</a>
+        <h3 data-text="p/services/other-services#4537c9e5e9">eFiling with IRS &amp; States</h3>
+        <p data-text="p/services/other-services#dd77d359c9">Secure electronic filing with acceptance confirmation and refund tracking.</p>
+        <a class="card-link" href="../../services/efiling/index.html" data-text="p/services/other-services#8459c386dc">eFiling →</a>
       </div>
       <div class="card">
-        <h3>Tax Consultancy</h3>
-        <p>Planning, entity selection, nonprofit compliance and help with notices.</p>
-        <a class="card-link" href="../../services/tax-consultancy/index.html">Tax consultancy →</a>
+        <h3 data-text="p/services/other-services#1f0cf037a3">Tax Consultancy</h3>
+        <p data-text="p/services/other-services#31ffcf01d5">Planning, entity selection, nonprofit compliance and help with notices.</p>
+        <a class="card-link" href="../../services/tax-consultancy/index.html" data-text="p/services/other-services#6af4526792">Tax consultancy →</a>
       </div>
     </div>
   </div></section>
@@ -246,15 +247,15 @@
   <section class="section-sm"><div class="container">
     <div class="cta-band">
       <div>
-        <h2>Have a tax task that can't wait?</h2>
-        <p>Tell us what you need. We'll let you know how we can help.</p>
+        <h2 data-text="p/services/other-services#9bc1d896d8">Have a tax task that can't wait?</h2>
+        <p data-text="p/services/other-services#82d906f36e">Tell us what you need. We'll let you know how we can help.</p>
       </div>
       <div class="btn-row">
-        <a class="btn btn-light" href="../../about-us/index.html#appointment">Request an Appointment</a>
+        <a class="btn btn-light" href="../../about-us/index.html#appointment" data-text="p/services/other-services#6c4a1dd83b">Request an Appointment</a>
         <a class="btn btn-ghost-light" data-bind-tel="office.phone_office" href="tel:+17036570344">Call <span data-bind="office.phone_office">703-657-0344</span></a>
       </div>
     </div>
-    <p class="disclaimer">The information on this page is general in nature and is not tax, legal or financial advice. Advice is provided only after an engagement letter is signed. Availability of specific services is subject to confirmation. Verify current rules and deadlines at IRS.gov.</p>
+    <p class="disclaimer" data-text="p/services/other-services#db91daa1a1">The information on this page is general in nature and is not tax, legal or financial advice. Advice is provided only after an engagement letter is signed. Availability of specific services is subject to confirmation. Verify current rules and deadlines at IRS.gov.</p>
   </div></section>
 </main>
 <footer class="site-footer">
@@ -262,45 +263,45 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="footer-logo" href="../../index.html" aria-label="Master Tax Service, LLC home"><img data-bind-src="theme.logo_url" src="../../assets/img/logo.png" alt="Master Tax Service, LLC" width="1351" height="649"></a>
-        <p class="mt-2">Individual, small business, and nonprofit tax returns for over 18 years. Serving Northern Virginia, Maryland and Washington, DC, and filing for clients in all 50 states and U.S. territories.</p>
-        <p><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br>Office: <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a><br>Cell: <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a><br><a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a></p>
+        <p class="mt-2" data-text="g#04267ed6be">Individual, small business, and nonprofit tax returns for over 18 years. Serving Northern Virginia, Maryland and Washington, DC, and filing for clients in all 50 states and U.S. territories.</p>
+        <p><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br><span data-text="g#0e06bf04ec">Office:</span> <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a><br><span data-text="g#5f275311f3">Cell:</span> <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a><br><a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a></p>
       </div>
       <div>
-        <h2>Services</h2>
+        <h2 data-text="g#5cbd584046">Services</h2>
         <ul class="footer-links">
-          <li><a href="../../services/tax-preparation/index.html">Tax Preparation</a></li>
-          <li><a href="../../services/efiling/index.html">eFiling with IRS &amp; States</a></li>
-          <li><a href="../../services/tax-consultancy/index.html">Tax Consultancy</a></li>
-          <li><a href="../../services/other-services/index.html">Other Services</a></li>
+          <li><a href="../../services/tax-preparation/index.html" data-text="g#4ee93017ac">Tax Preparation</a></li>
+          <li><a href="../../services/efiling/index.html" data-text="g#4537c9e5e9">eFiling with IRS &amp; States</a></li>
+          <li><a href="../../services/tax-consultancy/index.html" data-text="g#1f0cf037a3">Tax Consultancy</a></li>
+          <li><a href="../../services/other-services/index.html" data-text="g#2e1cb49818">Other Services</a></li>
         </ul>
       </div>
       <div>
-        <h2>Resources</h2>
+        <h2 data-text="g#87df60de33">Resources</h2>
         <ul class="footer-links">
-          <li><a href="../../general-information/index.html">General Information</a></li>
-          <li><a href="../../general-information/index.html#checklists">Document Checklists</a></li>
-          <li><a href="../../general-information/index.html#faq">FAQ</a></li>
-          <li><a href="../../tax-laws-update/index.html">Tax Laws Update</a></li>
+          <li><a href="../../general-information/index.html" data-text="g#c593abd61b">General Information</a></li>
+          <li><a href="../../general-information/index.html#checklists" data-text="g#945ba77ec9">Document Checklists</a></li>
+          <li><a href="../../general-information/index.html#faq" data-text="g#03688ba6aa">FAQ</a></li>
+          <li><a href="../../tax-laws-update/index.html" data-text="g#d770ec8e09">Tax Laws Update</a></li>
         </ul>
       </div>
       <div>
-        <h2>Company</h2>
+        <h2 data-text="g#7a1994999d">Company</h2>
         <ul class="footer-links">
-          <li><a href="../../about-us/index.html">About Us</a></li>
-          <li><a href="../../about-us/index.html#appointment">Book a Consultation</a></li>
-          <li><a href="../../our-apps/master-tax-service-app/index.html">Client App</a></li>
-          <li><a href="../../our-apps/tax-office-platform/index.html">For Tax Offices</a></li>
-          <li><a href="../../support/index.html">App Support</a></li>
+          <li><a href="../../about-us/index.html" data-text="g#c887b9d3b3">About Us</a></li>
+          <li><a href="../../about-us/index.html#appointment" data-text="g#685ab823b2">Book a Consultation</a></li>
+          <li><a href="../../our-apps/master-tax-service-app/index.html" data-text="g#5bc845bd04">Client App</a></li>
+          <li><a href="../../our-apps/tax-office-platform/index.html" data-text="g#60487253d5">For Tax Offices</a></li>
+          <li><a href="../../support/index.html" data-text="g#3fc82c85ac">App Support</a></li>
         </ul>
       </div>
     </div>
-    <p class="footer-disclaimer mt-2">The information on this website is general in nature and is not tax, legal, or financial advice. A preparer–client relationship begins only after an engagement letter is signed. Please do not send Social Security numbers, tax documents, or other sensitive information through our contact form or by regular email.</p>
+    <p class="footer-disclaimer mt-2" data-text="g#972f69d8cb">The information on this website is general in nature and is not tax, legal, or financial advice. A preparer–client relationship begins only after an engagement letter is signed. Please do not send Social Security numbers, tax documents, or other sensitive information through our contact form or by regular email.</p>
     <div class="footer-bottom">
-      <span>© <span data-year>2026</span> Master Tax Service, LLC. All rights reserved.</span>
+      <span>© <span data-year>2026</span> <span data-text="g#8c5bf00019">Master Tax Service, LLC. All rights reserved.</span></span>
       <ul>
-        <li><a href="../../privacy-policy/index.html">Privacy Policy</a></li>
-        <li><a href="../../terms-of-use/index.html">Terms of Use</a></li>
-        <li><a href="../../admin/index.html">Staff sign-in</a></li>
+        <li><a href="../../privacy-policy/index.html" data-text="g#9db108ba6b">Privacy Policy</a></li>
+        <li><a href="../../terms-of-use/index.html" data-text="g#97738411d6">Terms of Use</a></li>
+        <li><a href="../../admin/index.html" data-text="g#ed04210b04">Staff sign-in</a></li>
       </ul>
     </div>
   </div>

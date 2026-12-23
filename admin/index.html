@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="../assets/css/admin.css">
 <script src="../assets/js/config.js" defer></script>
 <script src="../assets/vendor/supabase-js-2.121.0.js" defer></script>
+<script src="../assets/data/pages.js" defer></script>
 <script src="../assets/js/admin.js" defer></script>
 </head>
 <body class="adm">
@@ -155,6 +156,7 @@
         <ul>
           <li><button type="button" data-tab="figures">Tax figures &amp; deadlines</button></li>
           <li><button type="button" data-tab="posts">Tax law posts</button></li>
+          <li><button type="button" data-tab="pagetext">Page text</button></li>
           <li><button type="button" data-tab="office">Office &amp; contact</button></li>
           <li><button type="button" data-tab="about">About Us</button></li>
           <li><button type="button" data-tab="theme">Look &amp; logo</button></li>
@@ -164,6 +166,29 @@
       </nav>
 
       <div class="adm-content">
+
+        <!-- Page text -->
+        <section class="adm-panel" id="panel-pagetext" aria-labelledby="h-pagetext" hidden>
+          <div class="adm-panel-head">
+            <h1 class="adm-h1" id="h-pagetext">Page text</h1>
+            <p class="muted">Edit the words on any page: titles, headings, paragraphs, column headings, menu items and button labels. Change a box, then click <strong>Save page text</strong>. To go back to the original wording, click <strong>Reset</strong> next to that item.</p>
+          </div>
+          <div class="adm-card-form adm-pt-controls">
+            <div class="form-row">
+              <div class="field"><label for="pt-page">Page</label><select id="pt-page"></select></div>
+              <div class="field"><label for="pt-search">Find text on this page</label><input id="pt-search" type="search" placeholder="Type a word, e.g. deadline"></div>
+            </div>
+            <p class="muted adm-small" id="pt-count" aria-live="polite"></p>
+            <p class="adm-small"><a id="pt-view" href="../index.html" target="_blank" rel="noopener">Open this page on the website<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </div>
+          <form id="form-pagetext" novalidate>
+            <div id="pt-list"><p class="muted">Loading…</p></div>
+            <div class="adm-savebar">
+              <button type="submit" class="btn btn-primary" disabled>Save page text</button>
+              <span class="adm-savemeta" id="meta-pagetext"></span>
+            </div>
+          </form>
+        </section>
 
         <!-- 1. Tax figures -->
         <section class="adm-panel" id="panel-figures" aria-labelledby="h-figures" hidden>

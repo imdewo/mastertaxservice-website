@@ -55,6 +55,7 @@
     var logo = safeUrl(get(c, "theme.logo_url"));
     if (logo) document.querySelectorAll("[data-bind-src]").forEach(function (el) { el.setAttribute("src", logo); });
     applyTheme(c.theme || {});
+    applyPageText(c.page_text);
     if (c.deadlines && c.deadlines.sections && typeof window.renderDeadlines === "function") {
       window.TAX_DEADLINES = c.deadlines;
       window.renderDeadlines(c.deadlines);
@@ -63,6 +64,22 @@
       window.TAX_UPDATES = c.tax_figures;
       window.renderTaxFigures(c.tax_figures);
     }
+  }
+
+  /* Owner's edits to page text (headings, paragraphs, menus, buttons). Plain text only. */
+  function applyPageText(map) {
+    if (!map || typeof map !== "object") return;
+    document.querySelectorAll("[data-text]").forEach(function (el) {
+      var v = map[el.getAttribute("data-text")];
+      if (typeof v !== "string" || !v.trim()) return;
+      if (!el.hasAttribute("data-text-orig")) el.setAttribute("data-text-orig", el.textContent);
+      var orig = el.getAttribute("data-text-orig");
+      var lead = (orig.match(/^\s*/) || [""])[0], trail = (orig.match(/\s*$/) || [""])[0];
+      el.textContent = lead + v.trim() + trail;
+    });
+    var page = document.querySelector('meta[name="mts-page"]');
+    var t = page && map[page.getAttribute("content") + ":title"];
+    if (typeof t === "string" && t.trim()) document.title = t.trim() + " | Master Tax Service, LLC";
   }
 
   function applyTheme(t) {
