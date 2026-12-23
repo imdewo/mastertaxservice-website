@@ -159,6 +159,7 @@
           <li><button type="button" data-tab="home">Home page</button></li>
           <li><button type="button" data-tab="pagetext">Page text</button></li>
           <li><button type="button" data-tab="blocks">Page additions</button></li>
+          <li><button type="button" data-tab="menus">Menus</button></li>
           <li><button type="button" data-tab="office">Office &amp; contact</button></li>
           <li><button type="button" data-tab="about">About Us</button></li>
           <li><button type="button" data-tab="theme">Look &amp; logo</button></li>
@@ -204,6 +205,42 @@
             <div class="adm-savebar">
               <button type="submit" class="btn btn-primary" disabled>Save page additions</button>
               <span class="adm-savemeta" id="meta-blocks"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Menus -->
+        <section class="adm-panel" id="panel-menus" aria-labelledby="h-menus" hidden>
+          <div class="adm-panel-head">
+            <h1 class="adm-h1" id="h-menus">Menus</h1>
+            <p class="muted">Rename, reorder, hide or add items in the website’s top menu and its dropdowns, and rename or reorder this dashboard’s own menu. Page headings and other wording are under <strong>Page text</strong>.</p>
+          </div>
+          <form id="form-nav" novalidate>
+            <div class="adm-card-form">
+              <h2 class="adm-h2">Website top menu</h2>
+              <p class="hint">An item that has dropdown items opens a dropdown when clicked, so its own link isn’t used. Links: a page on this site starting with <code>/</code> (pick from the list), or a full <code>https://</code> address. Type <code>{years}</code> to show the years in business. Once you save here, change menu names here rather than in Page text.</p>
+              <div id="nav-list"></div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-navy" id="nav-add">+ Add menu item</button>
+                <button type="button" class="btn btn-sm btn-outline" id="nav-reset">Start over from the original menu</button>
+              </div>
+              <datalist id="nav-pages"></datalist>
+            </div>
+            <div class="adm-savebar">
+              <button type="submit" class="btn btn-primary" disabled>Save website menu</button>
+              <span class="adm-savemeta" id="meta-nav"></span>
+            </div>
+          </form>
+          <form id="form-adminmenu" novalidate>
+            <div class="adm-card-form">
+              <h2 class="adm-h2">Dashboard menu (this admin area)</h2>
+              <p class="hint">Rename the items on the left and change their order. This changes the menu for every admin.</p>
+              <ol class="adm-list-editor" id="am-list"></ol>
+              <button type="button" class="btn btn-sm btn-outline" id="am-reset">Restore original names and order</button>
+            </div>
+            <div class="adm-savebar">
+              <button type="submit" class="btn btn-primary" disabled>Save dashboard menu</button>
+              <span class="adm-savemeta" id="meta-admin-menu"></span>
             </div>
           </form>
         </section>

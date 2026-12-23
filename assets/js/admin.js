@@ -62,7 +62,7 @@
   // taken from the page so it also works in the --relative (preview / sub-folder) build
   var DEFAULT_LOGO = (document.getElementById("adm-logo") && document.getElementById("adm-logo").getAttribute("src")) || "/assets/img/logo.svg";
   var CATEGORIES = { federal: "Federal (IRS)", virginia: "Virginia", business: "Small Business", nonprofit: "Nonprofit" };
-  var CONTENT_LABELS = { office: "Office & contact", about: "About Us", theme: "Look & logo", tax_figures: "Tax figures", deadlines: "Filing deadlines", page_text: "Page text", home: "Home page", page_blocks: "Page additions" };
+  var CONTENT_LABELS = { office: "Office & contact", about: "About Us", theme: "Look & logo", tax_figures: "Tax figures", deadlines: "Filing deadlines", page_text: "Page text", home: "Home page", page_blocks: "Page additions", nav: "Website menu", admin_menu: "Dashboard menu" };
 
   /* Supabase errors in plain words */
   function friendly(err) {
@@ -344,7 +344,7 @@
   }
 
   /* ---------------------------------------------------------------- dashboard shell */
-  var TABS = ["figures", "posts", "home", "pagetext", "blocks", "office", "about", "theme", "admins", "history"];
+  var TABS = ["figures", "posts", "home", "pagetext", "blocks", "menus", "office", "about", "theme", "admins", "history"];
   var loaders = {};
   function bindDashboard() {
     $$(".adm-nav [data-tab]").forEach(function (b) {
@@ -356,6 +356,7 @@
     bindHome();
     bindBlocks();
     bindOfficePhoto();
+    bindMenus();
     bindSimpleForm("office", "#form-office", "of-");
     bindSimpleForm("about", "#form-about", "ab-");
     bindTheme();
@@ -376,6 +377,7 @@
     if (tab === "pagetext") ensurePageText();
     if (tab === "home") ensureHome();
     if (tab === "blocks") ensureBlocks();
+    if (tab === "menus") ensureMenus();
     if (focus) { var h = $("#panel-" + tab + " h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); } }
   }
 
@@ -404,6 +406,9 @@
       if ((!onlyKey || onlyKey === "page_text") && pt.loaded && !state.dirty.pagetext) loadPtValues();
       if ((!onlyKey || onlyKey === "home") && homeState.loaded && !state.dirty.home) initHome();
       if ((!onlyKey || onlyKey === "page_blocks") && bl.loaded && !state.dirty.blocks) initBlocks();
+      if (!onlyKey || onlyKey === "admin_menu") applyAdminMenu();
+      if ((!onlyKey || onlyKey === "nav") && mn.loaded && !state.dirty.nav) initNav();
+      if ((!onlyKey || onlyKey === "admin_menu") && mn.loaded && !state.dirty.adminmenu) initAdminMenuEditor();
     }).catch(function (err) { toast("Couldn't load website content: " + friendly(err), true); });
   }
 
@@ -463,7 +468,7 @@
     state.dirty[panel] = !!on;
     var btn = panel === "figures" ? $("#save-figures") : panel === "post" ? null : $("#form-" + panel + " button[type=submit]");
     if (btn && btn.getAttribute("aria-busy") !== "true") btn.disabled = !on;
-    var navBtn = $('.adm-nav [data-tab="' + (panel === "post" ? "posts" : panel) + '"]');
+    var navBtn = $('.adm-nav [data-tab="' + (panel === "post" ? "posts" : (panel === "nav" || panel === "adminmenu") ? "menus" : panel) + '"]');
     if (navBtn) {
       navBtn.classList.toggle("is-dirty", !!on);
       var sr = $(".adm-sr-dirty", navBtn);
@@ -1006,6 +1011,209 @@
     });
   }
 
+  /* ---------------------------------------------------------------- menus */
+  var mn = { loaded: false, items: [], am: [] };
+  var AM_DEFAULT = null; // [{tab, label}] as shipped
+  function amDefault() {
+    if (!AM_DEFAULT) AM_DEFAULT = $$(".adm-nav [data-tab]").map(function (b) {
+      if (!b.dataset.origLabel) b.dataset.origLabel = b.textContent;
+      return { tab: b.dataset.tab, label: b.dataset.origLabel };
+    });
+    return AM_DEFAULT;
+  }
+  // Apply the saved dashboard menu (names + order) for every admin
+  function applyAdminMenu() {
+    var def = amDefault(), cfg = state.content.admin_menu || {}, labels = cfg.labels || {};
+    var order = Array.isArray(cfg.order) ? cfg.order.filter(function (t) { return TABS.indexOf(t) !== -1; }) : [];
+    def.forEach(function (d) { if (order.indexOf(d.tab) === -1) order.push(d.tab); });
+    var ul = $(".adm-nav ul") || $(".adm-nav ol");
+    order.forEach(function (t) {
+      var b = $('.adm-nav [data-tab="' + t + '"]'); if (!b) return;
+      var d = def.filter(function (x) { return x.tab === t; })[0];
+      var lab = normText(labels[t]); b.textContent = lab || (d ? d.label : b.textContent);
+      if (ul && b.parentNode && b.parentNode.parentNode === ul) ul.appendChild(b.parentNode);
+    });
+  }
+  function siteHref(raw) {
+    var root = siteRoot(), u;
+    try { u = new URL(raw, root + "index.html"); } catch (x) { return raw; }
+    if (u.href.indexOf(root) === 0) {
+      var rest = u.href.slice(root.length).replace(/^index\.html/, "").replace(/\/index\.html/, "/");
+      return "/" + rest;
+    }
+    return u.href;
+  }
+  function defaultNav() {
+    return fetch(siteRoot() + "index.html", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+      var doc = new DOMParser().parseFromString(t, "text/html"), over = state.content.page_text || {};
+      function label(node) {
+        if (!node) return "";
+        var c = node.cloneNode(true);
+        if (c.tagName !== "SMALL") c.querySelectorAll("small").forEach(function (x) { x.remove(); });
+        c.querySelectorAll("svg").forEach(function (x) { x.remove(); });
+        // show the owner's Page text edits, if any
+        [c].concat(Array.prototype.slice.call(c.querySelectorAll("[data-text]"))).forEach(function (x) {
+          var k = x.getAttribute && x.getAttribute("data-text");
+          if (k && typeof over[k] === "string") x.textContent = over[k];
+        });
+        c.querySelectorAll('[data-bind="about.years"]').forEach(function (x) { x.textContent = "{years}"; });
+        return normText(c.textContent);
+      }
+      return Array.prototype.map.call(doc.querySelectorAll("#main-nav > ul > li"), function (li) {
+        var tog = li.querySelector(":scope > .nav-toggle"), a = li.querySelector(":scope > a");
+        var item = { label: label(tog || a), href: a ? siteHref(a.getAttribute("href")) : "", hidden: false, children: [] };
+        li.querySelectorAll(":scope > .dropdown > li > a").forEach(function (k) {
+          var sm = k.querySelector("small");
+          item.children.push({ label: label(k), href: siteHref(k.getAttribute("href")), desc: sm ? label(sm) : "", hidden: false });
+        });
+        return item;
+      });
+    });
+  }
+  function ensureMenus() {
+    if (mn.loaded) return;
+    mn.loaded = true;
+    var dl = $("#nav-pages"); clear(dl);
+    (window.MTS_PAGES || []).forEach(function (p) {
+      if (p.id === "p/404") return;
+      dl.appendChild(el("option", { value: "/" + p.file.replace(/index\.html$/, ""), text: p.title }));
+    });
+    initNav();
+    initAdminMenuEditor();
+  }
+  function initNav() {
+    var saved = state.content.nav;
+    if (saved && Array.isArray(saved.items) && saved.items.length) {
+      mn.items = clone(saved.items); renderNav(); setDirty("nav", false); savedMeta($("#meta-nav"), "nav"); return;
+    }
+    defaultNav().then(function (items) { mn.items = items; renderNav(); setDirty("nav", false); savedMeta($("#meta-nav"), "nav"); })
+      .catch(function () { mn.items = []; renderNav(); });
+  }
+  function navField(label, input, cls) {
+    var id = "nv-" + Math.random().toString(36).slice(2, 9); input.id = id;
+    return el("div", { class: "field" + (cls ? " " + cls : "") }, el("label", { for: id, text: label }), input);
+  }
+  function renderNav() {
+    var list = $("#nav-list"); clear(list);
+    function ch() { setDirty("nav", true); }
+    if (!mn.items.length) list.appendChild(el("p", { class: "muted", text: "No menu items. Add one below, or start over from the original menu." }));
+    mn.items.forEach(function (it, i) {
+      if (!Array.isArray(it.children)) it.children = [];
+      function inp(obj, key, ph, list) {
+        var x = el("input", { type: "text", value: obj[key] || "", maxlength: 300, placeholder: ph || "", oninput: function (e) { obj[key] = e.target.value; ch(); } });
+        if (list) x.setAttribute("list", "nav-pages");
+        return x;
+      }
+      function hideBox(obj, what) {
+        var cb = el("input", { type: "checkbox", onchange: function (e) { obj.hidden = e.target.checked; ch(); card.classList.toggle("is-hidden-item", !!it.hidden); } });
+        cb.checked = !!obj.hidden;
+        return el("label", { class: "adm-check" }, cb, " Hide " + what);
+      }
+      var name = normText(it.label) || "New item";
+      var kidsWrap = el("ol", { class: "adm-nav-kids" });
+      it.children.forEach(function (k, j) {
+        kidsWrap.appendChild(el("li", { class: "adm-nav-kid" + (k.hidden ? " is-hidden-item" : "") },
+          el("div", { class: "form-row adm-nav-row" },
+            navField("Dropdown item name", inp(k, "label")),
+            navField("Link", inp(k, "href", "/about-us/", true)),
+            navField("Small description (optional)", inp(k, "desc"))),
+          el("div", { class: "adm-row-actions" }, hideBox(k, "this item"),
+            iconBtn("Move \u201c" + (k.label || "item") + "\u201d up", "\u2191", function () { move(it.children, j, -1); renderNav(); ch(); }, { disabled: j === 0 }),
+            iconBtn("Move \u201c" + (k.label || "item") + "\u201d down", "\u2193", function () { move(it.children, j, 1); renderNav(); ch(); }, { disabled: j === it.children.length - 1 }),
+            iconBtn("Delete \u201c" + (k.label || "item") + "\u201d", "\u2715", function () { it.children.splice(j, 1); renderNav(); ch(); }, { danger: true }))));
+      });
+      var card = el("section", { class: "adm-card-form adm-nav-card" + (it.hidden ? " is-hidden-item" : ""), "aria-label": "Menu item " + (i + 1) },
+        el("div", { class: "adm-section-head" },
+          el("h3", { class: "adm-h3", text: (i + 1) + ". " + name + (it.children.length ? "  (dropdown)" : "") }),
+          el("div", { class: "adm-section-actions" },
+            iconBtn("Move " + name + " up", "\u2191", function () { move(mn.items, i, -1); renderNav(); ch(); }, { disabled: i === 0 }),
+            iconBtn("Move " + name + " down", "\u2193", function () { move(mn.items, i, 1); renderNav(); ch(); }, { disabled: i === mn.items.length - 1 }),
+            el("button", { type: "button", class: "btn btn-sm adm-btn-danger", onclick: function () {
+              if (!window.confirm("Remove \u201c" + name + "\u201d" + (it.children.length ? " and its dropdown items" : "") + " from the menu?")) return;
+              mn.items.splice(i, 1); renderNav(); ch(); } }, "Remove"))),
+        el("div", { class: "form-row" },
+          navField("Menu name", inp(it, "label")),
+          it.children.length ? el("div", { class: "field" }, el("p", { class: "hint", text: "Opens a dropdown (link not used)." })) : navField("Link", inp(it, "href", "/general-information/", true))),
+        hideBox(it, "from the website"),
+        it.children.length ? el("p", { class: "adm-small adm-kids-title", text: "Dropdown items" }) : null,
+        kidsWrap,
+        el("button", { type: "button", class: "btn btn-sm btn-outline", onclick: function () {
+          it.children.push({ label: "", href: "", desc: "", hidden: false }); renderNav(); ch();
+          var rows = $$(".adm-nav-card")[i].querySelectorAll(".adm-nav-kid input[type=text]"); if (rows.length) rows[rows.length - 3].focus();
+        } }, it.children.length ? "+ Add dropdown item" : "+ Turn into a dropdown (add an item)"));
+      list.appendChild(card);
+    });
+  }
+  function okLink(u) { u = String(u || "").trim(); return /^https:\/\//i.test(u) || /^\/(?!\/)/.test(u) || /^(mailto|tel):/i.test(u); }
+  function initAdminMenuEditor() {
+    var cfg = state.content.admin_menu || {}, labels = cfg.labels || {}, def = amDefault();
+    var order = Array.isArray(cfg.order) ? cfg.order.filter(function (t) { return TABS.indexOf(t) !== -1; }) : [];
+    def.forEach(function (d) { if (order.indexOf(d.tab) === -1) order.push(d.tab); });
+    mn.am = order.map(function (t) { var d = def.filter(function (x) { return x.tab === t; })[0]; return { tab: t, orig: d ? d.label : t, label: labels[t] || (d ? d.label : t) }; });
+    renderAdminMenuEditor(); setDirty("adminmenu", false); savedMeta($("#meta-admin-menu"), "admin_menu");
+  }
+  function renderAdminMenuEditor() {
+    var ol = $("#am-list"); clear(ol);
+    mn.am.forEach(function (r, i) {
+      ol.appendChild(el("li", { class: "adm-list-row" },
+        el("input", { type: "text", class: "adm-input", value: r.label, maxlength: 40, "aria-label": "Name for " + r.orig, oninput: function (e) { r.label = e.target.value; setDirty("adminmenu", true); } }),
+        el("span", { class: "muted adm-small", text: r.label !== r.orig ? "(was " + r.orig + ")" : "" }),
+        iconBtn("Move " + r.orig + " up", "\u2191", function () { move(mn.am, i, -1); renderAdminMenuEditor(); setDirty("adminmenu", true); }, { disabled: i === 0 }),
+        iconBtn("Move " + r.orig + " down", "\u2193", function () { move(mn.am, i, 1); renderAdminMenuEditor(); setDirty("adminmenu", true); }, { disabled: i === mn.am.length - 1 })));
+    });
+  }
+  function bindMenus() {
+    $("#nav-add").addEventListener("click", function () {
+      mn.items.push({ label: "", href: "", hidden: false, children: [] }); renderNav(); setDirty("nav", true);
+      var cards = $$(".adm-nav-card"); var t = cards[cards.length - 1].querySelector("input[type=text]"); if (t) t.focus();
+    });
+    $("#nav-reset").addEventListener("click", function () {
+      if (!window.confirm("Replace your menu changes with the original menu? Nothing changes on the website until you click Save.")) return;
+      var keep = state.content.nav; state.content.nav = null;
+      defaultNav().then(function (items) { state.content.nav = keep; mn.items = items; renderNav(); setDirty("nav", true); })
+        .catch(function (err) { state.content.nav = keep; toast("Couldn't load the original menu: " + friendly(err), true); });
+    });
+    $("#form-nav").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = $("#form-nav button[type=submit]"), problem = "";
+      var items = mn.items.map(function (it) {
+        var kids = (it.children || []).map(function (k) { return { label: normText(k.label), href: String(k.href || "").trim(), desc: normText(k.desc), hidden: !!k.hidden }; })
+          .filter(function (k) { return k.label || k.href; });
+        kids.forEach(function (k) {
+          if (!problem && !k.label) problem = "A dropdown item under \u201c" + normText(it.label) + "\u201d needs a name.";
+          if (!problem && !okLink(k.href)) problem = "The link for \u201c" + k.label + "\u201d must start with / or https://.";
+        });
+        var out = { label: normText(it.label), href: kids.length ? "" : String(it.href || "").trim(), hidden: !!it.hidden, children: kids };
+        if (!problem && !out.label) problem = "Every menu item needs a name.";
+        if (!problem && !kids.length && !okLink(out.href)) problem = "The link for \u201c" + out.label + "\u201d must start with / (a page on this site) or https://.";
+        return out;
+      });
+      if (!problem && !items.some(function (it) { return !it.hidden; })) problem = "Keep at least one menu item visible.";
+      if (problem) { toast(problem, true); return; }
+      busy(btn, true);
+      saveContent("nav", { items: items }).then(function () {
+        busy(btn, false); mn.items = clone(items); renderNav(); setDirty("nav", false); savedMeta($("#meta-nav"), "nav");
+        toast("Saved \u2713 Website menu updated at " + fmtTime(new Date()) + ". Refresh the website to see it.");
+      }).catch(function (err) { busy(btn, false); setDirty("nav", true); toast("Not saved: " + friendly(err), true); });
+    });
+    $("#am-reset").addEventListener("click", function () {
+      mn.am = amDefault().map(function (d) { return { tab: d.tab, orig: d.label, label: d.label }; });
+      renderAdminMenuEditor(); setDirty("adminmenu", true);
+    });
+    $("#form-adminmenu").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = $("#form-adminmenu button[type=submit]");
+      if (mn.am.some(function (r) { return !normText(r.label); })) { toast("Every dashboard menu item needs a name.", true); return; }
+      var labels = {};
+      mn.am.forEach(function (r) { var l = normText(r.label); if (l !== r.orig) labels[r.tab] = l; });
+      busy(btn, true);
+      saveContent("admin_menu", { order: mn.am.map(function (r) { return r.tab; }), labels: labels }).then(function () {
+        busy(btn, false); applyAdminMenu(); initAdminMenuEditor();
+        toast("Saved \u2713 Dashboard menu updated.");
+      }).catch(function (err) { busy(btn, false); setDirty("adminmenu", true); toast("Not saved: " + friendly(err), true); });
+    });
+  }
+
   /* ---------------------------------------------------------------- 2. posts */
   var posts = [], editingPost = null;
   function loadPosts() {
@@ -1398,7 +1606,7 @@
         tb)));
     }).catch(function (err) { clear(box); box.appendChild(el("p", { class: "form-status is-error", text: "Couldn't load history: " + friendly(err) })); });
   }
-  var PANEL_OF = { tax_figures: "figures", deadlines: "figures", page_text: "pagetext", home: "home", page_blocks: "blocks", office: "office", about: "about", theme: "theme" };
+  var PANEL_OF = { tax_figures: "figures", deadlines: "figures", page_text: "pagetext", home: "home", page_blocks: "blocks", nav: "menus", admin_menu: "menus", office: "office", about: "about", theme: "theme" };
   function restore(h) {
     var what = historyWhat(h), od = h.old_data || {};
     var panel = h.table_name === "site_content" ? PANEL_OF[h.record_key] : "post";

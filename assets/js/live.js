@@ -32,6 +32,7 @@
 
   /* ---------- apply content ---------- */
   function applyContent(c) {
+    applyNav(c.nav, c);
     // text fields
     document.querySelectorAll("[data-bind]").forEach(function (el) {
       var v = get(c, el.getAttribute("data-bind"));
@@ -93,6 +94,50 @@
       window.TAX_UPDATES = c.tax_figures;
       window.renderTaxFigures(c.tax_figures);
     }
+  }
+
+  /* Website top menu, as arranged in the dashboard's Menus tab */
+  var CHEVRON = '<svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg>';
+  function applyNav(menu, c) {
+    var items = menu && Array.isArray(menu.items) ? menu.items : null;
+    var ul = document.querySelector("#main-nav > ul");
+    if (!items || !ul) return;
+    var years = String(get(c, "about.years") || "18");
+    function txt(t) { return String(t || "").replace(/\{years\}/g, years).trim(); }
+    var built = document.createDocumentFragment(), n = 0, count = 0;
+    items.forEach(function (it) {
+      if (!it || it.hidden || !txt(it.label)) return;
+      var kids = (Array.isArray(it.children) ? it.children : []).filter(function (k) { return k && !k.hidden && txt(k.label) && safeLink(k.href); });
+      var li = document.createElement("li");
+      if (kids.length) {
+        var id = "menu-c" + (++n);
+        li.className = "has-dropdown";
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "nav-toggle";
+        btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-controls", id);
+        btn.textContent = txt(it.label) + " ";
+        btn.insertAdjacentHTML("beforeend", CHEVRON);
+        var dd = document.createElement("ul"); dd.className = "dropdown"; dd.id = id;
+        kids.forEach(function (k) {
+          var kl = document.createElement("li"), a = document.createElement("a");
+          a.href = safeLink(k.href); a.textContent = txt(k.label);
+          if (/^https:/i.test(a.href) && a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; }
+          if (txt(k.desc)) { var sm = document.createElement("small"); sm.textContent = txt(k.desc); a.appendChild(sm); }
+          kl.appendChild(a); dd.appendChild(kl);
+        });
+        li.appendChild(btn); li.appendChild(dd);
+      } else {
+        var href = safeLink(it.href); if (!href) return;
+        var link = document.createElement("a"); link.className = "nav-link"; link.href = href; link.textContent = txt(it.label);
+        if (/^https:/i.test(link.href) && link.host !== location.host) { link.target = "_blank"; link.rel = "noopener"; }
+        li.appendChild(link);
+      }
+      built.appendChild(li); count++;
+    });
+    if (!count) return; // never leave visitors without a menu
+    ul.textContent = "";
+    ul.appendChild(built);
+    if (window.MTS_markCurrentNav) window.MTS_markCurrentNav();
   }
 
   /* Page additions: images, posters, text and buttons the owner adds to a page */

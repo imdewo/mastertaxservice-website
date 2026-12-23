@@ -14,11 +14,12 @@
   const menuBtn = document.querySelector(".menu-button");
   const closeBtn = document.querySelector(".drawer-close");
   const backdrop = document.querySelector(".nav-backdrop");
-  const toggles = document.querySelectorAll(".nav-toggle");
   const mobileQuery = window.matchMedia("(max-width: 1200px)");
+  // The menu can be rebuilt from the dashboard (live.js), so handlers are delegated.
+  function allToggles() { return document.querySelectorAll(".main-nav .nav-toggle"); }
 
   function closeAllDropdowns(except) {
-    toggles.forEach(function (t) {
+    allToggles().forEach(function (t) {
       if (t === except) return;
       t.setAttribute("aria-expanded", "false");
       const menu = document.getElementById(t.getAttribute("aria-controls"));
@@ -26,31 +27,38 @@
     });
   }
 
-  toggles.forEach(function (toggle) {
-    const menu = document.getElementById(toggle.getAttribute("aria-controls"));
-    toggle.addEventListener("click", function (e) {
+  nav && nav.addEventListener("click", function (e) {
+    const toggle = e.target.closest(".nav-toggle");
+    if (toggle) {
       e.stopPropagation();
+      const menu = document.getElementById(toggle.getAttribute("aria-controls"));
       const open = toggle.getAttribute("aria-expanded") === "true";
       if (!mobileQuery.matches) closeAllDropdowns(toggle);
       toggle.setAttribute("aria-expanded", String(!open));
       if (menu) menu.classList.toggle("is-open", !open);
-    });
-    toggle.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown" && menu) {
-        e.preventDefault();
-        toggle.setAttribute("aria-expanded", "true");
-        menu.classList.add("is-open");
-        const first = menu.querySelector("a");
-        if (first) first.focus();
-      }
-    });
-    if (menu) {
-      menu.addEventListener("keydown", function (e) {
-        const links = Array.from(menu.querySelectorAll("a"));
-        const i = links.indexOf(document.activeElement);
-        if (e.key === "ArrowDown") { e.preventDefault(); links[(i + 1) % links.length].focus(); }
-        if (e.key === "ArrowUp") { e.preventDefault(); links[(i - 1 + links.length) % links.length].focus(); }
-      });
+      return;
+    }
+    // Close the drawer when a link (e.g. an in-page anchor) is tapped
+    if (e.target.closest("a") && mobileQuery.matches && nav.classList.contains("is-open")) closeDrawer();
+  });
+  nav && nav.addEventListener("keydown", function (e) {
+    const toggle = e.target.closest(".nav-toggle");
+    if (toggle && e.key === "ArrowDown") {
+      const menu = document.getElementById(toggle.getAttribute("aria-controls"));
+      if (!menu) return;
+      e.preventDefault();
+      toggle.setAttribute("aria-expanded", "true");
+      menu.classList.add("is-open");
+      const first = menu.querySelector("a");
+      if (first) first.focus();
+      return;
+    }
+    const menu = e.target.closest(".dropdown");
+    if (menu && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+      const links = Array.from(menu.querySelectorAll("a"));
+      const i = links.indexOf(document.activeElement);
+      e.preventDefault();
+      links[(i + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length].focus();
     }
   });
 
@@ -99,10 +107,6 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
-  // Closing the drawer when an in-page anchor link is tapped
-  nav && nav.querySelectorAll("a").forEach(function (a) {
-    a.addEventListener("click", function () { if (mobileQuery.matches && nav.classList.contains("is-open")) closeDrawer(); });
-  });
 
   // Reset state when crossing the breakpoint
   mobileQuery.addEventListener("change", function () {
@@ -116,20 +120,27 @@
   function norm(p) {
     return p.replace(/index\.html$/, "").replace(/\.html$/, "").replace(/\/+$/, "") || "/";
   }
-  const here = norm(window.location.pathname);
-  document.querySelectorAll(".main-nav a[href]").forEach(function (a) {
-    const href = a.getAttribute("href");
-    if (!href || href.startsWith("http") || href.includes("#")) return;
-    const target = norm(new URL(href, window.location.href).pathname);
-    if (target === here) {
-      a.setAttribute("aria-current", "page");
-      const parent = a.closest(".has-dropdown");
-      if (parent) {
-        const t = parent.querySelector(".nav-toggle");
-        if (t) t.classList.add("is-current");
+  function markCurrent() {
+    const here = norm(window.location.pathname);
+    document.querySelectorAll(".main-nav [aria-current]").forEach(function (a) { a.removeAttribute("aria-current"); });
+    document.querySelectorAll(".main-nav .nav-toggle.is-current").forEach(function (t) { t.classList.remove("is-current"); });
+    document.querySelectorAll(".main-nav a[href]").forEach(function (a) {
+      const href = a.getAttribute("href");
+      if (!href || href.includes("#")) return;
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (norm(url.pathname) === here) {
+        a.setAttribute("aria-current", "page");
+        const parent = a.closest(".has-dropdown");
+        if (parent) {
+          const t = parent.querySelector(".nav-toggle");
+          if (t) t.classList.add("is-current");
+        }
       }
-    }
-  });
+    });
+  }
+  window.MTS_markCurrentNav = markCurrent;
+  markCurrent();
 
   /* ---------- 3. Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
