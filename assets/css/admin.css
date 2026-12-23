@@ -206,4 +206,10 @@ td > strong + .adm-badge, .adm-badge + .adm-badge { margin-left: .4rem; }
 .adm-switch { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 .8rem; }
 .adm-switch [aria-pressed="true"] { background: var(--navy-800); color: #fff; border-color: var(--navy-800); }
 
-.adm-showpw { margin: -.3rem 0 .2rem; }
+
+.adm-pw-wrap { position: relative; }
+.adm-pw-wrap input { padding-right: 4.6rem; }
+.adm-pw-toggle { position: absolute; right: .4rem; top: 50%; transform: translateY(-50%); border: 0; background: var(--navy-100);
+  color: var(--navy-800); font: 700 .85rem var(--font-body); padding: .35rem .7rem; border-radius: 6px; cursor: pointer; }
+.adm-pw-toggle:hover { background: var(--navy-800); color: #fff; }
+.adm-pw-toggle[hidden] { display: none; }

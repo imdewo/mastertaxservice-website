@@ -231,17 +231,23 @@
   }
 
   function bindAuthForms() {
-    // "Show password" checkbox under the password box(es) of each sign-in form
-    ["#form-signin", "#form-signup", "#form-newpass"].forEach(function (sel) {
-      var form = $(sel); if (!form) return;
-      var pw = $$('input[type="password"]', form); if (!pw.length) return;
-      var id = form.id + "-showpw";
-      var box = el("input", { type: "checkbox", id: id });
-      box.addEventListener("change", function () { pw.forEach(function (i) { i.type = box.checked ? "text" : "password"; }); });
-      var row = el("div", { class: "checkbox adm-showpw" }, box, el("label", { for: id, text: pw.length > 1 ? "Show passwords" : "Show password" }));
-      var last = pw[pw.length - 1].closest(".field") || pw[pw.length - 1];
-      last.parentNode.insertBefore(row, last.nextSibling);
-      form.addEventListener("submit", function () { if (box.checked) { box.checked = false; pw.forEach(function (i) { i.type = "password"; }); } });
+    // "Show / Hide" button inside every password box; it appears once something is typed
+    $$('#screen-auth input[type="password"]').forEach(function (input) {
+      var wrap = el("div", { class: "adm-pw-wrap" });
+      input.parentNode.insertBefore(wrap, input);
+      wrap.appendChild(input);
+      var btn = el("button", { type: "button", class: "adm-pw-toggle", "aria-controls": input.id, "aria-pressed": "false",
+        "aria-label": "Show password", hidden: true }, "Show");
+      wrap.appendChild(btn);
+      function sync() { btn.hidden = !input.value; if (!input.value) hide(); }
+      function hide() { input.type = "password"; btn.textContent = "Show"; btn.setAttribute("aria-pressed", "false"); btn.setAttribute("aria-label", "Show password"); }
+      btn.addEventListener("click", function () {
+        if (input.type === "password") { input.type = "text"; btn.textContent = "Hide"; btn.setAttribute("aria-pressed", "true"); btn.setAttribute("aria-label", "Hide password"); }
+        else hide();
+        input.focus();
+      });
+      input.addEventListener("input", sync);
+      if (input.form) input.form.addEventListener("submit", hide);
     });
     $$("[data-goto]").forEach(function (b) {
       b.addEventListener("click", function () {
