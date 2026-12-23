@@ -231,6 +231,18 @@
   }
 
   function bindAuthForms() {
+    // "Show password" checkbox under the password box(es) of each sign-in form
+    ["#form-signin", "#form-signup", "#form-newpass"].forEach(function (sel) {
+      var form = $(sel); if (!form) return;
+      var pw = $$('input[type="password"]', form); if (!pw.length) return;
+      var id = form.id + "-showpw";
+      var box = el("input", { type: "checkbox", id: id });
+      box.addEventListener("change", function () { pw.forEach(function (i) { i.type = box.checked ? "text" : "password"; }); });
+      var row = el("div", { class: "checkbox adm-showpw" }, box, el("label", { for: id, text: pw.length > 1 ? "Show passwords" : "Show password" }));
+      var last = pw[pw.length - 1].closest(".field") || pw[pw.length - 1];
+      last.parentNode.insertBefore(row, last.nextSibling);
+      form.addEventListener("submit", function () { if (box.checked) { box.checked = false; pw.forEach(function (i) { i.type = "password"; }); } });
+    });
     $$("[data-goto]").forEach(function (b) {
       b.addEventListener("click", function () {
         $$("#screen-auth .form-status").forEach(function (s) { setStatus(s, null, ""); });
