@@ -245,3 +245,12 @@ td > strong + .adm-badge, .adm-badge + .adm-badge { margin-left: .4rem; }
 .adm-kids-title { font-weight: 700; margin: .6rem 0 0; }
 #form-adminmenu { margin-top: 1.5rem; }
 @media (max-width: 760px) { .adm-nav-row { grid-template-columns: 1fr; } }
+
+.adm-rename-btn { display: block; width: 100%; margin-top: .6rem; padding: .55rem .8rem; border: 1px dashed var(--navy-700, #033b7f); border-radius: 10px; background: #fff; color: var(--navy-800, #0454b6); font: inherit; font-weight: 600; cursor: pointer; }
+.adm-rename-btn:hover { background: var(--navy-100); }
+.adm-rename-input { width: 100%; margin: .15rem 0; padding: .5rem .6rem; border: 1px dashed var(--navy-700, #033b7f); border-radius: 8px; font: inherit; font-weight: 600; color: var(--navy-900); background: #fff; }
+.adm-renaming [data-hkey][contenteditable] { outline: 2px dashed var(--navy-700, #033b7f); outline-offset: 3px; border-radius: 4px; cursor: text; }
+.adm-renaming [data-hkey][contenteditable]:focus { outline-style: solid; background: #fff; }
+.adm-rename-bar { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 200; width: min(760px, calc(100% - 2rem)); background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; box-shadow: 0 10px 30px rgba(3,30,70,.18); padding: .8rem 1rem; }
+.adm-rename-bar p { margin: 0 0 .5rem; font-size: .93rem; }
+@media (max-width: 900px) { .adm-nav ul .adm-rename-input { min-width: 9rem; } }

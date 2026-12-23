@@ -166,8 +166,17 @@
           <li><button type="button" data-tab="admins">Admins</button></li>
           <li><button type="button" data-tab="history">History</button></li>
         </ul>
+        <button type="button" class="adm-rename-btn" id="btn-rename">✎ Rename menu &amp; headings</button>
       </nav>
 
+      <div class="adm-rename-bar" id="rename-bar" role="region" aria-label="Renaming" hidden>
+        <p><strong>Renaming.</strong> Type over the menu names on the left and the blue headings (dashed outline). Clicking a name opens that section so you can rename its headings too.</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm" id="rename-save">Save names</button>
+          <button type="button" class="btn btn-outline btn-sm" id="rename-cancel">Cancel</button>
+          <button type="button" class="btn btn-outline btn-sm" id="rename-restore">Restore original names</button>
+        </div>
+      </div>
       <div class="adm-content">
 
         <!-- Home page -->

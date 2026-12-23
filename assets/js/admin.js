@@ -347,6 +347,8 @@
   var TABS = ["figures", "posts", "home", "pagetext", "blocks", "menus", "office", "about", "theme", "admins", "history"];
   var loaders = {};
   function bindDashboard() {
+    tagHeadings();
+    bindRename();
     $$(".adm-nav [data-tab]").forEach(function (b) {
       b.addEventListener("click", function () { selectTab(b.dataset.tab, true); });
     });
@@ -1033,6 +1035,83 @@
       var lab = normText(labels[t]); b.textContent = lab || (d ? d.label : b.textContent);
       if (ul && b.parentNode && b.parentNode.parentNode === ul) ul.appendChild(b.parentNode);
     });
+    var heads = cfg.headings || {};
+    $$("[data-hkey]").forEach(function (h) {
+      var k = h.getAttribute("data-hkey"), v = normText(heads[k]);
+      var tab = k.indexOf("h-") === 0 ? k.slice(2) : "";
+      h.textContent = v || (tab && normText(labels[tab])) || h.getAttribute("data-horig");
+    });
+  }
+  // Give every fixed dashboard heading a stable name so it can be renamed
+  function tagHeadings() {
+    amDefault();
+    $$(".adm-panel").forEach(function (panel) {
+      var h1 = panel.querySelector("h1.adm-h1[id^='h-']");
+      if (h1) { h1.setAttribute("data-hkey", h1.id); h1.setAttribute("data-horig", normText(h1.textContent)); }
+      $$("h2.adm-h2, .adm-fieldset > legend", panel).forEach(function (h, i) {
+        if (h.children.length) return;
+        h.setAttribute("data-hkey", panel.id + ":" + i); h.setAttribute("data-horig", normText(h.textContent));
+      });
+    });
+  }
+  var rn = { on: false };
+  function startRename() {
+    if (rn.on) return;
+    rn.on = true;
+    document.body.classList.add("adm-renaming");
+    $("#rename-bar").hidden = false; $("#btn-rename").hidden = true;
+    $$(".adm-nav [data-tab]").forEach(function (b) {
+      var inp = el("input", { type: "text", class: "adm-rename-input", value: normText(b.textContent.replace(" (unsaved changes)", "")), maxlength: 40,
+        "aria-label": "New name for " + (b.dataset.origLabel || b.textContent),
+        onfocus: function () { selectTab(b.dataset.tab, false); } });
+      inp.setAttribute("data-for", b.dataset.tab);
+      b.hidden = true; b.parentNode.appendChild(inp);
+    });
+    $$("[data-hkey]").forEach(function (h) {
+      h.setAttribute("contenteditable", "true"); h.setAttribute("spellcheck", "true");
+      h.addEventListener("keydown", noEnter);
+    });
+    var first = $(".adm-rename-input"); if (first) first.focus();
+  }
+  function noEnter(e) { if (e.key === "Enter") { e.preventDefault(); e.target.blur(); } }
+  function stopRename() {
+    rn.on = false;
+    document.body.classList.remove("adm-renaming");
+    $("#rename-bar").hidden = true; $("#btn-rename").hidden = false;
+    $$(".adm-rename-input").forEach(function (x) { x.remove(); });
+    $$(".adm-nav [data-tab]").forEach(function (b) { b.hidden = false; });
+    $$("[data-hkey]").forEach(function (h) { h.removeAttribute("contenteditable"); h.removeEventListener("keydown", noEnter); });
+  }
+  function bindRename() {
+    $("#btn-rename").addEventListener("click", startRename);
+    $("#rename-cancel").addEventListener("click", function () { stopRename(); applyAdminMenu(); });
+    $("#rename-restore").addEventListener("click", function () {
+      amDefault().forEach(function (d) { var i = $('.adm-rename-input[data-for="' + d.tab + '"]'); if (i) i.value = d.label; });
+      $$("[data-hkey]").forEach(function (h) { h.textContent = h.getAttribute("data-horig"); });
+      toast("Original names are back. Click \u201cSave names\u201d to keep them.");
+    });
+    $("#rename-save").addEventListener("click", function () {
+      var btn = this, cfg = clone(state.content.admin_menu || {}) || {}, labels = {}, headings = {}, problem = "";
+      amDefault().forEach(function (d) {
+        var i = $('.adm-rename-input[data-for="' + d.tab + '"]'), v = i ? normText(i.value) : d.label;
+        if (!v) problem = "Every menu item needs a name (\u201c" + d.label + "\u201d is empty).";
+        if (v && v !== d.label) labels[d.tab] = v;
+      });
+      $$("[data-hkey]").forEach(function (h) {
+        var k = h.getAttribute("data-hkey"), v = normText(h.textContent), tab = k.indexOf("h-") === 0 ? k.slice(2) : "";
+        if (!v) { problem = problem || "A heading can\u2019t be empty (\u201c" + h.getAttribute("data-horig") + "\u201d)."; return; }
+        var orig = h.getAttribute("data-horig"), follows = tab && labels[tab] ? labels[tab] : orig;
+        // A section heading left untouched follows its menu name
+        if (v !== follows && v !== orig) headings[k] = v;
+      });
+      if (problem) { toast(problem, true); return; }
+      cfg.labels = labels; cfg.headings = headings;
+      busy(btn, true);
+      saveContent("admin_menu", cfg).then(function () {
+        busy(btn, false); stopRename(); applyAdminMenu(); if (mn.loaded) initAdminMenuEditor();
+        toast("Saved \u2713 Names updated for every admin.");
+      }).catch(function (err) { busy(btn, false); toast("Not saved: " + friendly(err), true); });
+    });
   }
   function siteHref(raw) {
     var root = siteRoot(), u;
@@ -1207,7 +1286,9 @@
       var labels = {};
       mn.am.forEach(function (r) { var l = normText(r.label); if (l !== r.orig) labels[r.tab] = l; });
       busy(btn, true);
-      saveContent("admin_menu", { order: mn.am.map(function (r) { return r.tab; }), labels: labels }).then(function () {
+      var amCfg = clone(state.content.admin_menu || {}) || {};
+      amCfg.order = mn.am.map(function (r) { return r.tab; }); amCfg.labels = labels;
+      saveContent("admin_menu", amCfg).then(function () {
         busy(btn, false); applyAdminMenu(); initAdminMenuEditor();
         toast("Saved \u2713 Dashboard menu updated.");
       }).catch(function (err) { busy(btn, false); setDirty("adminmenu", true); toast("Not saved: " + friendly(err), true); });
