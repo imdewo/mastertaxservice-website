@@ -548,3 +548,6 @@ tr:last-child th { border-bottom: 0; }
 .cta-band .btn-ghost-light { border-color: var(--navy-800); color: var(--navy-800); }
 .cta-band .btn-ghost-light:hover { background: var(--navy-800); color: #fff; }
 .steps li::before { box-shadow: none; }
+/* Header logo a little larger (owner request, Dec 22, 2026) */
+.brand .brand-logo { height: 84px; }
+@media (max-width: 560px) { .brand .brand-logo { height: 58px; } }
