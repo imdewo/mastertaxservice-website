@@ -61,7 +61,7 @@
     <div class="topbar-group">
       <a data-bind-tel="office.phone_office" href="tel:+17036570344"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Office <span data-bind="office.phone_office">703-657-0344</span></a>
       <a data-bind-tel="office.phone_cell" href="tel:+12022880771">Cell <span data-bind="office.phone_cell">202-288-0771</span></a>
-      <span class="hide-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="office.street">1020 Elden St, Suite 203</span><span data-text="g#94accd8add">, Herndon, VA</span></span>
+      <a class="hide-sm" data-bind-maps href="https://www.google.com/maps/dir/?api=1&amp;destination=1020+Elden+St+Suite+203+Herndon+VA+20170" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="office.street">1020 Elden St, Suite 203</span>, Herndon, VA<span class="visually-hidden"> (opens Google Maps in a new tab)</span></a>
     </div>
     <div class="topbar-group">
       <span class="hide-sm"><span data-text="g#5c0a29f837">Hours:</span> <span class="ph" data-bind="office.hours">[OFFICE_HOURS]</span></span>
@@ -100,7 +100,7 @@
         <li class="has-dropdown">
           <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="menu-about"><span data-text="g#c887b9d3b3">About Us</span> <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3 10 12l4.7-4.7 1.4 1.4L10 14.8 3.9 8.7z"/></svg></button>
           <ul class="dropdown" id="menu-about">
-            <li><a href="../../about-us/index.html"><span data-text="g#c8927cf4e8">Our Story</span><small data-text="g#f05d614e51">18+ years serving Herndon, VA</small></a></li>
+            <li><a href="../../about-us/index.html"><span data-text="g#c8927cf4e8">Our Story</span><small><span data-bind="about.years">18</span><span data-text="g#0cc397454f">+ years serving Herndon, VA</span></small></a></li>
             <li><a href="../../about-us/index.html#contact" data-text="g#788b61ba45">Contact &amp; Office Hours</a></li>
             <li><a href="../../about-us/index.html#directions" data-text="g#bf83663bf5">Driving Directions &amp; Map</a></li>
             <li><a href="../../about-us/index.html#appointment" data-text="g#6c4a1dd83b">Request an Appointment</a></li>
@@ -126,7 +126,7 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../../index.html" data-text="p/services/tax-consultancy#70f8bb9a8a">Home</a></li><li><a href="../../services/tax-preparation/index.html" data-text="p/services/tax-consultancy#7a772597f4">Our Services</a></li><li aria-current="page" data-text="p/services/tax-consultancy#1f0cf037a3">Tax Consultancy</li></ol></nav>
     <span class="eyebrow" data-text="p/services/tax-consultancy#6537a67878">Our Services · Tax Consultancy</span>
     <h1 data-text="p/services/tax-consultancy#c18b5fcce0">Year-Round Tax Consultancy &amp; Planning</h1>
-    <p class="lead" data-text="p/services/tax-consultancy#6d60c2bd84">Good tax decisions happen all year, not just in April. With over 18 years of experience serving Northern Virginia, Maryland and Washington, DC, we help individuals, business owners and nonprofit leaders plan ahead, understand their options and respond calmly when a tax letter arrives.</p>
+    <p class="lead"><span data-text="p/services/tax-consultancy#2dea793d3e">Good tax decisions happen all year, not just in April. With over</span> <span data-bind="about.years">18</span> <span data-text="p/services/tax-consultancy#76aa0a9267">years of experience serving Northern Virginia, Maryland and Washington, DC, we help individuals, business owners and nonprofit leaders plan ahead, understand their options and respond calmly when a tax letter arrives.</span></p>
     <div class="btn-row mt-2">
       <a class="btn btn-primary" href="../../about-us/index.html#appointment" data-text="p/services/tax-consultancy#685ab823b2">Book a Consultation</a>
       <a class="btn btn-ghost-light" data-bind-tel="office.phone_office" href="tel:+17036570344">Call <span data-bind="office.phone_office">703-657-0344</span></a>
@@ -235,7 +235,7 @@
     <div class="cta-band">
       <div>
         <h2 data-text="p/services/tax-consultancy#28761d78e9">Let's plan your next tax year together</h2>
-        <p data-text="p/services/tax-consultancy#4efddb0854">Personal, confidential guidance from a Herndon team with over 18 years of experience.</p>
+        <p><span data-text="p/services/tax-consultancy#c552545f5d">Personal, confidential guidance from a Herndon team with over</span> <span data-bind="about.years">18</span> <span data-text="p/services/tax-consultancy#39634869ed">years of experience.</span></p>
       </div>
       <div class="btn-row">
         <a class="btn btn-light" href="../../about-us/index.html#appointment" data-text="p/services/tax-consultancy#685ab823b2">Book a Consultation</a>
@@ -250,8 +250,8 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a class="footer-logo" href="../../index.html" aria-label="Master Tax Service, LLC home"><img data-bind-src="theme.logo_url" src="../../assets/img/logo.png" alt="Master Tax Service, LLC" width="1351" height="649"></a>
-        <p class="mt-2" data-text="g#04267ed6be">Individual, small business, and nonprofit tax returns for over 18 years. Serving Northern Virginia, Maryland and Washington, DC, and filing for clients in all 50 states and U.S. territories.</p>
-        <p><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br><span data-text="g#0e06bf04ec">Office:</span> <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a><br><span data-text="g#5f275311f3">Cell:</span> <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a><br><a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a></p>
+        <p class="mt-2"><span data-text="g#2a15d22ecb">Individual, small business, and nonprofit tax returns for over</span> <span data-bind="about.years">18</span> <span data-text="g#861d85b7b4">years. Serving Northern Virginia, Maryland and Washington, DC, and filing for clients in all 50 states and U.S. territories.</span></p>
+        <p><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br><a data-bind-maps href="https://www.google.com/maps/dir/?api=1&amp;destination=1020+Elden+St+Suite+203+Herndon+VA+20170" target="_blank" rel="noopener">Get driving directions<span class="visually-hidden"> (opens Google Maps in a new tab)</span></a><br><span data-text="g#0e06bf04ec">Office:</span> <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a><br><span data-text="g#5f275311f3">Cell:</span> <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a><br><a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a></p>
       </div>
       <div>
         <h2 data-text="g#5cbd584046">Services</h2>

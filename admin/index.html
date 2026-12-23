@@ -156,7 +156,9 @@
         <ul>
           <li><button type="button" data-tab="figures">Tax figures &amp; deadlines</button></li>
           <li><button type="button" data-tab="posts">Tax law posts</button></li>
+          <li><button type="button" data-tab="home">Home page</button></li>
           <li><button type="button" data-tab="pagetext">Page text</button></li>
+          <li><button type="button" data-tab="blocks">Page additions</button></li>
           <li><button type="button" data-tab="office">Office &amp; contact</button></li>
           <li><button type="button" data-tab="about">About Us</button></li>
           <li><button type="button" data-tab="theme">Look &amp; logo</button></li>
@@ -166,6 +168,45 @@
       </nav>
 
       <div class="adm-content">
+
+        <!-- Home page -->
+        <section class="adm-panel" id="panel-home" aria-labelledby="h-home" hidden>
+          <div class="adm-panel-head">
+            <h1 class="adm-h1" id="h-home">Home page</h1>
+            <p class="muted">The “Why clients stay with us” list in the home page banner. Edit, add, remove or reorder the points. Other home page wording is under <strong>Page text</strong>; photos and posters go under <strong>Page additions</strong>.</p>
+          </div>
+          <form id="form-home" novalidate>
+            <div class="adm-card-form">
+              <h2 class="adm-h2">Why clients stay with us</h2>
+              <p class="hint">Type <code>{years}</code> where you want the “Years in business” number (set under About Us), so it updates by itself.</p>
+              <ol class="adm-list-editor" id="home-why"></ol>
+              <button type="button" class="btn btn-sm btn-outline" id="home-why-add">+ Add a point</button>
+            </div>
+            <div class="adm-savebar">
+              <button type="submit" class="btn btn-primary" disabled>Save home page</button>
+              <span class="adm-savemeta" id="meta-home"></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Page additions -->
+        <section class="adm-panel" id="panel-blocks" aria-labelledby="h-blocks" hidden>
+          <div class="adm-panel-head">
+            <h1 class="adm-h1" id="h-blocks">Page additions</h1>
+            <p class="muted">Add images, posters, announcements and buttons to any page. Each addition appears near the top of the page (under the page title) or near the bottom (above the final call-to-action).</p>
+          </div>
+          <div class="adm-card-form">
+            <div class="field"><label for="bl-page">Page</label><select id="bl-page"></select></div>
+          </div>
+          <form id="form-blocks" novalidate>
+            <div id="bl-list"></div>
+            <button type="button" class="btn btn-sm btn-navy" id="bl-add">+ Add to this page</button>
+            <div class="adm-savebar">
+              <button type="submit" class="btn btn-primary" disabled>Save page additions</button>
+              <span class="adm-savemeta" id="meta-blocks"></span>
+            </div>
+          </form>
+        </section>
 
         <!-- Page text -->
         <section class="adm-panel" id="panel-pagetext" aria-labelledby="h-pagetext" hidden>
@@ -283,6 +324,23 @@
             <div class="field"><label for="of-email">Email</label><input id="of-email" name="email" type="email" maxlength="160"><p class="error-msg" aria-live="polite"></p></div>
             <div class="field"><label for="of-hours">Office hours</label><input id="of-hours" name="hours" type="text" maxlength="160" aria-describedby="of-hours-hint"><p class="hint" id="of-hours-hint">One short line, e.g. "Mon–Fri 9am–6pm · Sat 10am–2pm".</p></div>
             <div class="field"><label for="of-hours_note">Hours note</label><input id="of-hours_note" name="hours_note" type="text" maxlength="240" aria-describedby="of-hours_note-hint"><p class="hint" id="of-hours_note-hint">Optional, e.g. "Extended hours January–April; evenings by appointment".</p></div>
+            <fieldset class="adm-fieldset">
+              <legend>Office building photo</legend>
+              <p class="muted adm-small">Shown next to your address on the home page and on About Us. Large phone photos are made smaller automatically.</p>
+              <div class="adm-logo-row">
+                <div class="adm-logo-preview adm-photo-preview"><img id="of-photo-img" alt="Office photo preview" hidden><span id="of-photo-none" class="muted adm-small">No photo yet</span></div>
+                <div>
+                  <div class="field"><label for="of-photo-file">Upload a photo</label><input type="file" id="of-photo-file" accept="image/png,image/jpeg,image/webp"></div>
+                  <p class="adm-logo-status" id="of-photo-status" role="status" aria-live="polite"></p>
+                  <button type="button" class="btn btn-sm btn-outline" id="of-photo-remove">Remove photo</button>
+                  <input type="hidden" id="of-photo_url" name="photo_url">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="of-photo_alt">Photo description (for screen readers)</label><input id="of-photo_alt" name="photo_alt" type="text" maxlength="200" placeholder="Our office building at 1020 Elden St in Herndon"></div>
+                <div class="field"><label for="of-photo_caption">Caption under the photo (optional)</label><input id="of-photo_caption" name="photo_caption" type="text" maxlength="200"></div>
+              </div>
+            </fieldset>
             <div class="form-status" role="status" aria-live="polite"></div>
             <div class="adm-savebar">
               <button class="btn btn-primary" type="submit" disabled>Save office &amp; contact</button>
@@ -302,6 +360,7 @@
               <div class="field"><label for="ab-owner_name">Owner name</label><input id="ab-owner_name" name="owner_name" type="text" maxlength="120"></div>
               <div class="field"><label for="ab-owner_title">Owner title</label><input id="ab-owner_title" name="owner_title" type="text" maxlength="120"></div>
             </div>
+            <div class="field adm-field-narrow"><label for="ab-years">Years in business</label><input id="ab-years" name="years" type="text" inputmode="numeric" maxlength="3" aria-describedby="ab-years-hint"><p class="hint" id="ab-years-hint">Shown everywhere the site says “Over 18 years”. Change it once a year, e.g. to 19.</p><p class="error-msg" aria-live="polite"></p></div>
             <div class="field adm-field-narrow"><label for="ab-year_founded">Year founded</label><input id="ab-year_founded" name="year_founded" type="text" inputmode="numeric" maxlength="4"><p class="error-msg" aria-live="polite"></p></div>
             <div class="field"><label for="ab-owner_bio">Owner biography</label><textarea id="ab-owner_bio" name="owner_bio" rows="8" maxlength="5000" aria-describedby="ab-owner_bio-hint"></textarea><p class="hint" id="ab-owner_bio-hint">Plain text. Leave a blank line to start a new paragraph.</p></div>
             <div class="field"><label for="ab-credentials">Credentials</label><textarea id="ab-credentials" name="credentials" rows="3" maxlength="1000" aria-describedby="ab-credentials-hint"></textarea><p class="hint" id="ab-credentials-hint">Only list credentials you actually hold (for example a PTIN or professional designations).</p></div>

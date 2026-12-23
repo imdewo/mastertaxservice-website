@@ -62,7 +62,7 @@
   // taken from the page so it also works in the --relative (preview / sub-folder) build
   var DEFAULT_LOGO = (document.getElementById("adm-logo") && document.getElementById("adm-logo").getAttribute("src")) || "/assets/img/logo.svg";
   var CATEGORIES = { federal: "Federal (IRS)", virginia: "Virginia", business: "Small Business", nonprofit: "Nonprofit" };
-  var CONTENT_LABELS = { office: "Office & contact", about: "About Us", theme: "Look & logo", tax_figures: "Tax figures", deadlines: "Filing deadlines", page_text: "Page text" };
+  var CONTENT_LABELS = { office: "Office & contact", about: "About Us", theme: "Look & logo", tax_figures: "Tax figures", deadlines: "Filing deadlines", page_text: "Page text", home: "Home page", page_blocks: "Page additions" };
 
   /* Supabase errors in plain words */
   function friendly(err) {
@@ -344,7 +344,7 @@
   }
 
   /* ---------------------------------------------------------------- dashboard shell */
-  var TABS = ["figures", "posts", "pagetext", "office", "about", "theme", "admins", "history"];
+  var TABS = ["figures", "posts", "home", "pagetext", "blocks", "office", "about", "theme", "admins", "history"];
   var loaders = {};
   function bindDashboard() {
     $$(".adm-nav [data-tab]").forEach(function (b) {
@@ -353,6 +353,9 @@
     bindFigures();
     bindPosts();
     bindPageText();
+    bindHome();
+    bindBlocks();
+    bindOfficePhoto();
     bindSimpleForm("office", "#form-office", "of-");
     bindSimpleForm("about", "#form-about", "ab-");
     bindTheme();
@@ -371,6 +374,8 @@
     if (tab === "history") loadHistory();
     if (tab === "posts" && $("#post-form").hidden) loadPosts();
     if (tab === "pagetext") ensurePageText();
+    if (tab === "home") ensureHome();
+    if (tab === "blocks") ensureBlocks();
     if (focus) { var h = $("#panel-" + tab + " h1"); if (h) { h.setAttribute("tabindex", "-1"); h.focus(); } }
   }
 
@@ -397,6 +402,8 @@
       if (!onlyKey || onlyKey === "about") fillSimpleForm("about");
       if (!onlyKey || onlyKey === "theme") initTheme();
       if ((!onlyKey || onlyKey === "page_text") && pt.loaded && !state.dirty.pagetext) loadPtValues();
+      if ((!onlyKey || onlyKey === "home") && homeState.loaded && !state.dirty.home) initHome();
+      if ((!onlyKey || onlyKey === "page_blocks") && bl.loaded && !state.dirty.blocks) initBlocks();
     }).catch(function (err) { toast("Couldn't load website content: " + friendly(err), true); });
   }
 
@@ -783,6 +790,222 @@
     });
   }
 
+  /* ---------------------------------------------------------------- shared image upload */
+  // Resizes large photos in the browser (max 2000 px, JPEG) so uploads stay under the 5 MB limit.
+  function prepareImage(file) {
+    return new Promise(function (resolve, reject) {
+      var ok = ["image/png", "image/jpeg", "image/webp"];
+      if (ok.indexOf(file.type) === -1) { reject(new Error("Please choose a JPG, PNG or WebP image.")); return; }
+      if (file.size <= 1.5 * 1024 * 1024) { resolve(file); return; }
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement("canvas");
+        c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+        var ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (blob) {
+          if (!blob) { reject(new Error("Couldn't prepare that image.")); return; }
+          if (blob.size > 5 * 1024 * 1024) { reject(new Error("That image is still larger than 5 MB after resizing. Please choose a smaller one.")); return; }
+          resolve(new File([blob], file.name.replace(/\.[a-z0-9]+$/i, "") + ".jpg", { type: "image/jpeg" }));
+        }, "image/jpeg", 0.86);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("That file couldn't be read as an image.")); };
+      img.src = url;
+    });
+  }
+  function uploadImage(file, folder) {
+    return prepareImage(file).then(function (f) {
+      var safe = f.name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(-80) || "image.jpg";
+      var path = folder + "/" + Date.now() + "-" + safe;
+      return sb.storage.from("site-assets").upload(path, f, { contentType: f.type, cacheControl: "3600", upsert: false }).then(function (res) {
+        if (res.error) throw res.error;
+        var pub = sb.storage.from("site-assets").getPublicUrl(res.data && res.data.path ? res.data.path : path);
+        var u = pub && pub.data ? pub.data.publicUrl : "";
+        if (!u) throw new Error("The upload worked but no public link came back.");
+        return u;
+      });
+    });
+  }
+  function isHttps(u) { return /^https:\/\//i.test(String(u || "")); }
+
+  /* ---------------------------------------------------------------- office photo */
+  function officePhotoPreview() {
+    var u = $("#of-photo_url").value, img = $("#of-photo-img");
+    if (isHttps(u)) { img.src = u; img.hidden = false; $("#of-photo-none").hidden = true; }
+    else { img.removeAttribute("src"); img.hidden = true; $("#of-photo-none").hidden = false; }
+  }
+  function bindOfficePhoto() {
+    $("#of-photo-file").addEventListener("change", function () {
+      var inp = this, file = inp.files && inp.files[0], st = $("#of-photo-status");
+      if (!file) return;
+      setStatus(st, "info", "Uploading\u2026"); inp.disabled = true;
+      uploadImage(file, "office").then(function (u) {
+        inp.disabled = false; inp.value = "";
+        $("#of-photo_url").value = u; officePhotoPreview(); setDirty("office", true);
+        setStatus(st, "ok", "Uploaded. Click \u201cSave office & contact\u201d to show it on the website.");
+      }).catch(function (err) { inp.disabled = false; inp.value = ""; setStatus(st, "err", "Upload failed: " + friendly(err)); });
+    });
+    $("#of-photo-remove").addEventListener("click", function () {
+      $("#of-photo_url").value = ""; officePhotoPreview(); setDirty("office", true);
+      setStatus($("#of-photo-status"), "info", "The photo will be removed from the website after you click Save.");
+    });
+  }
+
+  /* ---------------------------------------------------------------- home page list */
+  var homeState = { loaded: false, why: [] };
+  function ensureHome() {
+    if (homeState.loaded) return;
+    homeState.loaded = true;
+    initHome();
+  }
+  function initHome() {
+    var d = state.content.home || {};
+    if (Array.isArray(d.why) && d.why.length) { homeState.why = d.why.map(String); renderHome(); setDirty("home", false); savedMeta($("#meta-home"), "home"); return; }
+    // Nothing saved yet: start from the list currently on the home page
+    fetch(siteRoot() + "index.html", { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+      var doc = new DOMParser().parseFromString(t, "text/html");
+      homeState.why = Array.prototype.map.call(doc.querySelectorAll('[data-list="home.why"] li'), function (li) {
+        li.querySelectorAll('[data-bind="about.years"]').forEach(function (n) { n.textContent = "{years}"; });
+        return normText(li.textContent);
+      });
+      renderHome(); setDirty("home", false); savedMeta($("#meta-home"), "home");
+    }).catch(function () { homeState.why = []; renderHome(); });
+  }
+  function renderHome(focusIndex) {
+    var ol = $("#home-why"); clear(ol);
+    homeState.why.forEach(function (t, i) {
+      var inp = el("input", { type: "text", class: "adm-input", value: t, maxlength: 200, "aria-label": "Point " + (i + 1),
+        oninput: function (e) { homeState.why[i] = e.target.value; setDirty("home", true); } });
+      ol.appendChild(el("li", { class: "adm-list-row" }, inp,
+        iconBtn("Move point " + (i + 1) + " up", "\u2191", function () { move(homeState.why, i, -1); renderHome(i - 1); setDirty("home", true); }, { disabled: i === 0 }),
+        iconBtn("Move point " + (i + 1) + " down", "\u2193", function () { move(homeState.why, i, 1); renderHome(i + 1); setDirty("home", true); }, { disabled: i === homeState.why.length - 1 }),
+        iconBtn("Delete point " + (i + 1), "\u2715", function () { homeState.why.splice(i, 1); renderHome(); setDirty("home", true); }, { danger: true })));
+      if (focusIndex === i) setTimeout(function () { inp.focus(); }, 0);
+    });
+    if (!homeState.why.length) ol.appendChild(el("li", { class: "muted adm-small", text: "No points yet. Add at least one." }));
+  }
+  function bindHome() {
+    $("#home-why-add").addEventListener("click", function () { homeState.why.push(""); renderHome(homeState.why.length - 1); setDirty("home", true); });
+    $("#form-home").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = $("#form-home button[type=submit]");
+      var why = homeState.why.map(function (t) { return normText(t); }).filter(Boolean);
+      if (!why.length) { toast("Add at least one point before saving.", true); return; }
+      var data = clone(state.content.home || {}) || {}; data.why = why;
+      busy(btn, true);
+      saveContent("home", data).then(function () {
+        busy(btn, false); homeState.why = why.slice(); renderHome(); setDirty("home", false); savedMeta($("#meta-home"), "home");
+        toast("Saved \u2713 Home page list updated at " + fmtTime(new Date()));
+      }).catch(function (err) { busy(btn, false); setDirty("home", true); toast("Not saved: " + friendly(err), true); });
+    });
+  }
+
+  /* ---------------------------------------------------------------- page additions */
+  var bl = { loaded: false, pageId: "p/home", all: {} };
+  function ensureBlocks() {
+    if (bl.loaded) return;
+    bl.loaded = true;
+    var sel = $("#bl-page"); clear(sel);
+    (window.MTS_PAGES || []).forEach(function (p) { if (p.id !== "p/404") sel.appendChild(el("option", { value: p.id, text: p.title })); });
+    bl.pageId = sel.value || "p/home";
+    initBlocks();
+  }
+  function initBlocks() {
+    bl.all = clone(state.content.page_blocks || {}) || {};
+    renderBlocks(); setDirty("blocks", false); savedMeta($("#meta-blocks"), "page_blocks");
+  }
+  function curBlocks() { if (!Array.isArray(bl.all[bl.pageId])) bl.all[bl.pageId] = []; return bl.all[bl.pageId]; }
+  function renderBlocks() {
+    var list = $("#bl-list"); clear(list);
+    var blocks = curBlocks();
+    if (!blocks.length) list.appendChild(el("p", { class: "muted", text: "Nothing added to this page yet. Click \u201c+ Add to this page\u201d to add an image, poster or announcement." }));
+    blocks.forEach(function (b, i) {
+      function ch() { setDirty("blocks", true); }
+      function field(label, input, hint) {
+        var id = "bl-" + i + "-" + label.replace(/\W+/g, "").toLowerCase(); input.id = id;
+        return el("div", { class: "field" }, el("label", { for: id, text: label }), input, hint ? el("p", { class: "hint", text: hint }) : null);
+      }
+      function txt(key, max, ph) { return el("input", { type: "text", value: b[key] || "", maxlength: max, placeholder: ph || "", oninput: function (e) { b[key] = e.target.value; ch(); } }); }
+      function selBox(key, opts) {
+        var s = el("select", { onchange: function (e) { b[key] = e.target.value; ch(); } });
+        opts.forEach(function (o) { var op = el("option", { value: o[0], text: o[1] }); if ((b[key] || opts[0][0]) === o[0]) op.selected = true; s.appendChild(op); });
+        return s;
+      }
+      var preview = el("div", { class: "adm-logo-preview adm-photo-preview" });
+      function drawPreview() {
+        clear(preview);
+        if (isHttps(b.image_url)) preview.appendChild(el("img", { src: b.image_url, alt: "Preview" }));
+        else preview.appendChild(el("span", { class: "muted adm-small", text: "No image" }));
+      }
+      drawPreview();
+      var st = el("p", { class: "adm-logo-status", role: "status", "aria-live": "polite" });
+      var file = el("input", { type: "file", accept: "image/png,image/jpeg,image/webp" });
+      file.addEventListener("change", function () {
+        var f = file.files && file.files[0]; if (!f) return;
+        setStatus(st, "info", "Uploading\u2026"); file.disabled = true;
+        uploadImage(f, "pages").then(function (u) { file.disabled = false; file.value = ""; b.image_url = u; drawPreview(); ch(); setStatus(st, "ok", "Uploaded. Click \u201cSave page additions\u201d to publish."); })
+          .catch(function (err) { file.disabled = false; file.value = ""; setStatus(st, "err", "Upload failed: " + friendly(err)); });
+      });
+      var ta = el("textarea", { rows: 4, maxlength: 3000, oninput: function (e) { b.text = e.target.value; ch(); } }); ta.value = b.text || "";
+      var card = el("section", { class: "adm-card-form adm-block-card", "aria-label": "Addition " + (i + 1) },
+        el("div", { class: "adm-section-head" }, el("h2", { class: "adm-h2", text: "Addition " + (i + 1) + (b.title ? ": " + b.title : "") }),
+          el("div", { class: "adm-section-actions" },
+            iconBtn("Move addition " + (i + 1) + " up", "\u2191", function () { move(blocks, i, -1); renderBlocks(); ch(); }, { disabled: i === 0 }),
+            iconBtn("Move addition " + (i + 1) + " down", "\u2193", function () { move(blocks, i, 1); renderBlocks(); ch(); }, { disabled: i === blocks.length - 1 }),
+            el("button", { type: "button", class: "btn btn-sm adm-btn-danger", onclick: function () {
+              if (!window.confirm("Remove this addition from the page?")) return; blocks.splice(i, 1); renderBlocks(); ch(); } }, "Remove"))),
+        el("div", { class: "form-row" },
+          field("Where on the page", selBox("position", [["top", "Top (under the page title)"], ["bottom", "Bottom (above the final call-to-action)"]])),
+          field("Background", selBox("background", [["white", "White"], ["tint", "Light tint"]]))),
+        field("Title (optional)", txt("title", 200, "e.g. Visit our Herndon office")),
+        field("Text (optional)", ta, "Leave a blank line between paragraphs."),
+        el("div", { class: "adm-logo-row" }, preview, el("div", null,
+          field("Image or poster (optional)", file, "JPG, PNG or WebP. Large photos are resized automatically."), st,
+          el("button", { type: "button", class: "btn btn-sm btn-outline", onclick: function () { b.image_url = ""; drawPreview(); ch(); } }, "Remove image"))),
+        el("div", { class: "form-row" },
+          field("Image description (for screen readers)", txt("image_alt", 200)),
+          field("Caption under the image (optional)", txt("caption", 200))),
+        el("div", { class: "form-row" },
+          field("Image side", selBox("image_side", [["left", "Image on the left"], ["right", "Image on the right"]])),
+          el("div")),
+        el("div", { class: "form-row" },
+          field("Button label (optional)", txt("button_label", 80, "e.g. Book a Consultation")),
+          field("Button link", txt("button_url", 500, "/about-us/#appointment or https://\u2026"), "A page on this site (starting with /) or a full https:// address.")));
+      list.appendChild(card);
+    });
+  }
+  function bindBlocks() {
+    $("#bl-page").addEventListener("change", function () { bl.pageId = this.value; renderBlocks(); });
+    $("#bl-add").addEventListener("click", function () {
+      curBlocks().push({ position: "top", background: "white", title: "", text: "", image_url: "", image_alt: "", caption: "", image_side: "left", button_label: "", button_url: "" });
+      renderBlocks(); setDirty("blocks", true);
+      var cards = $$(".adm-block-card"); if (cards.length) { var t = cards[cards.length - 1].querySelector("input[type=text]"); if (t) t.focus(); }
+    });
+    $("#form-blocks").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var btn = $("#form-blocks button[type=submit]");
+      var bad = null;
+      Object.keys(bl.all).forEach(function (pid) {
+        (bl.all[pid] || []).forEach(function (b) {
+          var u = String(b.button_url || "").trim();
+          if (b.button_label && !(/^https:\/\//i.test(u) || /^\/(?!\/)/.test(u) || /^#/.test(u) || /^(mailto|tel):/i.test(u))) bad = b;
+        });
+      });
+      if (bad) { toast("Button links must start with / (a page on this site) or https:// (check \u201c" + bad.button_label + "\u201d).", true); return; }
+      var data = {};
+      Object.keys(bl.all).forEach(function (pid) {
+        var keep = (bl.all[pid] || []).filter(function (b) { return isHttps(b.image_url) || normText(b.title) || normText(b.text); });
+        if (keep.length) data[pid] = keep;
+      });
+      busy(btn, true);
+      saveContent("page_blocks", data).then(function () {
+        busy(btn, false); initBlocks();
+        toast("Saved \u2713 Page additions published at " + fmtTime(new Date()) + ". Refresh the website page to see them.");
+      }).catch(function (err) { busy(btn, false); setDirty("blocks", true); toast("Not saved: " + friendly(err), true); });
+    });
+  }
+
   /* ---------------------------------------------------------------- 2. posts */
   var posts = [], editingPost = null;
   function loadPosts() {
@@ -886,8 +1109,8 @@
 
   /* ---------------------------------------------------------------- 3 & 4. office / about */
   var SIMPLE = {
-    office: { fields: ["business_name", "street", "city_state_zip", "phone_office", "phone_cell", "email", "hours", "hours_note"], prefix: "of-", label: "Office & contact" },
-    about: { fields: ["year_founded", "owner_name", "owner_title", "owner_bio", "credentials"], prefix: "ab-", label: "About Us" }
+    office: { fields: ["business_name", "street", "city_state_zip", "phone_office", "phone_cell", "email", "hours", "hours_note", "photo_url", "photo_alt", "photo_caption"], prefix: "of-", label: "Office & contact" },
+    about: { fields: ["years", "year_founded", "owner_name", "owner_title", "owner_bio", "credentials"], prefix: "ab-", label: "About Us" }
   };
   function fillSimpleForm(key) {
     if (state.dirty[key]) return;
@@ -896,6 +1119,7 @@
     $$(".field", form).forEach(function (fl) { fl.classList.remove("has-error"); });
     setDirty(key, false);
     savedMeta($(".adm-savemeta", form), key);
+    if (key === "office") officePhotoPreview();
   }
   function fieldError(inp, msg) {
     var fl = inp.closest(".field"), em = $(".error-msg", fl);
@@ -918,6 +1142,8 @@
     }
     if (key === "about") {
       var y = $("#ab-year_founded").value.trim();
+      var yb = $("#ab-years").value.trim();
+      check("ab-years", yb && !/^\d{1,3}$/.test(yb) ? "Please enter a number of years, like 19." : "");
       check("ab-year_founded", y && (!/^\d{4}$/.test(y) || +y < 1900 || +y > new Date().getFullYear()) ? "Please enter a 4-digit year, like 2007." : "");
     }
     if (first) first.focus();
@@ -1172,7 +1398,7 @@
         tb)));
     }).catch(function (err) { clear(box); box.appendChild(el("p", { class: "form-status is-error", text: "Couldn't load history: " + friendly(err) })); });
   }
-  var PANEL_OF = { tax_figures: "figures", deadlines: "figures", page_text: "pagetext", office: "office", about: "about", theme: "theme" };
+  var PANEL_OF = { tax_figures: "figures", deadlines: "figures", page_text: "pagetext", home: "home", page_blocks: "blocks", office: "office", about: "about", theme: "theme" };
   function restore(h) {
     var what = historyWhat(h), od = h.old_data || {};
     var panel = h.table_name === "site_content" ? PANEL_OF[h.record_key] : "post";

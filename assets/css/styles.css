@@ -558,3 +558,16 @@ tr:last-child th { border-bottom: 0; }
   .nav-toggle[aria-expanded="true"] { background: none; box-shadow: inset 0 -2px 0 var(--emerald-700); border-radius: 8px 8px 0 0; }
 }
 .nav-link:hover, .nav-toggle:hover { color: var(--emerald-700); }
+
+/* Office photo and owner page additions */
+.office-photo { margin: 0 0 1.25rem; }
+.office-photo img { width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--slate-200); box-shadow: var(--shadow-sm); }
+.office-photo figcaption, .page-block-img figcaption { font-size: .9rem; color: var(--text-muted); margin-top: .5rem; }
+.page-block { border-bottom: 1px solid var(--slate-200); }
+.page-block-split { align-items: center; }
+.page-block-split.is-right .page-block-img { order: 2; }
+.page-block-img { margin: 0; }
+.page-block-img img { width: 100%; height: auto; border-radius: var(--radius-lg); display: block; }
+.container > .page-block-img:only-child { max-width: 900px; margin-inline: auto; }
+.page-block-body h2 { margin-top: 0; }
+@media (max-width: 900px) { .page-block-split.is-right .page-block-img { order: 0; } }

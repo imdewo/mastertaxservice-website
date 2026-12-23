@@ -52,6 +52,35 @@
         el.setAttribute("href", "mailto:" + m + (q ? "?" + q : ""));
       }
     });
+    // Driving directions links follow the saved address
+    var street = String(get(c, "office.street") || ""), csz = String(get(c, "office.city_state_zip") || "");
+    if (street.trim() || csz.trim()) {
+      var dest = encodeURIComponent((street + " " + csz).trim()).replace(/%20/g, "+");
+      document.querySelectorAll("[data-bind-maps]").forEach(function (el) {
+        el.setAttribute("href", "https://www.google.com/maps/dir/?api=1&destination=" + dest);
+      });
+    }
+    // Editable lists (e.g. home "Why clients stay with us")
+    document.querySelectorAll("[data-list]").forEach(function (ul) {
+      var items = get(c, ul.getAttribute("data-list"));
+      if (!Array.isArray(items)) return;
+      items = items.filter(function (t) { return typeof t === "string" && t.trim(); });
+      if (!items.length) return;
+      ul.textContent = "";
+      items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t.trim().replace(/\{years\}/g, String(get(c, "about.years") || "18")); ul.appendChild(li); });
+    });
+    // Office photo
+    var photo = safeUrl(get(c, "office.photo_url"));
+    document.querySelectorAll("[data-office-photo]").forEach(function (fig) {
+      if (!photo) { fig.hidden = true; return; }
+      var img = fig.querySelector("img"), cap = fig.querySelector("figcaption");
+      img.setAttribute("src", photo);
+      img.setAttribute("alt", String(get(c, "office.photo_alt") || "Our office building in Herndon, Virginia"));
+      var capText = String(get(c, "office.photo_caption") || "");
+      if (cap) { cap.textContent = capText; cap.hidden = !capText.trim(); }
+      fig.hidden = false;
+    });
+    applyBlocks(c.page_blocks);
     var logo = safeUrl(get(c, "theme.logo_url"));
     if (logo) document.querySelectorAll("[data-bind-src]").forEach(function (el) { el.setAttribute("src", logo); });
     applyTheme(c.theme || {});
@@ -64,6 +93,64 @@
       window.TAX_UPDATES = c.tax_figures;
       window.renderTaxFigures(c.tax_figures);
     }
+  }
+
+  /* Page additions: images, posters, text and buttons the owner adds to a page */
+  function safeLink(u) {
+    u = String(u || "").trim();
+    if (/^https:\/\//i.test(u) || /^(mailto|tel):/i.test(u)) return u;
+    if (/^\/(?!\/)/.test(u) || /^#/.test(u)) {
+      // site-relative link: resolve against the site root (works under a sub-folder too)
+      var root = document.querySelector('link[rel="icon"]');
+      var base = root ? root.href.replace(/assets\/img\/[^/]*$/, "") : "/";
+      return u.charAt(0) === "#" ? u : base + u.replace(/^\//, "");
+    }
+    return "";
+  }
+  function applyBlocks(all) {
+    var page = document.querySelector('meta[name="mts-page"]');
+    if (!all || !page) return;
+    var blocks = all[page.getAttribute("content")];
+    document.querySelectorAll("[data-page-block]").forEach(function (n) { n.remove(); });
+    if (!Array.isArray(blocks) || !blocks.length) return;
+    var main = document.querySelector("main"); if (!main) return;
+    var hero = main.querySelector(".hero, .page-hero");
+    var sections = Array.prototype.filter.call(main.children, function (n) { return n.tagName === "SECTION"; });
+    var ctaSection = null;
+    for (var i = sections.length - 1; i >= 0; i--) { if (sections[i].querySelector(".cta-band")) { ctaSection = sections[i]; break; } }
+    var topAnchor = hero ? hero.nextSibling : main.firstChild;
+    blocks.forEach(function (b) {
+      if (!b || typeof b !== "object") return;
+      var img = safeUrl(b.image_url), title = String(b.title || "").trim(), text = String(b.text || "").trim();
+      var btnLabel = String(b.button_label || "").trim(), btnUrl = safeLink(b.button_url);
+      if (!img && !title && !text) return;
+      var sec = document.createElement("section");
+      sec.className = "section-sm page-block" + (b.background === "tint" ? " section-alt" : "");
+      sec.setAttribute("data-page-block", "");
+      var wrap = document.createElement("div");
+      wrap.className = "container" + (img && (title || text) ? " split page-block-split" + (b.image_side === "right" ? " is-right" : "") : "");
+      if (img) {
+        var fig = document.createElement("figure"); fig.className = "page-block-img";
+        var im = document.createElement("img"); im.src = img; im.alt = String(b.image_alt || title || ""); im.loading = "lazy";
+        fig.appendChild(im);
+        if (b.caption) { var fc = document.createElement("figcaption"); fc.textContent = String(b.caption); fig.appendChild(fc); }
+        wrap.appendChild(fig);
+      }
+      if (title || text || (btnLabel && btnUrl)) {
+        var body = document.createElement("div"); body.className = "page-block-body";
+        if (title) { var h = document.createElement("h2"); h.textContent = title; body.appendChild(h); }
+        text.split(/\n\s*\n/).forEach(function (para) { if (!para.trim()) return; var pe = document.createElement("p"); pe.textContent = para.trim(); body.appendChild(pe); });
+        if (btnLabel && btnUrl) {
+          var a = document.createElement("a"); a.className = "btn btn-primary"; a.textContent = btnLabel; a.href = btnUrl;
+          if (/^https:/i.test(btnUrl) && btnUrl.indexOf(location.host) === -1) { a.target = "_blank"; a.rel = "noopener"; }
+          body.appendChild(a);
+        }
+        wrap.appendChild(body);
+      }
+      sec.appendChild(wrap);
+      if (b.position === "bottom") main.insertBefore(sec, ctaSection || null);
+      else main.insertBefore(sec, topAnchor);
+    });
   }
 
   /* Owner's edits to page text (headings, paragraphs, menus, buttons). Plain text only. */
