@@ -15,11 +15,11 @@
 <script src="../assets/js/live.js" defer></script>
 
 <title>Tax Laws Update | Master Tax Service, LLC — Herndon, VA</title>
-<meta name="description" content="Tax news and reminders from Master Tax Service, LLC in Herndon, VA: federal (IRS), Virginia, small business and nonprofit updates for Northern Virginia clients.">
+<meta name="description" content="Tax news and reminders from Master Tax Service, LLC in Herndon, VA: federal (IRS), small business and nonprofit updates for Northern Virginia clients.">
 <link rel="canonical" href="https://tax.imuleta.com/tax-laws-update/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tax Laws Update | Master Tax Service, LLC">
-<meta property="og:description" content="Federal, Virginia, small business and nonprofit tax updates and reminders from our Herndon, VA tax office.">
+<meta property="og:description" content="Federal (IRS) tax updates for individuals, small businesses and nonprofits, plus reminders and reminders from our Herndon, VA tax office.">
 <meta property="og:url" content="https://tax.imuleta.com/tax-laws-update/">
 <meta property="og:image" content="https://tax.imuleta.com/assets/img/og-image.png">
 <script type="application/ld+json">
@@ -129,20 +129,19 @@
     <div class="container">
       <div class="notice notice-warn">
         <strong>General information, subject to change</strong>
-        <p>Tax laws, figures and deadlines change often. Articles here are general information only and may not reflect the latest rules or your situation. Always verify at <a href="https://www.irs.gov/" target="_blank" rel="noopener">IRS.gov<span class="visually-hidden"> (opens in a new tab)</span></a> and <a href="https://www.tax.virginia.gov/" target="_blank" rel="noopener">tax.virginia.gov<span class="visually-hidden"> (opens in a new tab)</span></a>, or <a href="../about-us/index.html#appointment">talk with us</a> before acting on any update.</p>
+        <p>Tax laws, figures and deadlines change often. Articles here are general information only and may not reflect the latest rules or your situation. Always verify at <a href="https://www.irs.gov/" target="_blank" rel="noopener">IRS.gov<span class="visually-hidden"> (opens in a new tab)</span></a>, or <a href="../about-us/index.html#appointment">talk with us</a> before acting on any update.</p>
       </div>
 
       <div class="filter-bar" data-filter-bar role="group" aria-label="Filter updates by category">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
         <button type="button" data-filter="federal" aria-pressed="false">Federal (IRS)</button>
-        <button type="button" data-filter="virginia" aria-pressed="false">Virginia</button>
         <button type="button" data-filter="business" aria-pressed="false">Small Business</button>
         <button type="button" data-filter="nonprofit" aria-pressed="false">Nonprofit</button>
       </div>
 
       <div data-tax-posts-section hidden>
         <h2 class="mt-2">Latest tax law updates</h2>
-        <p class="muted">New IRS and Virginia changes, posted by our office as they are announced.</p>
+        <p class="muted">New federal (IRS) changes, posted by our office as they are announced.</p>
         <div class="grid grid-2" data-tax-posts></div>
       </div>
       <h2 class="mt-2" style="margin-top:2.5rem">Tax tips &amp; reminders</h2>
@@ -161,19 +160,6 @@
               <p>Each filing season can bring updates to forms, income thresholds, credits and deductions. In this post, summarize the changes that matter most to individual and family filers for the <span class="ph">[TAX_YEAR]</span> tax year, with a link to the official IRS source for each item.</p>
               <p>Suggested topics to cover once confirmed on IRS.gov: changes to filing forms, inflation-adjusted amounts, credits for families and students, and any new reporting requirements.</p>
               <p>What to do now: gather your documents using our <a href="../general-information/index.html#checklists">document checklist</a> and <a href="../about-us/index.html#appointment">book your appointment</a> early.</p>
-            </div>
-          </details>
-        </article>
-        <article class="card article-card" data-category="virginia">
-          <div class="meta"><span class="tag tag-navy">Virginia</span><span>Evergreen reminder</span></div>
-          <h3>Virginia Tax Updates for <span class="ph">[TAX_YEAR]</span></h3>
-          <p>A summary of Virginia-specific changes for residents and businesses in Herndon, Fairfax County and across the Commonwealth.</p>
-          <details>
-            <summary>Read full update</summary>
-            <div class="prose">
-              <p>Virginia's General Assembly and Virginia Tax may update state tax rules, subtractions, credits or filing procedures. Use this post to summarize changes for the <span class="ph">[TAX_YEAR]</span> tax year, citing tax.virginia.gov for each item.</p>
-              <p>Reminder: Virginia's individual income tax due date is typically later than the federal date. Verify the current date each year at tax.virginia.gov.</p>
-              <p>Also consider local items that affect Northern Virginia residents, such as county personal property tax reminders, and link to the official county source.</p>
             </div>
           </details>
         </article>
@@ -213,8 +199,8 @@
           </details>
         </article>
 
-        <article class="card article-card" id="impersonation-scams" data-category="federal virginia">
-          <div class="meta"><span class="tag">Federal (IRS)</span><span class="tag tag-navy">Virginia</span><span>Evergreen reminder</span></div>
+        <article class="card article-card" id="impersonation-scams" data-category="federal">
+          <div class="meta"><span class="tag">Federal (IRS)</span><span>Evergreen reminder</span></div>
           <h3>Watch Out for IRS Impersonation Scams</h3>
           <p>Scammers often pose as the IRS or state tax agencies, especially during filing season.</p>
           <details>
@@ -247,14 +233,14 @@
       Site owner: how to add a new update
       Each update is one <article class="card article-card"> block in this page's HTML file (src/tax-laws-update/index.html). The first one is marked with the comments [ ARTICLE TEMPLATE START ] and [ ARTICLE TEMPLATE END ].
       Copy everything between those two comments and paste it at the top of the list (newest first).
-      Set data-category to one or more of: federal, virginia, business, nonprofit (separate with spaces). This makes the filter buttons work.
+      Set data-category to one or more of: federal, business, nonprofit (separate with spaces). This makes the filter buttons work.
       Update the tag label, and replace [ARTICLE_DATE] with the date (also put the date in the datetime="YYYY-MM-DD" attribute of the time tag).
       Write the title, a one-sentence summary, and the full article inside <details>. Remove the "Template post" line.
-      Link to the official IRS.gov or tax.virginia.gov source, then delete template posts you no longer need.
+      Link to the official IRS.gov source, then delete template posts you no longer need.
       Updates can also be posted to clients in the Master Tax Service app's tax-law updates section.
       -->
 
-      <p class="disclaimer">Articles on this page are general information only and are not tax, legal or financial advice. Tax laws change frequently; verify current rules and deadlines at IRS.gov and tax.virginia.gov. No advisor-client relationship is created until an engagement letter is signed.</p>
+      <p class="disclaimer">Articles on this page are general information only and are not tax, legal or financial advice. Tax laws change frequently; verify current rules and deadlines at IRS.gov, or call our office. No advisor-client relationship is created until an engagement letter is signed.</p>
     </div>
   </section>
 

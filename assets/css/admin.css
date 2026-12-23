@@ -202,3 +202,6 @@ td > strong + .adm-badge, .adm-badge + .adm-badge { margin-left: .4rem; }
   .adm-savebar .btn { padding: .6rem 1rem; font-size: .92rem; }
   .adm-savemeta { font-size: .8rem; }
 }
+
+.adm-switch { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0 .8rem; }
+.adm-switch [aria-pressed="true"] { background: var(--navy-800); color: #fff; border-color: var(--navy-800); }

@@ -230,7 +230,7 @@
 })();
 
 /* ---------- 6. Tax Laws Update: key figures (data in assets/data/tax-updates.js) ---------- */
-window.renderTaxFigures = function (data) {
+window.renderTaxFigures = function (data, sel, updatedSel) {
   "use strict";
   if (!data) return;
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -239,14 +239,14 @@ window.renderTaxFigures = function (data) {
     if (p.length !== 3) return String(iso);
     return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
   }
-  document.querySelectorAll("[data-tax-updated]").forEach(function (el) {
+  document.querySelectorAll(updatedSel || "[data-tax-updated]").forEach(function (el) {
     el.textContent = fmtDate(data.lastUpdated);
     if (el.tagName === "TIME") el.setAttribute("datetime", data.lastUpdated);
   });
-  var box = document.querySelector("[data-tax-panels]");
+  var box = document.querySelector(sel || "[data-tax-panels]");
   if (!box || !Array.isArray(data.sections)) return;
   var years = Array.isArray(data.years) ? data.years : [];
-  var head = '<thead><tr><th scope="col">Item</th>' + years.map(function (y) {
+  var head = '<thead><tr><th scope="col">' + esc(data.itemLabel || "Item") + '</th>' + years.map(function (y) {
     return '<th scope="col">' + esc(y.label) + '<small>' + esc(y.sub || "") + '</small></th>';
   }).join("") + '</tr></thead>';
   var html = "";
@@ -270,4 +270,13 @@ window.renderTaxFigures = function (data) {
   }
   box.innerHTML = html;
 };
-document.addEventListener("DOMContentLoaded", function () { window.renderTaxFigures(window.TAX_UPDATES); });
+document.addEventListener("DOMContentLoaded", function () {
+  window.renderTaxFigures(window.TAX_UPDATES);
+  window.renderDeadlines(window.TAX_DEADLINES);
+});
+window.renderDeadlines = function (data) {
+  if (!data || !document.querySelector("[data-deadlines-panels]")) return;
+  window.renderTaxFigures(data, "[data-deadlines-panels]", "[data-deadlines-updated]");
+  var sub = data.years && data.years[0] && data.years[0].sub;
+  document.querySelectorAll("[data-deadlines-sub]").forEach(function (el) { if (sub) el.textContent = sub; });
+};

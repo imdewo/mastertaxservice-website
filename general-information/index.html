@@ -43,7 +43,7 @@
      "acceptedAnswer": {"@type": "Answer", "text": "It depends on how complex your situation is and how complete your documents are. We will give you a time estimate once we review your documents. Business, nonprofit and multi-state returns usually take longer. We will give you an estimate when we review your documents."}},
     {"@type": "Question", "name": "Can you prepare my return remotely?",
      "acceptedAnswer": {"@type": "Answer", "text": "Yes. Many clients never need to visit the office. You can book, scan and send documents, and review and sign forms through the Master Tax Service app, or use the secure links our office sends you. We can talk by phone whenever you need."}},
-    {"@type": "Question", "name": "I received a letter from the IRS or Virginia Tax. What should I do?",
+    {"@type": "Question", "name": "I received a letter from the IRS or a state tax agency. What should I do?",
      "acceptedAnswer": {"@type": "Answer", "text": "Do not ignore it, and do not panic. Note any response deadline on the letter, keep the envelope, and contact us. We can review the notice, explain what it means and help you respond. Never reply to a letter, call or email that asks you to pay by gift card or wire transfer."}},
     {"@type": "Question", "name": "Can you file returns for prior years I missed?",
      "acceptedAnswer": {"@type": "Answer", "text": "Yes. We help clients catch up on unfiled prior-year returns. Bring whatever records you have; we can help you identify what is missing and how to request income transcripts."}},
@@ -64,6 +64,7 @@
   ]
 }
 </script>
+<script src="../assets/data/deadlines.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -158,66 +159,17 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Plan ahead</span>
-        <h2 id="deadlines-title">Typical Filing Deadlines</h2>
-        <p>These are general, long-standing timelines for calendar-year filers. Your actual due date can differ, so always confirm before you rely on it.</p>
+        <h2 id="deadlines-title">Federal Filing Deadlines</h2>
+        <p><span data-deadlines-sub>Tax year 2026 · Tax season 2027</span>. Last updated: <time data-deadlines-updated>—</time></p>
       </div>
-
-      <div class="notice notice-warn">
-        <strong>Always verify current deadlines</strong>
-        <p>Deadlines can change from year to year, and when a due date falls on a weekend or legal holiday it usually moves to the next business day. Disaster relief and other announcements can also extend dates. Please verify current deadlines at <a href="https://www.irs.gov/" target="_blank" rel="noopener">IRS.gov<span class="visually-hidden"> (opens in a new tab)</span></a> and <a href="https://www.tax.virginia.gov/" target="_blank" rel="noopener">tax.virginia.gov<span class="visually-hidden"> (opens in a new tab)</span></a>, or call our office.</p>
+      <!-- FILING DEADLINES: built from the admin dashboard (Tax figures &amp; deadlines → Filing deadlines). Built-in copy: assets/data/deadlines.js -->
+      <div data-deadlines-panels>
+        <noscript><p>Turn on JavaScript to see this year's deadlines, or visit <a href="https://www.irs.gov/pub509">IRS Publication 509</a>.</p></noscript>
       </div>
-
-      <div class="table-wrap">
-        <table>
-          <caption class="visually-hidden">Typical tax filing deadlines for calendar-year filers</caption>
-          <thead>
-            <tr><th scope="col">Return or obligation</th><th scope="col">Typical due date (calendar year)</th><th scope="col">Notes</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="Return or obligation"><strong>Federal individual return</strong> (Form 1040)</td>
-              <td data-label="Typical due date (calendar year)">Typically April 15 (or the next business day)</td>
-              <td data-label="Notes">Covers wages, self-employment, investment and other income for the prior year.</td>
-            </tr>
-            <tr>
-              <td data-label="Return or obligation"><strong>Virginia individual return</strong> (Form 760 and related forms)</td>
-              <td data-label="Typical due date (calendar year)">Typically May 1 (or the next business day)</td>
-              <td data-label="Notes">Virginia's individual due date is generally later than the federal date. Verify each year at tax.virginia.gov.</td>
-            </tr>
-            <tr>
-              <td data-label="Return or obligation"><strong>Individual extension</strong> (federal Form 4868)</td>
-              <td data-label="Typical due date (calendar year)">Request by the original due date; typically extends filing to October 15</td>
-              <td data-label="Notes">An extension gives you more time to <em>file</em>, not more time to <em>pay</em>. Tax owed is still due by the original date. Virginia has its own extension rules.</td>
-            </tr>
-            <tr>
-              <td data-label="Return or obligation"><strong>Quarterly estimated tax payments</strong></td>
-              <td data-label="Typical due date (calendar year)">Typically April, June, September and the following January</td>
-              <td data-label="Notes">For self-employed people and others without enough withholding. Virginia estimated payments follow a similar schedule.</td>
-            </tr>
-            <tr>
-              <td data-label="Return or obligation"><strong>Partnerships and S corporations</strong> (Forms 1065 and 1120-S)</td>
-              <td data-label="Typical due date (calendar year)">Typically March 15</td>
-              <td data-label="Notes">Schedules K-1 go to partners and shareholders, who need them for their own returns.</td>
-            </tr>
-            <tr>
-              <td data-label="Return or obligation"><strong>C corporations</strong> (Form 1120)</td>
-              <td data-label="Typical due date (calendar year)">Typically April 15 for calendar-year corporations</td>
-              <td data-label="Notes">Fiscal-year corporations generally file by the 15th day of the 4th month after year-end.</td>
-            </tr>
-            <tr>
-              <td data-label="Return or obligation"><strong>Tax-exempt organizations</strong> (Form 990 series)</td>
-              <td data-label="Typical due date (calendar year)">Typically the 15th day of the 5th month after year-end (May 15 for calendar-year organizations)</td>
-              <td data-label="Notes">Missing several years in a row can put an organization's exempt status at risk.</td>
-            </tr>
-            <tr>
-              <td data-label="Return or obligation"><strong>W-2 and 1099-NEC</strong> (employers and businesses)</td>
-              <td data-label="Typical due date (calendar year)">Typically furnished to recipients by January 31</td>
-              <td data-label="Notes">Copies are also generally filed with the government by January 31.</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="notice notice-info">
+        <strong>Good to know</strong>
+        <p>An extension gives you more time to <em>file</em>, not more time to <em>pay</em>: tax owed is still due by the original date. The IRS sometimes postpones deadlines for disaster areas. State deadlines vary; we confirm yours when we prepare your return. Check <a href="https://www.irs.gov/" target="_blank" rel="noopener">IRS.gov<span class="visually-hidden"> (opens in a new tab)</span></a>, or call our office.</p>
       </div>
-      <p class="muted mt-2">Running late? Contact us as early as possible. We can help you file an extension, set up estimated payments or catch up on prior years.</p>
     </div>
   </section>
 
@@ -247,7 +199,7 @@
             <li>Charitable donation receipts and other deduction records</li>
             <li>Records of estimated tax payments made during the year</li>
             <li>Bank routing and account details for direct deposit, shared securely in person or through the app</li>
-            <li>Any IRS or Virginia Tax letters you received</li>
+            <li>Any IRS or state tax agency letters you received</li>
           </ul>
         </div>
 
@@ -318,7 +270,7 @@
           <div class="faq-body"><p>Yes. Many clients never need to visit the office. You can book, scan and send documents, and review and sign forms through the <a href="../our-apps/master-tax-service-app/index.html">Master Tax Service app</a>, or use the secure links our office sends you. We can talk by phone whenever you need.</p></div>
         </details>
         <details>
-          <summary>I received a letter from the IRS or Virginia Tax. What should I do?</summary>
+          <summary>I received a letter from the IRS or a state tax agency. What should I do?</summary>
           <div class="faq-body"><p>Do not ignore it, and do not panic. Note any response deadline on the letter, keep the envelope, and contact us. We can review the notice, explain what it means and help you respond. Never reply to a letter, call or email that asks you to pay by gift card or wire transfer. See our <a href="#security">security tips</a> below.</p></div>
         </details>
         <details>
@@ -387,7 +339,7 @@
           <h3>Beware of IRS impersonation scams</h3>
           <ul class="check-list">
             <li>The IRS usually starts contact by mail, not by a surprise phone call, text, email or social media message.</li>
-            <li>The IRS and Virginia Tax will not demand immediate payment by gift card, wire transfer or cryptocurrency, or threaten arrest.</li>
+            <li>The IRS and state tax agencies will not demand immediate payment by gift card, wire transfer or cryptocurrency, or threaten arrest.</li>
             <li>Master Tax Service will never ask for your passwords, PINs or sign-in codes.</li>
             <li>Do not click links or open attachments in unexpected messages claiming to be about your refund.</li>
           </ul>
@@ -399,7 +351,7 @@
         <p>Stop, do not respond or pay, and call us at <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a>. We can help you check whether a letter or call is genuine. You can also look up official guidance on reporting scams and identity theft at <a href="https://www.irs.gov/identity-theft-fraud-scams" target="_blank" rel="noopener">IRS.gov identity theft and scams<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
       </div>
 
-      <p class="disclaimer">The information on this page is general information only and is not tax, legal or financial advice. Deadlines and rules can change; verify current deadlines at IRS.gov and tax.virginia.gov. No advisor-client relationship is created until an engagement letter is signed.</p>
+      <p class="disclaimer">The information on this page is general information only and is not tax, legal or financial advice. Deadlines and rules can change; verify current deadlines at IRS.gov, or call our office. No advisor-client relationship is created until an engagement letter is signed.</p>
     </div>
   </section>
 

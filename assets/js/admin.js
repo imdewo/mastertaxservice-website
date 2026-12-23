@@ -62,7 +62,7 @@
   // taken from the page so it also works in the --relative (preview / sub-folder) build
   var DEFAULT_LOGO = (document.getElementById("adm-logo") && document.getElementById("adm-logo").getAttribute("src")) || "/assets/img/logo.svg";
   var CATEGORIES = { federal: "Federal (IRS)", virginia: "Virginia", business: "Small Business", nonprofit: "Nonprofit" };
-  var CONTENT_LABELS = { office: "Office & contact", about: "About Us", theme: "Look & logo", tax_figures: "Tax figures" };
+  var CONTENT_LABELS = { office: "Office & contact", about: "About Us", theme: "Look & logo", tax_figures: "Tax figures", deadlines: "Filing deadlines" };
 
   /* Supabase errors in plain words */
   function friendly(err) {
@@ -372,7 +372,7 @@
         state.content[row.key] = row.data || {};
         state.contentTime[row.key] = row.updated_at;
       });
-      if (!onlyKey || onlyKey === "tax_figures") initFigures();
+      if (!onlyKey || onlyKey === figKey) initFigures();
       if (!onlyKey || onlyKey === "office") fillSimpleForm("office");
       if (!onlyKey || onlyKey === "about") fillSimpleForm("about");
       if (!onlyKey || onlyKey === "theme") initTheme();
@@ -398,6 +398,8 @@
 
   /* ---------------------------------------------------------------- 1. tax figures */
   var fig = null;
+  var figKey = "tax_figures"; // which table document the editor is showing: "tax_figures" or "deadlines"
+  var FIG_LABEL = { tax_figures: "Tax figures", deadlines: "Filing deadlines" };
   function normalizeFigures(d) {
     d = clone(d) || {};
     var out = {
@@ -423,10 +425,11 @@
   }
   function initFigures() {
     if (state.dirty.figures) return;
-    fig = normalizeFigures(state.content.tax_figures);
+    fig = normalizeFigures(state.content[figKey]);
     renderFigures();
     setDirty("figures", false);
-    savedMeta($("#meta-figures"), "tax_figures");
+    savedMeta($("#meta-figures"), figKey);
+    var sb2 = $("#save-figures"); if (sb2) sb2.textContent = "Save " + FIG_LABEL[figKey].toLowerCase();
   }
   function setDirty(panel, on) {
     state.dirty[panel] = !!on;
@@ -482,8 +485,8 @@
 
     // Year columns
     var yearsBox = el("div", { class: "adm-card-form" },
-      el("h2", { class: "adm-h2", text: "Year columns" }),
-      el("p", { class: "muted adm-small", text: "Label example: \u201cFor tax year 2026\u201d. Second line example: \u201cTax season 2027\u201d." }));
+      el("h2", { class: "adm-h2", text: figKey === "deadlines" ? "Columns" : "Year columns" }),
+      el("p", { class: "muted adm-small", text: figKey === "deadlines" ? "Example: \u201cDue date\u201d with second line \u201cTax year 2026 \u00b7 Tax season 2027\u201d. Write each date in full, e.g. \u201cThursday, April 15, 2027\u201d." : "Label example: \u201cFor tax year 2026\u201d. Second line example: \u201cTax season 2027\u201d." }));
     var yl = el("ol", { class: "adm-years" });
     fig.years.forEach(function (y, i) {
       yl.appendChild(el("li", { class: "adm-year" },
@@ -585,6 +588,20 @@
   }
 
   function bindFigures() {
+    $$("[data-figkey]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.dataset.figkey;
+        if (k === figKey) return;
+        if (state.dirty.figures && !window.confirm("You have unsaved changes in " + FIG_LABEL[figKey] + ". Discard them and switch?")) return;
+        figKey = k;
+        $$("[data-figkey]").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.figkey === figKey)); });
+        $("#figures-help").textContent = figKey === "deadlines"
+          ? "The deadline tables on the General Information page. Update the dates every year for the new tax season."
+          : "The tables on the Tax Laws Update page. Each column is one tax year (for example \u201cFor tax year 2026\u201d / \u201cTax season 2027\u201d).";
+        state.dirty.figures = false;
+        initFigures();
+      });
+    });
     $("#save-figures").addEventListener("click", function () {
       var btn = this;
       if (!fig) return;
@@ -596,12 +613,14 @@
       data.sources = data.sources.filter(function (s) { return s.name.trim() || s.url.trim(); })
         .map(function (s) { return { name: s.name.trim(), url: s.url.trim() }; });
       busy(btn, true);
-      saveContent("tax_figures", data).then(function () {
+      var key = figKey;
+      saveContent(key, data).then(function () {
         busy(btn, false);
-        fig = normalizeFigures(state.content.tax_figures);
+        if (key !== figKey) return;
+        fig = normalizeFigures(state.content[key]);
         setDirty("figures", false);
-        savedMeta($("#meta-figures"), "tax_figures");
-        toast("Saved \u2713 Tax figures updated at " + fmtTime(new Date()));
+        savedMeta($("#meta-figures"), key);
+        toast("Saved \u2713 " + FIG_LABEL[key] + " updated at " + fmtTime(new Date()));
       }).catch(function (err) {
         busy(btn, false); setDirty("figures", true);
         toast("Not saved: " + friendly(err), true);
@@ -997,7 +1016,7 @@
         tb)));
     }).catch(function (err) { clear(box); box.appendChild(el("p", { class: "form-status is-error", text: "Couldn't load history: " + friendly(err) })); });
   }
-  var PANEL_OF = { tax_figures: "figures", office: "office", about: "about", theme: "theme" };
+  var PANEL_OF = { tax_figures: "figures", deadlines: "figures", office: "office", about: "about", theme: "theme" };
   function restore(h) {
     var what = historyWhat(h), od = h.old_data || {};
     var panel = h.table_name === "site_content" ? PANEL_OF[h.record_key] : "post";

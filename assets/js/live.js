@@ -55,6 +55,10 @@
     var logo = safeUrl(get(c, "theme.logo_url"));
     if (logo) document.querySelectorAll("[data-bind-src]").forEach(function (el) { el.setAttribute("src", logo); });
     applyTheme(c.theme || {});
+    if (c.deadlines && c.deadlines.sections && typeof window.renderDeadlines === "function") {
+      window.TAX_DEADLINES = c.deadlines;
+      window.renderDeadlines(c.deadlines);
+    }
     if (c.tax_figures && c.tax_figures.sections && typeof window.renderTaxFigures === "function") {
       window.TAX_UPDATES = c.tax_figures;
       window.renderTaxFigures(c.tax_figures);
