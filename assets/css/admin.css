@@ -254,3 +254,5 @@ td > strong + .adm-badge, .adm-badge + .adm-badge { margin-left: .4rem; }
 .adm-rename-bar { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 200; width: min(760px, calc(100% - 2rem)); background: #fff; border: 1px solid var(--slate-200); border-radius: 14px; box-shadow: 0 10px 30px rgba(3,30,70,.18); padding: .8rem 1rem; }
 .adm-rename-bar p { margin: 0 0 .5rem; font-size: .93rem; }
 @media (max-width: 900px) { .adm-nav ul .adm-rename-input { min-width: 9rem; } }
+
+#form-home .adm-card-form + .adm-card-form { margin-top: 1rem; }

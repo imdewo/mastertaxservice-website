@@ -838,24 +838,24 @@
 
   /* ---------------------------------------------------------------- office photo */
   function officePhotoPreview() {
-    var u = $("#of-photo_url").value, img = $("#of-photo-img");
-    if (isHttps(u)) { img.src = u; img.hidden = false; $("#of-photo-none").hidden = true; }
-    else { img.removeAttribute("src"); img.hidden = true; $("#of-photo-none").hidden = false; }
+    var u = $("#hm-photo_url").value, img = $("#hm-photo-img");
+    if (isHttps(u)) { img.src = u; img.hidden = false; $("#hm-photo-none").hidden = true; }
+    else { img.removeAttribute("src"); img.hidden = true; $("#hm-photo-none").hidden = false; }
   }
   function bindOfficePhoto() {
-    $("#of-photo-file").addEventListener("change", function () {
-      var inp = this, file = inp.files && inp.files[0], st = $("#of-photo-status");
+    $("#hm-photo-file").addEventListener("change", function () {
+      var inp = this, file = inp.files && inp.files[0], st = $("#hm-photo-status");
       if (!file) return;
       setStatus(st, "info", "Uploading\u2026"); inp.disabled = true;
       uploadImage(file, "office").then(function (u) {
         inp.disabled = false; inp.value = "";
-        $("#of-photo_url").value = u; officePhotoPreview(); setDirty("office", true);
-        setStatus(st, "ok", "Uploaded. Click \u201cSave office & contact\u201d to show it on the website.");
+        $("#hm-photo_url").value = u; officePhotoPreview(); setDirty("home", true);
+        setStatus(st, "ok", "Uploaded. Click \u201cSave home page\u201d to show it on the website.");
       }).catch(function (err) { inp.disabled = false; inp.value = ""; setStatus(st, "err", "Upload failed: " + friendly(err)); });
     });
-    $("#of-photo-remove").addEventListener("click", function () {
-      $("#of-photo_url").value = ""; officePhotoPreview(); setDirty("office", true);
-      setStatus($("#of-photo-status"), "info", "The photo will be removed from the website after you click Save.");
+    $("#hm-photo-remove").addEventListener("click", function () {
+      $("#hm-photo_url").value = ""; officePhotoPreview(); setDirty("home", true);
+      setStatus($("#hm-photo-status"), "info", "The photo will be removed from the website after you click Save.");
     });
   }
 
@@ -866,7 +866,16 @@
     homeState.loaded = true;
     initHome();
   }
+  function fillHomePhoto() {
+    var d = state.content.home || {}, o = state.content.office || {};
+    var has = Object.prototype.hasOwnProperty.call(d, "photo_url");
+    $("#hm-photo_url").value = (has ? d.photo_url : o.photo_url) || "";
+    $("#hm-photo_alt").value = (has ? d.photo_alt : o.photo_alt) || "";
+    $("#hm-photo_caption").value = (has ? d.photo_caption : o.photo_caption) || "";
+    officePhotoPreview();
+  }
   function initHome() {
+    fillHomePhoto();
     var d = state.content.home || {};
     if (Array.isArray(d.why) && d.why.length) { homeState.why = d.why.map(String); renderHome(); setDirty("home", false); savedMeta($("#meta-home"), "home"); return; }
     // Nothing saved yet: start from the list currently on the home page
@@ -894,16 +903,21 @@
   }
   function bindHome() {
     $("#home-why-add").addEventListener("click", function () { homeState.why.push(""); renderHome(homeState.why.length - 1); setDirty("home", true); });
+    ["#hm-photo_alt", "#hm-photo_caption"].forEach(function (id) { $(id).addEventListener("input", function () { setDirty("home", true); }); });
     $("#form-home").addEventListener("submit", function (e) {
       e.preventDefault();
       var btn = $("#form-home button[type=submit]");
       var why = homeState.why.map(function (t) { return normText(t); }).filter(Boolean);
       if (!why.length) { toast("Add at least one point before saving.", true); return; }
       var data = clone(state.content.home || {}) || {}; data.why = why;
+      var pu = $("#hm-photo_url").value.trim();
+      data.photo_url = isHttps(pu) ? pu : "";
+      data.photo_alt = normText($("#hm-photo_alt").value);
+      data.photo_caption = normText($("#hm-photo_caption").value);
       busy(btn, true);
       saveContent("home", data).then(function () {
         busy(btn, false); homeState.why = why.slice(); renderHome(); setDirty("home", false); savedMeta($("#meta-home"), "home");
-        toast("Saved \u2713 Home page list updated at " + fmtTime(new Date()));
+        toast("Saved \u2713 Home page updated at " + fmtTime(new Date()));
       }).catch(function (err) { busy(btn, false); setDirty("home", true); toast("Not saved: " + friendly(err), true); });
     });
   }
@@ -1398,7 +1412,7 @@
 
   /* ---------------------------------------------------------------- 3 & 4. office / about */
   var SIMPLE = {
-    office: { fields: ["business_name", "street", "city_state_zip", "phone_office", "phone_cell", "email", "hours", "hours_note", "photo_url", "photo_alt", "photo_caption"], prefix: "of-", label: "Office & contact" },
+    office: { fields: ["business_name", "street", "city_state_zip", "phone_office", "phone_cell", "email", "hours", "hours_note"], prefix: "of-", label: "Office & contact" },
     about: { fields: ["years", "year_founded", "owner_name", "owner_title", "owner_bio", "credentials"], prefix: "ab-", label: "About Us" }
   };
   function fillSimpleForm(key) {
@@ -1408,7 +1422,6 @@
     $$(".field", form).forEach(function (fl) { fl.classList.remove("has-error"); });
     setDirty(key, false);
     savedMeta($(".adm-savemeta", form), key);
-    if (key === "office") officePhotoPreview();
   }
   function fieldError(inp, msg) {
     var fl = inp.closest(".field"), em = $(".error-msg", fl);

@@ -183,7 +183,7 @@
         <section class="adm-panel" id="panel-home" aria-labelledby="h-home" hidden>
           <div class="adm-panel-head">
             <h1 class="adm-h1" id="h-home">Home page</h1>
-            <p class="muted">The “Why clients stay with us” list in the home page banner. Edit, add, remove or reorder the points. Other home page wording is under <strong>Page text</strong>; photos and posters go under <strong>Page additions</strong>.</p>
+            <p class="muted">The “Why clients stay with us” list in the home page banner and the photo of your office building. Other home page wording is under <strong>Page text</strong>; photos and posters go under <strong>Page additions</strong>.</p>
           </div>
           <form id="form-home" novalidate>
             <div class="adm-card-form">
@@ -191,6 +191,23 @@
               <p class="hint">Type <code>{years}</code> where you want the “Years in business” number (set under About Us), so it updates by itself.</p>
               <ol class="adm-list-editor" id="home-why"></ol>
               <button type="button" class="btn btn-sm btn-outline" id="home-why-add">+ Add a point</button>
+            </div>
+            <div class="adm-card-form">
+              <h2 class="adm-h2">Office building photo</h2>
+              <p class="muted adm-small">Shown on the home page next to your address, and on About Us under Driving Directions. Large phone photos are made smaller automatically.</p>
+              <div class="adm-logo-row">
+                <div class="adm-logo-preview adm-photo-preview"><img id="hm-photo-img" alt="Office photo preview" hidden><span id="hm-photo-none" class="muted adm-small">No photo yet</span></div>
+                <div>
+                  <div class="field"><label for="hm-photo-file">Upload a photo</label><input type="file" id="hm-photo-file" accept="image/png,image/jpeg,image/webp"></div>
+                  <p class="adm-logo-status" id="hm-photo-status" role="status" aria-live="polite"></p>
+                  <button type="button" class="btn btn-sm btn-outline" id="hm-photo-remove">Remove photo</button>
+                  <input type="hidden" id="hm-photo_url" >
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="hm-photo_alt">Photo description (for screen readers)</label><input id="hm-photo_alt" type="text" maxlength="200" placeholder="Our office building at 1020 Elden St in Herndon"></div>
+                <div class="field"><label for="hm-photo_caption">Caption under the photo (optional)</label><input id="hm-photo_caption" type="text" maxlength="200"></div>
+              </div>
             </div>
             <div class="adm-savebar">
               <button type="submit" class="btn btn-primary" disabled>Save home page</button>
@@ -370,23 +387,6 @@
             <div class="field"><label for="of-email">Email</label><input id="of-email" name="email" type="email" maxlength="160"><p class="error-msg" aria-live="polite"></p></div>
             <div class="field"><label for="of-hours">Office hours</label><textarea id="of-hours" name="hours" rows="6" maxlength="800" aria-describedby="of-hours-hint" placeholder="Mon–Fri: 9:00am – 6:00pm&#10;Saturday: 10:00am – 2:00pm&#10;Sunday: Closed"></textarea><p class="hint" id="of-hours-hint">Put each day or line on its own row (press Enter). About Us shows the lines as you type them; the top bar of every page shows them on one line, separated by “·”.</p></div>
             <div class="field"><label for="of-hours_note">Hours note</label><input id="of-hours_note" name="hours_note" type="text" maxlength="240" aria-describedby="of-hours_note-hint"><p class="hint" id="of-hours_note-hint">Optional, e.g. "Extended hours January–April; evenings by appointment".</p></div>
-            <fieldset class="adm-fieldset">
-              <legend>Office building photo</legend>
-              <p class="muted adm-small">Shown next to your address on the home page and on About Us. Large phone photos are made smaller automatically.</p>
-              <div class="adm-logo-row">
-                <div class="adm-logo-preview adm-photo-preview"><img id="of-photo-img" alt="Office photo preview" hidden><span id="of-photo-none" class="muted adm-small">No photo yet</span></div>
-                <div>
-                  <div class="field"><label for="of-photo-file">Upload a photo</label><input type="file" id="of-photo-file" accept="image/png,image/jpeg,image/webp"></div>
-                  <p class="adm-logo-status" id="of-photo-status" role="status" aria-live="polite"></p>
-                  <button type="button" class="btn btn-sm btn-outline" id="of-photo-remove">Remove photo</button>
-                  <input type="hidden" id="of-photo_url" name="photo_url">
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="field"><label for="of-photo_alt">Photo description (for screen readers)</label><input id="of-photo_alt" name="photo_alt" type="text" maxlength="200" placeholder="Our office building at 1020 Elden St in Herndon"></div>
-                <div class="field"><label for="of-photo_caption">Caption under the photo (optional)</label><input id="of-photo_caption" name="photo_caption" type="text" maxlength="200"></div>
-              </div>
-            </fieldset>
             <div class="form-status" role="status" aria-live="polite"></div>
             <div class="adm-savebar">
               <button class="btn btn-primary" type="submit" disabled>Save office &amp; contact</button>

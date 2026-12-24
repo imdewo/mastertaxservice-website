@@ -73,13 +73,15 @@
       items.forEach(function (t) { var li = document.createElement("li"); li.textContent = t.trim().replace(/\{years\}/g, String(get(c, "about.years") || "18")); ul.appendChild(li); });
     });
     // Office photo
-    var photo = safeUrl(get(c, "office.photo_url"));
+    // Office photo is managed on the dashboard's Home page tab (older saves used "office")
+    var ph = c.home && Object.prototype.hasOwnProperty.call(c.home, "photo_url") ? "home" : "office";
+    var photo = safeUrl(get(c, ph + ".photo_url"));
     document.querySelectorAll("[data-office-photo]").forEach(function (fig) {
       if (!photo) { fig.hidden = true; return; }
       var img = fig.querySelector("img"), cap = fig.querySelector("figcaption");
       img.setAttribute("src", photo);
-      img.setAttribute("alt", String(get(c, "office.photo_alt") || "Our office building in Herndon, Virginia"));
-      var capText = String(get(c, "office.photo_caption") || "");
+      img.setAttribute("alt", String(get(c, ph + ".photo_alt") || "Our office building in Herndon, Virginia"));
+      var capText = String(get(c, ph + ".photo_caption") || "");
       if (cap) { cap.textContent = capText; cap.hidden = !capText.trim(); }
       fig.hidden = false;
     });
