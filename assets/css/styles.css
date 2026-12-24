@@ -573,3 +573,9 @@ tr:last-child th { border-bottom: 0; }
 @media (max-width: 900px) { .page-block-split.is-right .page-block-img { order: 0; } }
 
 .hours-lines { display: block; white-space: pre-line; }
+
+/* Get the app page */
+.getapp { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.getapp-code { width: 220px; max-width: 100%; padding: 12px; background: #fff; border: 1px solid var(--slate-200); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.getapp-code svg { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .getapp { grid-template-columns: 1fr; } [data-getapp-desktop] { order: 2; } }

@@ -142,6 +142,29 @@
   window.MTS_markCurrentNav = markCurrent;
   markCurrent();
 
+  /* ---------- 2b. App download links: phones go straight to their store ---------- */
+  var DEFAULT_IOS = "https://apps.apple.com/us/app/id6759472758";
+  function appLinks() {
+    var o = (window.MTS_CONTENT && window.MTS_CONTENT.office) || {};
+    var ok = function (u, host) { return typeof u === "string" && new RegExp("^https://" + host + "/", "i").test(u.trim()) ? u.trim() : ""; };
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    return {
+      device: ios ? "ios" : /Android/i.test(ua) ? "android" : "desktop",
+      ios: ok(o.app_store_url, "apps\\.apple\\.com") || DEFAULT_IOS,
+      android: ok(o.play_store_url, "play\\.google\\.com")
+    };
+  }
+  window.MTS_APP_LINKS = appLinks;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-app-link]");
+    if (!a || document.body.classList.contains("mts-editing")) return;
+    var d = appLinks();
+    if (d.device === "ios") { e.preventDefault(); location.href = d.ios; }
+    else if (d.device === "android" && d.android) { e.preventDefault(); location.href = d.android; }
+    // computers (and Android before Google Play approval) open the Get the app page
+  });
+
   /* ---------- 3. Footer year ---------- */
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

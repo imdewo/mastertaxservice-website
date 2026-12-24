@@ -21,6 +21,11 @@ window.MTS_PAGES = [
   "title": "Tax Deadlines, Checklists & FAQ"
  },
  {
+  "id": "p/get-app",
+  "file": "get-app/index.html",
+  "title": "Get the App"
+ },
+ {
   "id": "p/our-apps",
   "file": "our-apps/index.html",
   "title": "Our Apps"

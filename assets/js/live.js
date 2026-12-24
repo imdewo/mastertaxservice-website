@@ -36,7 +36,9 @@
 
   /* ---------- apply content ---------- */
   function applyContent(c) {
+    window.MTS_CONTENT = c;
     applyNav(c.nav, c);
+    applyAppLinks(c.office || {});
     // text fields
     document.querySelectorAll("[data-bind]").forEach(function (el) {
       var v = get(c, el.getAttribute("data-bind"));
@@ -104,6 +106,21 @@
       window.TAX_UPDATES = c.tax_figures;
       window.renderTaxFigures(c.tax_figures);
     }
+  }
+
+  /* Google Play badge: becomes a real link once the owner adds the Play Store link */
+  function applyAppLinks(o) {
+    var play = typeof o.play_store_url === "string" && /^https:\/\/play\.google\.com\//i.test(o.play_store_url.trim()) ? o.play_store_url.trim() : "";
+    if (!play) return;
+    document.querySelectorAll("[data-app-play-soon]").forEach(function (sp) {
+      var a = document.createElement("a");
+      a.className = "store-badge"; a.href = play; a.setAttribute("data-app-link", "android");
+      var svg = sp.querySelector("svg"); if (svg) a.appendChild(svg.cloneNode(true));
+      var t = document.createElement("span"); t.appendChild(document.createTextNode("Get it on")); var st = document.createElement("strong"); st.textContent = "Google Play"; t.appendChild(st);
+      a.appendChild(t);
+      sp.parentNode.replaceChild(a, sp);
+    });
+    document.querySelectorAll("[data-getapp-note]").forEach(function (n) { n.textContent = "Available for iPhone, iPad and Android phones."; });
   }
 
   /* Website top menu, as arranged in the dashboard's Menus tab */

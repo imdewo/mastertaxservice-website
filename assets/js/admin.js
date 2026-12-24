@@ -1547,7 +1547,7 @@
 
   /* ---------------------------------------------------------------- 3 & 4. office / about */
   var SIMPLE = {
-    office: { fields: ["business_name", "street", "city_state_zip", "phone_office", "phone_cell", "email", "hours", "hours_note"], prefix: "of-", label: "Office & contact" },
+    office: { fields: ["business_name", "street", "city_state_zip", "phone_office", "phone_cell", "email", "hours", "hours_note", "app_store_url", "play_store_url"], prefix: "of-", label: "Office & contact" },
     about: { fields: ["years", "year_founded", "owner_name", "owner_title", "owner_bio", "credentials"], prefix: "ab-", label: "About Us" }
   };
   function fillSimpleForm(key) {
@@ -1570,6 +1570,9 @@
     var ok = true, first = null;
     function check(id, msg) { var inp = $("#" + id); if (!fieldError(inp, msg) && !first) { first = inp; ok = false; } }
     if (key === "office") {
+      var asu = $("#of-app_store_url").value.trim(), psu = $("#of-play_store_url").value.trim();
+      check("of-app_store_url", asu && !/^https:\/\/apps\.apple\.com\//i.test(asu) ? "This must be an Apple App Store link starting with https://apps.apple.com/" : "");
+      check("of-play_store_url", psu && !/^https:\/\/play\.google\.com\//i.test(psu) ? "This must be a Google Play link starting with https://play.google.com/" : "");
       var em = $("#of-email").value.trim();
       check("of-email", em && !isEmail(em) ? "Please enter a valid email address, like name@example.com." : "");
       ["of-phone_office", "of-phone_cell"].forEach(function (id) {
