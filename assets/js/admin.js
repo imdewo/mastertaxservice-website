@@ -799,7 +799,13 @@
       ta.addEventListener("input", function () { pt.values[it.key] = ta.value; mark(); setDirty("pagetext", true); });
       list.appendChild(row);
     });
-    if (!shown) list.appendChild(el("p", { class: "muted", text: q ? "No text on this page matches \u201c" + q + "\u201d." : "This page has no editable text." }));
+    if (!shown) {
+      if (!q) list.appendChild(el("p", { class: "muted", text: "This page has no editable text." }));
+      else list.appendChild(el("div", { class: "notice adm-pt-nomatch" },
+        el("strong", { text: "No text on this page matches \u201c" + $("#pt-search").value.trim() + "\u201d." }),
+        el("p", { text: "This box finds text that is on the page now. To replace a sentence, type a few words of the sentence as it reads today (for example \u201cCurrent federal\u201d), then type your new wording in the box that appears and click Save page text." }),
+        el("p", null, "Easier: ", el("a", { class: "btn btn-primary btn-sm", href: $("#pt-edit").getAttribute("href"), target: "_blank", rel: "noopener", text: "\u270e Edit on the page" }), " and click the sentence itself.")));
+    }
     ptCount();
   }
   // Search matches typed or pasted text, including whole sentences pasted from the website
