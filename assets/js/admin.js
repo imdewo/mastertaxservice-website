@@ -57,8 +57,9 @@
   var FONTS = ["Inter", "Source Serif 4", "Merriweather", "Lora", "Playfair Display", "Roboto", "Open Sans",
     "Lato", "Montserrat", "Poppins", "Nunito Sans", "Libre Baskerville"];
   var SERIF = ["Source Serif 4", "Merriweather", "Lora", "Playfair Display", "Libre Baskerville"];
-  var DEFAULT_THEME = { primary: "#0454b6", accent: "#2a7d2e", background_alt: "#f2f6fb",
-    font_heading: "Source Serif 4", font_body: "Inter", logo_url: "" };
+  var DEFAULT_THEME = { primary: "#0454b6", accent: "#2a7d2e", background_alt: "#f2f6fb", background: "#ffffff",
+    font_heading: "Source Serif 4", font_body: "Inter", text_size: "100", logo_url: "" };
+  var TEXT_SIZES = ["90", "100", "110", "120"];
   // taken from the page so it also works in the --relative (preview / sub-folder) build
   var DEFAULT_LOGO = (document.getElementById("adm-logo") && document.getElementById("adm-logo").getAttribute("src")) || "/assets/img/logo.svg";
   var CATEGORIES = { federal: "Federal (IRS)", virginia: "Virginia", business: "Small Business", nonprofit: "Nonprofit" };
@@ -1617,9 +1618,10 @@
     theme = {};
     Object.keys(DEFAULT_THEME).forEach(function (k) { theme[k] = d[k] !== undefined ? d[k] : DEFAULT_THEME[k]; });
     Object.keys(d).forEach(function (k) { if (!(k in theme)) theme[k] = d[k]; });
-    ["primary", "accent", "background_alt"].forEach(function (k) { if (!isHex(theme[k])) theme[k] = DEFAULT_THEME[k]; });
+    ["primary", "accent", "background_alt", "background"].forEach(function (k) { if (!isHex(theme[k])) theme[k] = DEFAULT_THEME[k]; });
     if (FONTS.indexOf(theme.font_heading) === -1) theme.font_heading = DEFAULT_THEME.font_heading;
     if (FONTS.indexOf(theme.font_body) === -1) theme.font_body = DEFAULT_THEME.font_body;
+    theme.text_size = String(theme.text_size || "100"); if (TEXT_SIZES.indexOf(theme.text_size) === -1) theme.text_size = "100";
     fillTheme();
     setDirty("theme", false);
     savedMeta($("#form-theme .adm-savemeta"), "theme");
@@ -1627,12 +1629,13 @@
   }
   function safeLogo(u) { return typeof u === "string" && /^(https?:)?\/\//i.test(u) ? u : ""; }
   function fillTheme() {
-    ["primary", "accent", "background_alt"].forEach(function (k) {
+    ["primary", "accent", "background_alt", "background"].forEach(function (k) {
       $("#th-" + k).value = theme[k].toLowerCase();
       var hx = $("#th-" + k + "-hex"); hx.value = theme[k].toLowerCase(); hx.classList.remove("is-invalid");
     });
     $("#th-font_heading").value = theme.font_heading;
     $("#th-font_body").value = theme.font_body;
+    $("#th-text_size").value = theme.text_size;
     updatePreview();
   }
   function luminance(hex) {
@@ -1647,6 +1650,8 @@
     pv.style.setProperty("--pv-alt", theme.background_alt);
     pv.style.setProperty("--pv-head", fontStack(theme.font_heading));
     pv.style.setProperty("--pv-body", fontStack(theme.font_body));
+    pv.style.setProperty("--pv-bg", theme.background);
+    pv.style.setProperty("--pv-scale", (+theme.text_size || 100) / 100);
     var logo = safeLogo(theme.logo_url) || DEFAULT_LOGO;
     $("#th-preview-logo").src = logo;
     $("#th-logo-img").src = logo;
@@ -1662,6 +1667,7 @@
     if (contrast(theme.primary, "#ffffff") < 4.5) warn.push("white text on the main color");
     if (contrast(theme.accent, "#ffffff") < 4.5) warn.push("white text on the accent color (and accent links on white)");
     if (contrast(theme.background_alt, "#1e293b") < 7) warn.push("dark text on the soft background");
+    if (contrast(theme.background, "#1e293b") < 7) warn.push("dark text on the page background");
     var c = $("#th-contrast");
     c.textContent = warn.length ? "Hard to read: " + warn.join("; ") + ". Choose a darker main/accent color or a lighter background." : "";
     c.classList.toggle("is-warn", warn.length > 0);
@@ -1673,6 +1679,7 @@
       FONTS.forEach(function (f) { sel.appendChild(el("option", { value: f, text: f })); });
       sel.addEventListener("change", function () { if (!theme) return; theme[sel.name] = sel.value; themeChanged(); });
     });
+    $("#th-text_size").addEventListener("change", function () { if (!theme) return; theme.text_size = this.value; themeChanged(); });
     $$("[data-color]").forEach(function (inp) {
       inp.addEventListener("input", function () {
         if (!theme) return;
@@ -1694,8 +1701,8 @@
     });
     $("#th-reset").addEventListener("click", function () {
       if (!theme) return;
-      if (!window.confirm("Reset colors and fonts to the original website design? (Your logo stays as it is. Nothing changes on the website until you click Save.)")) return;
-      ["primary", "accent", "background_alt", "font_heading", "font_body"].forEach(function (k) { theme[k] = DEFAULT_THEME[k]; });
+      if (!window.confirm("Reset colors, fonts and text size to the original website design? (Your logo stays as it is. Nothing changes on the website until you click Save.)")) return;
+      ["primary", "accent", "background_alt", "background", "font_heading", "font_body", "text_size"].forEach(function (k) { theme[k] = DEFAULT_THEME[k]; });
       fillTheme(); themeChanged();
     });
     $("#th-logo-default").addEventListener("click", function () {

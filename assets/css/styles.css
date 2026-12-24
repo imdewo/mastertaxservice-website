@@ -54,7 +54,7 @@ body {
   font-size: var(--fs-base);
   line-height: 1.65;
   color: var(--text);
-  background: var(--white);
+  background: var(--page-bg, var(--white));
   -webkit-font-smoothing: antialiased;
 }
 img, svg, iframe { max-width: 100%; display: block; }
@@ -516,7 +516,7 @@ tr:last-child th { border-bottom: 0; }
 @media (max-width: 560px) { .brand .brand-logo { height: 48px; } }
 .site-header { border-bottom: 1px solid var(--slate-200); }
 /* Inner page headers: light */
-.page-hero { background: #fff; color: var(--text); border-bottom: 1px solid var(--slate-200); }
+.page-hero { background: var(--page-bg, #fff); color: var(--text); border-bottom: 1px solid var(--slate-200); }
 .page-hero h1 { color: var(--navy-800); }
 .page-hero .lead { color: var(--text-muted); }
 .page-hero .eyebrow { color: var(--emerald-700); }

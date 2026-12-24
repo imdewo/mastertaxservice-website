@@ -173,17 +173,17 @@ td > strong + .adm-badge, .adm-badge + .adm-badge { margin-left: .4rem; }
 .adm-logo-status.is-info { color: var(--navy-800); }
 .adm-logo-row input[type=file] { padding: .5rem; font-size: .92rem; }
 
-.adm-preview { --pv-primary: #0f2a44; --pv-accent: #047857; --pv-alt: #f7f5f0; --pv-head: Georgia, serif; --pv-body: system-ui, sans-serif;
-  border: 1px solid var(--slate-200); border-radius: var(--radius-lg); overflow: hidden; background: #fff; box-shadow: var(--shadow-sm); font-family: var(--pv-body); }
+.adm-preview { --pv-bg: #fff; --pv-scale: 1; --pv-primary: #0f2a44; --pv-accent: #047857; --pv-alt: #f7f5f0; --pv-head: Georgia, serif; --pv-body: system-ui, sans-serif;
+  border: 1px solid var(--slate-200); border-radius: var(--radius-lg); overflow: hidden; background: var(--pv-bg); box-shadow: var(--shadow-sm); font-family: var(--pv-body); font-size: calc(1rem * var(--pv-scale)); }
 .adm-preview-band { background: var(--pv-primary); color: #fff; display: flex; align-items: center; gap: .6rem; padding: .8rem 1.1rem; }
 .adm-preview-band img { width: 36px; height: 36px; border-radius: 6px; background: #fff; object-fit: contain; }
 .adm-preview-brand { font-family: var(--pv-head); font-weight: 700; font-size: 1.1rem; }
 .adm-preview-body { padding: 1.2rem 1.1rem; }
-.adm-preview-h { font-family: var(--pv-head); color: var(--pv-primary); font-weight: 700; font-size: 1.5rem; line-height: 1.2; margin: 0 0 .5rem; }
-.adm-preview-p { font-family: var(--pv-body); color: #1e293b; margin: 0 0 .7rem; font-size: 1rem; }
+.adm-preview-h { font-family: var(--pv-head); color: var(--pv-primary); font-weight: 700; font-size: 1.5em; line-height: 1.2; margin: 0 0 .5rem; }
+.adm-preview-p { font-family: var(--pv-body); color: #1e293b; margin: 0 0 .7rem; font-size: 1em; }
 .adm-preview-link { color: var(--pv-accent); text-decoration: underline; text-underline-offset: 3px; }
 .adm-preview-btns { display: flex; flex-wrap: wrap; gap: .6rem; }
-.adm-preview-btn { display: inline-block; padding: .65rem 1.1rem; border-radius: 999px; color: #fff; font: 700 .95rem var(--pv-body); }
+.adm-preview-btn { display: inline-block; padding: .65rem 1.1rem; border-radius: 999px; color: #fff; font: 700 .95em var(--pv-body); }
 .adm-preview-btn-primary { background: var(--pv-primary); }
 .adm-preview-btn-accent { background: var(--pv-accent); }
 .adm-preview-alt { background: var(--pv-alt); padding: .9rem 1.1rem; border-top: 1px solid var(--slate-200); }

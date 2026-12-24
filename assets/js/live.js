@@ -277,6 +277,10 @@
       root.setProperty("--emerald-100", shade(a, 0.82));
     }
     if (bg) root.setProperty("--cream", bg);
+    var pageBg = hex(t.background);
+    if (pageBg) root.setProperty("--page-bg", pageBg);
+    var size = +t.text_size;
+    if ([90, 110, 120].indexOf(size) !== -1) root.fontSize = size + "%"; else root.fontSize = "";
     var fh = FONTS.indexOf(t.font_heading) !== -1 ? t.font_heading : "";
     var fb = FONTS.indexOf(t.font_body) !== -1 ? t.font_body : "";
     var load = [fh, fb].filter(function (f) { return f && f !== "Inter" && f !== "Source Serif 4"; });
