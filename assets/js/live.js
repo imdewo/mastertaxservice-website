@@ -361,8 +361,8 @@
   if (EDIT) {
     var startEditor = function () {
       loadScript(BASE + "assets/vendor/supabase-js-2.121.0.js")
-        .then(function () { return loadScript(BASE + "assets/data/pages.js"); })
-        .then(function () { return loadScript(BASE + "assets/js/inline-edit.js"); })
+        .then(function () { return loadScript(BASE + "assets/data/pages.js?v=" + Date.now()); })
+        .then(function () { return loadScript(BASE + "assets/js/inline-edit.js?v=" + Date.now()); })
         .catch(function () { alert("The page editor could not load. Check your internet connection and reload."); });
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startEditor); else startEditor();
