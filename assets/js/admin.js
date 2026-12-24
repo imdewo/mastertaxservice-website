@@ -347,6 +347,7 @@
   var TABS = ["figures", "posts", "home", "pagetext", "blocks", "menus", "office", "about", "theme", "admins", "history"];
   var loaders = {};
   function bindDashboard() {
+    var be = $("#bar-edit"); if (be) be.setAttribute("href", siteRoot() + "?edit=1");
     tagHeadings();
     bindRename();
     $$(".adm-nav [data-tab]").forEach(function (b) {
@@ -700,6 +701,7 @@
     pt.pageId = id; pt.items = [];
     var my = ++pt.reqId;
     $("#pt-view").setAttribute("href", siteRoot() + page.file.replace(/index\.html$/, ""));
+    $("#pt-edit").setAttribute("href", siteRoot() + (id === "__global" ? "" : page.file.replace(/index\.html$/, "")) + "?edit=1");
     clear(list); list.appendChild(el("p", { class: "muted", text: "Loading\u2026" }));
     fetch(siteRoot() + page.file, { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
@@ -1031,6 +1033,8 @@
         el("label", { class: "adm-check adm-sec-toggle" }, cb, stateLbl));
       box.appendChild(row);
     });
+    if (p) openP.appendChild(el("a", { class: "btn btn-primary btn-sm", href: siteRoot() + p.file.replace(/index\.html$/, "") + "?edit=1", target: "_blank", rel: "noopener", text: "\u270e Edit wording on the page" }));
+    if (p) openP.appendChild(document.createTextNode(" "));
     if (p) openP.appendChild(el("span", null, "Want to see it? ", el("a", { href: siteRoot() + p.file.replace(/index\.html$/, ""), target: "_blank", rel: "noopener", text: "Open this page on the website" }), "."));
   }
   function openPageTextAt(pid, title) {

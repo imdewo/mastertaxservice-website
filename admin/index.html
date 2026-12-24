@@ -28,6 +28,7 @@
     </a>
     <div class="adm-bar-right">
       <span class="adm-today" id="adm-today"></span>
+      <a class="adm-bar-link" id="bar-edit" href="../?edit=1/index.html" target="_blank" rel="noopener">✎ Edit website<span class="visually-hidden"> (opens in a new tab)</span></a>
       <a class="adm-bar-link" href="../index.html" target="_blank" rel="noopener">View website<span class="visually-hidden"> (opens in a new tab)</span></a>
       <span class="adm-user" id="adm-user" hidden>
         <span class="adm-user-email" id="adm-user-email"></span>
@@ -290,7 +291,8 @@
               <div class="field"><label for="pt-search">Find text on this page</label><input id="pt-search" type="search" placeholder="Type a word, or paste a sentence from the website"></div>
             </div>
             <p class="muted adm-small" id="pt-count" aria-live="polite"></p>
-            <p class="adm-small"><a id="pt-view" href="../index.html" target="_blank" rel="noopener">Open this page on the website<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            <p class="adm-pt-links"><a id="pt-edit" class="btn btn-primary btn-sm" href="../?edit=1/index.html" target="_blank" rel="noopener">✎ Edit on the page<span class="visually-hidden"> (opens in a new tab)</span></a> <a id="pt-view" class="adm-small" href="../index.html" target="_blank" rel="noopener">Just view this page<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              <p class="hint">“Edit on the page” opens the real page: click any outlined text, type, and press <strong>Save changes</strong> at the top when you’re done.</p>
           </div>
           <form id="form-pagetext" novalidate>
             <div id="pt-list"><p class="muted">Loading…</p></div>

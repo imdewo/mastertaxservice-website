@@ -9,6 +9,10 @@
   var CFG = window.MTS_CONFIG || {};
   var CONFIGURED = CFG.supabaseUrl && CFG.supabaseKey && CFG.supabaseUrl.indexOf("[") === -1 && CFG.supabaseKey.indexOf("[") === -1;
   var CACHE_KEY = "mts_live_v1";
+  var SELF = document.currentScript && document.currentScript.src || "";
+  var BASE = SELF ? SELF.replace(/assets\/js\/live\.js.*$/, "") : "/";
+  window.MTS_BASE = BASE;
+  var EDIT = /[?&]edit=1\b/.test(location.search);
   var CATEGORY = { federal: "Federal (IRS)", virginia: "Virginia", business: "Small Business", nonprofit: "Nonprofit" };
 
   function get(obj, path) {
@@ -345,8 +349,26 @@
     }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
   }
 
+  function done() {
+    window.MTS_LIVE_DONE = true;
+    try { document.dispatchEvent(new Event("mts:live-done")); } catch (e) { /* old browsers */ }
+  }
+  function loadScript(src) {
+    return new Promise(function (ok, fail) { var sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = fail; document.head.appendChild(sc); });
+  }
+  // "?edit=1": load the on-page editor (works only for signed-in, approved admins)
+  if (EDIT) {
+    var startEditor = function () {
+      loadScript(BASE + "assets/vendor/supabase-js-2.121.0.js")
+        .then(function () { return loadScript(BASE + "assets/data/pages.js"); })
+        .then(function () { return loadScript(BASE + "assets/js/inline-edit.js"); })
+        .catch(function () { alert("The page editor could not load. Check your internet connection and reload."); });
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startEditor); else startEditor();
+  }
+
   function start() {
-    if (!CONFIGURED) return;
+    if (!CONFIGURED) { done(); return; }
     var cached = readCache();
     if (cached) { applyContent(cached.content || {}); applyPosts(cached.posts || []); }
     Promise.all([
@@ -358,7 +380,8 @@
       applyContent(content);
       applyPosts(res[1] || []);
       writeCache({ content: content, posts: res[1] || [] });
-    }).catch(function () { /* keep built-in content */ });
+      done();
+    }).catch(function () { done(); /* keep built-in content */ });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

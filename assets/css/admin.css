@@ -267,3 +267,6 @@ td > strong + .adm-badge, .adm-badge + .adm-badge { margin-left: .4rem; }
 .adm-sec-state { font-weight: 600; }
 .adm-additions-title { margin: 1.4rem 0 .6rem; }
 @media (max-width: 640px) { .adm-sec-row { flex-wrap: wrap; } }
+
+.adm-pt-links { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; margin: .4rem 0 .2rem; }
+.adm-bar-link#bar-edit { font-weight: 700; }
