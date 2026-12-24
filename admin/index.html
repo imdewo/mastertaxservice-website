@@ -158,7 +158,7 @@
           <li><button type="button" data-tab="posts">Tax law posts</button></li>
           <li><button type="button" data-tab="home">Home page</button></li>
           <li><button type="button" data-tab="pagetext">Page text</button></li>
-          <li><button type="button" data-tab="blocks">Page additions</button></li>
+          <li><button type="button" data-tab="blocks">Page sections</button></li>
           <li><button type="button" data-tab="menus">Menus</button></li>
           <li><button type="button" data-tab="office">Office &amp; contact</button></li>
           <li><button type="button" data-tab="about">About Us</button></li>
@@ -219,17 +219,24 @@
         <!-- Page additions -->
         <section class="adm-panel" id="panel-blocks" aria-labelledby="h-blocks" hidden>
           <div class="adm-panel-head">
-            <h1 class="adm-h1" id="h-blocks">Page additions</h1>
-            <p class="muted">Add images, posters, announcements and buttons to any page. Each addition appears near the top of the page (under the page title) or near the bottom (above the final call-to-action).</p>
+            <h1 class="adm-h1" id="h-blocks">Page sections</h1>
+            <p class="muted">Change what is on each page (every menu item opens a page). Hide any section you don’t want, change its wording with <strong>Edit wording</strong>, or add your own text, images, posters and buttons. To <strong>replace</strong> a section: hide it, then add your own content “After” it.</p>
           </div>
           <div class="adm-card-form">
             <div class="field"><label for="bl-page">Page</label><select id="bl-page"></select></div>
           </div>
           <form id="form-blocks" novalidate>
+            <div class="adm-card-form">
+              <h2 class="adm-h2">Sections on this page</h2>
+              <p class="hint">In order from top to bottom. Untick to hide a section from visitors; tick again to bring it back. Tax figures and deadlines are edited under <strong>Tax figures &amp; deadlines</strong>, and news under <strong>Tax law posts</strong>.</p>
+              <ol class="adm-sec-list" id="bl-sections"></ol>
+              <p class="hint" id="bl-open"></p>
+            </div>
+            <h2 class="adm-h2 adm-additions-title">Your additions on this page</h2>
             <div id="bl-list"></div>
             <button type="button" class="btn btn-sm btn-navy" id="bl-add">+ Add to this page</button>
             <div class="adm-savebar">
-              <button type="submit" class="btn btn-primary" disabled>Save page additions</button>
+              <button type="submit" class="btn btn-primary" disabled>Save page</button>
               <span class="adm-savemeta" id="meta-blocks"></span>
             </div>
           </form>

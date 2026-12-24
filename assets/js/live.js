@@ -85,6 +85,7 @@
       if (cap) { cap.textContent = capText; cap.hidden = !capText.trim(); }
       fig.hidden = false;
     });
+    applySections(c.page_sections);
     applyBlocks(c.page_blocks);
     var logo = safeUrl(get(c, "theme.logo_url"));
     if (logo) document.querySelectorAll("[data-bind-src]").forEach(function (el) { el.setAttribute("src", logo); });
@@ -156,6 +157,25 @@
     }
     return "";
   }
+  // Sections the owner hid on this page (Page sections tab)
+  function pageSections() {
+    var main = document.querySelector("main"); if (!main) return [];
+    var secs = Array.prototype.filter.call(main.children, function (n) { return n.tagName === "SECTION" && !n.hasAttribute("data-page-block"); });
+    secs.forEach(function (sec, i) { if (!sec.hasAttribute("data-sec")) sec.setAttribute("data-sec", sec.id || ("n" + i)); });
+    return secs;
+  }
+  function applySections(all) {
+    var page = document.querySelector('meta[name="mts-page"]');
+    var secs = pageSections();
+    if (!page) return;
+    var cfg = all && all[page.getAttribute("content")];
+    var hidden = cfg && Array.isArray(cfg.hidden) ? cfg.hidden : [];
+    secs.forEach(function (sec) {
+      var hide = hidden.indexOf(sec.getAttribute("data-sec")) !== -1;
+      if (hide) { sec.hidden = true; sec.setAttribute("data-owner-hidden", ""); }
+      else if (sec.hasAttribute("data-owner-hidden")) { sec.hidden = false; sec.removeAttribute("data-owner-hidden"); }
+    });
+  }
   function applyBlocks(all) {
     var page = document.querySelector('meta[name="mts-page"]');
     if (!all || !page) return;
@@ -197,7 +217,10 @@
         wrap.appendChild(body);
       }
       sec.appendChild(wrap);
-      if (b.position === "bottom") main.insertBefore(sec, ctaSection || null);
+      var after = typeof b.position === "string" && b.position.indexOf("after:") === 0 ? b.position.slice(6) : "";
+      var anchor = after ? main.querySelector(':scope > section[data-sec="' + after.replace(/[^\w-]/g, "") + '"]') : null;
+      if (anchor) { var nx = anchor.nextSibling; while (nx && nx.nodeType === 1 && nx.hasAttribute("data-page-block") && nx.getAttribute("data-after") === after) nx = nx.nextSibling; sec.setAttribute("data-after", after); main.insertBefore(sec, nx); }
+      else if (b.position === "bottom") main.insertBefore(sec, ctaSection || null);
       else main.insertBefore(sec, topAnchor);
     });
   }

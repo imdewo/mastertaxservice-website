@@ -256,3 +256,14 @@ td > strong + .adm-badge, .adm-badge + .adm-badge { margin-left: .4rem; }
 @media (max-width: 900px) { .adm-nav ul .adm-rename-input { min-width: 9rem; } }
 
 #form-home .adm-card-form + .adm-card-form { margin-top: 1rem; }
+
+.adm-sec-list { list-style: none; padding: 0; margin: .4rem 0 .4rem; }
+.adm-sec-row { display: flex; align-items: center; gap: .7rem; padding: .55rem .6rem; border: 1px solid var(--slate-200); border-radius: 10px; margin-bottom: .45rem; background: #fff; }
+.adm-sec-row.is-hidden-item { background: #f6f7f9; opacity: .7; }
+.adm-sec-row.is-hidden-item .adm-sec-main strong { text-decoration: line-through; }
+.adm-sec-num { flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; background: var(--navy-100); color: var(--navy-900); font-weight: 700; font-size: .85rem; }
+.adm-sec-main { flex: 1 1 auto; min-width: 0; }
+.adm-sec-toggle { margin: 0; min-width: 5.5rem; }
+.adm-sec-state { font-weight: 600; }
+.adm-additions-title { margin: 1.4rem 0 .6rem; }
+@media (max-width: 640px) { .adm-sec-row { flex-wrap: wrap; } }

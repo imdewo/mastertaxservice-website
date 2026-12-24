@@ -62,7 +62,7 @@
   // taken from the page so it also works in the --relative (preview / sub-folder) build
   var DEFAULT_LOGO = (document.getElementById("adm-logo") && document.getElementById("adm-logo").getAttribute("src")) || "/assets/img/logo.svg";
   var CATEGORIES = { federal: "Federal (IRS)", virginia: "Virginia", business: "Small Business", nonprofit: "Nonprofit" };
-  var CONTENT_LABELS = { office: "Office & contact", about: "About Us", theme: "Look & logo", tax_figures: "Tax figures", deadlines: "Filing deadlines", page_text: "Page text", home: "Home page", page_blocks: "Page additions", nav: "Website menu", admin_menu: "Dashboard menu" };
+  var CONTENT_LABELS = { office: "Office & contact", about: "About Us", theme: "Look & logo", tax_figures: "Tax figures", deadlines: "Filing deadlines", page_text: "Page text", home: "Home page", page_blocks: "Page additions", page_sections: "Page sections", nav: "Website menu", admin_menu: "Dashboard menu" };
 
   /* Supabase errors in plain words */
   function friendly(err) {
@@ -407,7 +407,7 @@
       if (!onlyKey || onlyKey === "theme") initTheme();
       if ((!onlyKey || onlyKey === "page_text") && pt.loaded && !state.dirty.pagetext) loadPtValues();
       if ((!onlyKey || onlyKey === "home") && homeState.loaded && !state.dirty.home) initHome();
-      if ((!onlyKey || onlyKey === "page_blocks") && bl.loaded && !state.dirty.blocks) initBlocks();
+      if ((!onlyKey || onlyKey === "page_blocks" || onlyKey === "page_sections") && bl.loaded && !state.dirty.blocks) initBlocks();
       if (!onlyKey || onlyKey === "admin_menu") applyAdminMenu();
       if ((!onlyKey || onlyKey === "nav") && mn.loaded && !state.dirty.nav) initNav();
       if ((!onlyKey || onlyKey === "admin_menu") && mn.loaded && !state.dirty.adminmenu) initAdminMenuEditor();
@@ -923,7 +923,71 @@
   }
 
   /* ---------------------------------------------------------------- page additions */
-  var bl = { loaded: false, pageId: "p/home", all: {} };
+  var bl = { loaded: false, pageId: "p/home", all: {}, hidden: {}, secs: {} };
+  // Read the sections of a page (in order) so the owner can hide them or place additions after them
+  function loadSections(pid) {
+    if (bl.secs[pid]) return Promise.resolve(bl.secs[pid]);
+    var pg = (window.MTS_PAGES || []).filter(function (p) { return p.id === pid; })[0];
+    if (!pg) return Promise.resolve([]);
+    return fetch(siteRoot() + pg.file, { cache: "no-store" }).then(function (r) { return r.text(); }).then(function (t) {
+      var doc = new DOMParser().parseFromString(t, "text/html"), over = state.content.page_text || {};
+      var main = doc.querySelector("main"); if (!main) return [];
+      var secs = Array.prototype.filter.call(main.children, function (n) { return n.tagName === "SECTION"; });
+      var list = secs.map(function (sec, i) {
+        var key = sec.id || ("n" + i);
+        function txtOf(n) {
+          if (!n) return "";
+          var c = n.cloneNode(true);
+          [c].concat(Array.prototype.slice.call(c.querySelectorAll("[data-text]"))).forEach(function (x) {
+            var k = x.getAttribute("data-text"); if (k && typeof over[k] === "string") x.textContent = over[k];
+          });
+          return normText(c.textContent);
+        }
+        var h = sec.querySelector("h1, h2"), eb = sec.querySelector(".eyebrow");
+        var title = txtOf(h) || txtOf(eb) || normText((sec.querySelector("p, li, strong") || {}).textContent || "").slice(0, 70) || "Section " + (i + 1);
+        var kind = sec.classList.contains("hero") || sec.classList.contains("page-hero") ? "Page title / banner" : sec.querySelector(".cta-band") ? "Call-to-action" : "";
+        return { key: key, title: title, kind: kind };
+      });
+      bl.secs[pid] = list; return list;
+    }).catch(function () { return []; });
+  }
+  function curHidden() { if (!Array.isArray(bl.hidden[bl.pageId])) bl.hidden[bl.pageId] = []; return bl.hidden[bl.pageId]; }
+  function renderSections() {
+    var box = $("#bl-sections"); clear(box);
+    var list = bl.secs[bl.pageId] || [], hid = curHidden(), p = (window.MTS_PAGES || []).filter(function (x) { return x.id === bl.pageId; })[0];
+    var openP = $("#bl-open"); clear(openP);
+    if (!list.length) { box.appendChild(el("li", { class: "muted", text: "Loading sections\u2026" })); return; }
+    list.forEach(function (sec, i) {
+      var shown = hid.indexOf(sec.key) === -1;
+      var cb = el("input", { type: "checkbox", onchange: function (e) {
+        var h = curHidden(), at = h.indexOf(sec.key);
+        if (e.target.checked && at !== -1) h.splice(at, 1);
+        if (!e.target.checked && at === -1) h.push(sec.key);
+        row.classList.toggle("is-hidden-item", !e.target.checked);
+        stateLbl.textContent = e.target.checked ? "Shown" : "Hidden";
+        setDirty("blocks", true);
+      } });
+      cb.checked = shown;
+      var stateLbl = el("span", { class: "adm-small adm-sec-state", text: shown ? "Shown" : "Hidden" });
+      var row = el("li", { class: "adm-sec-row" + (shown ? "" : " is-hidden-item") },
+        el("span", { class: "adm-sec-num", text: String(i + 1) }),
+        el("div", { class: "adm-sec-main" }, el("strong", { text: sec.title }), sec.kind ? el("span", { class: "muted adm-small", text: " \u00b7 " + sec.kind }) : null),
+        el("button", { type: "button", class: "btn btn-sm btn-outline", onclick: function () { openPageTextAt(bl.pageId, sec.title); } }, "Edit wording"),
+        el("label", { class: "adm-check adm-sec-toggle" }, cb, stateLbl));
+      box.appendChild(row);
+    });
+    if (p) openP.appendChild(el("span", null, "Want to see it? ", el("a", { href: siteRoot() + p.file.replace(/index\.html$/, ""), target: "_blank", rel: "noopener", text: "Open this page on the website" }), "."));
+  }
+  function openPageTextAt(pid, title) {
+    selectTab("pagetext", false);
+    var go = function () { var sel = $("#pt-page"); if (sel && sel.value !== pid) { sel.value = pid; sel.dispatchEvent(new Event("change")); }
+      setTimeout(function () { var q = $("#pt-search"); if (q) { q.value = title.slice(0, 40); q.dispatchEvent(new Event("input")); q.focus(); } }, 700); };
+    setTimeout(go, 300);
+  }
+  function showPage(pid) {
+    bl.pageId = pid; renderSections(); renderBlocks();
+    loadSections(pid).then(function () { if (bl.pageId === pid) { renderSections(); renderBlocks(); } });
+  }
   function ensureBlocks() {
     if (bl.loaded) return;
     bl.loaded = true;
@@ -934,7 +998,9 @@
   }
   function initBlocks() {
     bl.all = clone(state.content.page_blocks || {}) || {};
-    renderBlocks(); setDirty("blocks", false); savedMeta($("#meta-blocks"), "page_blocks");
+    var hs = state.content.page_sections || {}; bl.hidden = {};
+    Object.keys(hs).forEach(function (pid) { if (hs[pid] && Array.isArray(hs[pid].hidden)) bl.hidden[pid] = hs[pid].hidden.slice(); });
+    showPage(bl.pageId); setDirty("blocks", false); savedMeta($("#meta-blocks"), "page_blocks");
   }
   function curBlocks() { if (!Array.isArray(bl.all[bl.pageId])) bl.all[bl.pageId] = []; return bl.all[bl.pageId]; }
   function renderBlocks() {
@@ -965,7 +1031,7 @@
       file.addEventListener("change", function () {
         var f = file.files && file.files[0]; if (!f) return;
         setStatus(st, "info", "Uploading\u2026"); file.disabled = true;
-        uploadImage(f, "pages").then(function (u) { file.disabled = false; file.value = ""; b.image_url = u; drawPreview(); ch(); setStatus(st, "ok", "Uploaded. Click \u201cSave page additions\u201d to publish."); })
+        uploadImage(f, "pages").then(function (u) { file.disabled = false; file.value = ""; b.image_url = u; drawPreview(); ch(); setStatus(st, "ok", "Uploaded. Click \u201cSave page\u201d to publish."); })
           .catch(function (err) { file.disabled = false; file.value = ""; setStatus(st, "err", "Upload failed: " + friendly(err)); });
       });
       var ta = el("textarea", { rows: 4, maxlength: 3000, oninput: function (e) { b.text = e.target.value; ch(); } }); ta.value = b.text || "";
@@ -977,7 +1043,8 @@
             el("button", { type: "button", class: "btn btn-sm adm-btn-danger", onclick: function () {
               if (!window.confirm("Remove this addition from the page?")) return; blocks.splice(i, 1); renderBlocks(); ch(); } }, "Remove"))),
         el("div", { class: "form-row" },
-          field("Where on the page", selBox("position", [["top", "Top (under the page title)"], ["bottom", "Bottom (above the final call-to-action)"]])),
+          field("Where on the page", selBox("position", [["top", "Top (under the page title)"], ["bottom", "Bottom (above the final call-to-action)"]].concat(
+            (bl.secs[bl.pageId] || []).map(function (sc, k) { return ["after:" + sc.key, "After section " + (k + 1) + ": " + sc.title.slice(0, 50)]; })))),
           field("Background", selBox("background", [["white", "White"], ["tint", "Light tint"]]))),
         field("Title (optional)", txt("title", 200, "e.g. Visit our Herndon office")),
         field("Text (optional)", ta, "Leave a blank line between paragraphs."),
@@ -997,7 +1064,7 @@
     });
   }
   function bindBlocks() {
-    $("#bl-page").addEventListener("change", function () { bl.pageId = this.value; renderBlocks(); });
+    $("#bl-page").addEventListener("change", function () { showPage(this.value); });
     $("#bl-add").addEventListener("click", function () {
       curBlocks().push({ position: "top", background: "white", title: "", text: "", image_url: "", image_alt: "", caption: "", image_side: "left", button_label: "", button_url: "" });
       renderBlocks(); setDirty("blocks", true);
@@ -1019,10 +1086,12 @@
         var keep = (bl.all[pid] || []).filter(function (b) { return isHttps(b.image_url) || normText(b.title) || normText(b.text); });
         if (keep.length) data[pid] = keep;
       });
+      var secData = {};
+      Object.keys(bl.hidden).forEach(function (pid) { if (bl.hidden[pid] && bl.hidden[pid].length) secData[pid] = { hidden: bl.hidden[pid].slice() }; });
       busy(btn, true);
-      saveContent("page_blocks", data).then(function () {
+      saveContent("page_sections", secData).then(function () { return saveContent("page_blocks", data); }).then(function () {
         busy(btn, false); initBlocks();
-        toast("Saved \u2713 Page additions published at " + fmtTime(new Date()) + ". Refresh the website page to see them.");
+        toast("Saved \u2713 Page changes published at " + fmtTime(new Date()) + ". Refresh the website page to see them.");
       }).catch(function (err) { busy(btn, false); setDirty("blocks", true); toast("Not saved: " + friendly(err), true); });
     });
   }
@@ -1700,7 +1769,7 @@
         tb)));
     }).catch(function (err) { clear(box); box.appendChild(el("p", { class: "form-status is-error", text: "Couldn't load history: " + friendly(err) })); });
   }
-  var PANEL_OF = { tax_figures: "figures", deadlines: "figures", page_text: "pagetext", home: "home", page_blocks: "blocks", nav: "menus", admin_menu: "menus", office: "office", about: "about", theme: "theme" };
+  var PANEL_OF = { tax_figures: "figures", deadlines: "figures", page_text: "pagetext", home: "home", page_blocks: "blocks", page_sections: "blocks", nav: "menus", admin_menu: "menus", office: "office", about: "about", theme: "theme" };
   function restore(h) {
     var what = historyWhat(h), od = h.old_data || {};
     var panel = h.table_name === "site_content" ? PANEL_OF[h.record_key] : "post";
