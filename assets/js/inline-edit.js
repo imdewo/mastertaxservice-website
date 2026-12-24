@@ -23,7 +23,14 @@
       "body.mts-editing [data-mts-ed]{outline:1px dashed rgba(4,84,182,.55);outline-offset:2px;border-radius:3px;cursor:text;transition:background .15s}" +
       "body.mts-editing [data-mts-ed]:hover{background:rgba(242,195,12,.18)}" +
       "body.mts-editing [data-mts-ed]:focus{outline:2px solid #0454b6;background:rgba(255,255,255,.9);color:#0b1f33}" +
-      "body.mts-editing [data-mts-ed].mts-changed{outline:2px solid #2a7d2e;background:rgba(42,125,46,.08)}" ;
+      "body.mts-editing [data-mts-ed].mts-changed{outline:2px solid #2a7d2e;background:rgba(42,125,46,.08)}" +
+      "body.mts-editing [data-mts-managed]{outline:2px dotted #d97706;outline-offset:3px;cursor:pointer}" +
+      "body.mts-editing select[data-mts-sel]{outline:1px dashed rgba(4,84,182,.55);cursor:pointer}" +
+      ".mts-pop{position:fixed;z-index:10001;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,calc(100% - 24px));max-height:80vh;overflow:auto;background:#fff;color:#0b1f33;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:18px;font:15px/1.4 Inter,system-ui,sans-serif}" +
+      ".mts-pop h2{font-size:18px;margin:0 0 6px;color:#033b7f}.mts-pop p{margin:0 0 12px;color:#475569;font-size:14px}" +
+      ".mts-pop input{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}" +
+      ".mts-pop .mts-row{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.mts-pop button,.mts-pop a{font:inherit;font-weight:700;border-radius:999px;padding:8px 16px;border:2px solid #0454b6;background:#0454b6;color:#fff;cursor:pointer;text-decoration:none}" +
+      ".mts-pop .mts-ghost{background:#fff;color:#0454b6}.mts-shade{position:fixed;inset:0;background:rgba(3,30,70,.35);z-index:10000}";
     document.head.appendChild(st);
   }
   function el(tag, attrs, text) {
@@ -104,7 +111,7 @@
         return;
       }
       var o = n.hasAttribute("data-text-orig") ? norm(n.getAttribute("data-text-orig")) : null;
-      add(n, k, "piece", o);
+      add(n, k, n.tagName === "OPTION" ? "option" : "piece", o);
     });
   }
   function onInput(t) {
@@ -118,10 +125,11 @@
   function enable() {
     collect();
     targets.forEach(function (t) {
+      if (t.kind === "option") { var sl = t.node.closest("select"); if (sl) sl.setAttribute("data-mts-sel", ""); return; }
       t.node.setAttribute("contenteditable", "true");
       t.node.setAttribute("data-mts-ed", "");
       t.node.setAttribute("spellcheck", "true");
-      t.node.addEventListener("input", function () { onInput(t); });
+      t.node.addEventListener("input", function () { t.node.classList.remove("ph"); onInput(t); });
       t.node.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); t.node.blur(); } });
       t.node.addEventListener("paste", function (e) {
         e.preventDefault();
@@ -129,9 +137,21 @@
         document.execCommand("insertText", false, txt);
       });
     });
+    markManaged();
+    // Dropdown choices (e.g. the appointment form) are edited in a small box
+    document.addEventListener("mousedown", function (e) {
+      var sl = e.target.closest && e.target.closest("select[data-mts-sel]");
+      if (sl) { e.preventDefault(); editOptions(sl); }
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      var sl = e.target.closest && e.target.closest("select[data-mts-sel]");
+      if (sl && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); editOptions(sl); }
+    }, true);
     // Links don't navigate while editing (use the page picker in the bar instead)
     document.addEventListener("click", function (e) {
-      if (bar.contains(e.target)) return;
+      if (bar.contains(e.target) || (e.target.closest && e.target.closest(".mts-pop"))) return;
+      var mg = e.target.closest && e.target.closest("[data-mts-managed]");
+      if (mg && !e.target.closest("[data-mts-ed]")) { e.preventDefault(); e.stopPropagation(); showManaged(mg); return; }
       var a = e.target.closest("a"); if (a) e.preventDefault();
       var sub = e.target.closest('button[type="submit"], input[type="submit"]'); if (sub) e.preventDefault();
     }, true);
@@ -139,6 +159,69 @@
     window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
     countEl.textContent = targets.length ? "No changes yet" : "Nothing editable on this page";
     say("Click any outlined text to change it, then press Save.");
+  }
+
+  // Parts of the page that come from another dashboard tab
+  var MANAGED = [
+    ["[data-tax-panels], [data-tax-updated]", "These tax figures", "figures", "Tax figures & deadlines"],
+    ["[data-deadlines-panels], [data-deadlines-updated], [data-deadlines-sub]", "These filing deadlines", "figures", "Tax figures & deadlines"],
+    ["[data-tax-posts]", "These tax news posts", "posts", "Tax law posts"],
+    ['[data-list="home.why"]', "This list", "home", "Home page"],
+    ["[data-office-photo]", "This photo", "home", "Home page"],
+    ["[data-page-block]", "This addition", "blocks", "Page sections"],
+    ['[data-bind^="office."], [data-bind-tel], [data-bind-mail]', "Your address, phone numbers, email and hours", "office", "Office & contact"],
+    ['[data-bind^="about."]', "This detail", "about", "About Us"]
+  ];
+  function markManaged() {
+    MANAGED.forEach(function (m, idx) {
+      document.querySelectorAll(m[0]).forEach(function (n) {
+        if (bar.contains(n) || n.closest("[data-mts-managed]")) return;
+        if (n.getAttribute("data-bind") === "about.years" && n.closest("[data-mts-ed]")) return; // part of an editable sentence
+        n.setAttribute("data-mts-managed", String(idx));
+        n.setAttribute("title", m[1] + ": change in the dashboard, " + m[3]);
+      });
+    });
+    var nav = document.querySelector("#main-nav > ul");
+    if (nav && !nav.querySelector("[data-text]")) { nav.setAttribute("data-mts-managed", "nav"); nav.setAttribute("title", "Menu: change in the dashboard, Menus"); }
+  }
+  function popup(build) {
+    var shade = el("div", { class: "mts-shade" }), pop = el("div", { class: "mts-pop", role: "dialog", "aria-modal": "true" });
+    function close() { shade.remove(); pop.remove(); }
+    shade.addEventListener("click", close);
+    build(pop, close);
+    document.body.appendChild(shade); document.body.appendChild(pop);
+    var f = pop.querySelector("input, a, button"); if (f) f.focus();
+    pop.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  }
+  function showManaged(n) {
+    var id = n.getAttribute("data-mts-managed");
+    var m = id === "nav" ? [null, "The menu", "menus", "Menus"] : MANAGED[+id];
+    popup(function (pop, close) {
+      pop.appendChild(el("h2", null, m[1] + " can't be typed over here"));
+      pop.appendChild(el("p", null, "It's filled in from the dashboard's \u201c" + m[3] + "\u201d tab, so it stays the same everywhere on the website. Change it there and it updates here."));
+      var row = el("div", { class: "mts-row" });
+      var go = el("a", { href: BASE + "admin/#" + m[2], target: "_blank", rel: "noopener" }, "Open " + m[3]);
+      var cancel = el("button", { type: "button", class: "mts-ghost" }, "Close"); cancel.addEventListener("click", close);
+      row.appendChild(cancel); row.appendChild(go); pop.appendChild(row);
+    });
+  }
+  function editOptions(sl) {
+    var opts = targets.filter(function (t) { return t.kind === "option" && t.node.closest("select") === sl; });
+    if (!opts.length) return;
+    var lab = sl.id && document.querySelector('label[for="' + sl.id + '"]');
+    popup(function (pop, close) {
+      pop.appendChild(el("h2", null, "Choices in \u201c" + (lab ? norm(lab.textContent).replace(/\*$/, "").trim() : "this list") + "\u201d"));
+      pop.appendChild(el("p", null, "Type over any choice, then press Done. Save in the blue bar afterwards."));
+      var inputs = opts.map(function (t) { var i = el("input", { type: "text", maxlength: "200" }); i.value = t.node.textContent; pop.appendChild(i); return i; });
+      var row = el("div", { class: "mts-row" });
+      var cancel = el("button", { type: "button", class: "mts-ghost" }, "Cancel"); cancel.addEventListener("click", close);
+      var ok = el("button", { type: "button" }, "Done");
+      ok.addEventListener("click", function () {
+        opts.forEach(function (t, i) { var v = norm(inputs[i].value); if (v) t.node.textContent = v; onInput(t); });
+        close();
+      });
+      row.appendChild(cancel); row.appendChild(ok); pop.appendChild(row);
+    });
   }
 
   function save() {
@@ -152,7 +235,7 @@
       var data = (r.data && r.data.data) || {};
       changed.forEach(function (t) {
         var v = readText(t.node);
-        if (t.kind === "piece" && t.orig != null && v === t.orig) delete data[t.key];
+        if (t.kind !== "block" && t.orig != null && v === t.orig) delete data[t.key];
         else data[t.key] = v;
       });
       return sb.from("site_content").update({ data: data }).eq("key", "page_text").select("key");

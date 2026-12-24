@@ -239,6 +239,7 @@
       var orig = el.getAttribute("data-text-orig");
       var lead = (orig.match(/^\s*/) || [""])[0], trail = (orig.match(/\s*$/) || [""])[0];
       el.textContent = lead + v.trim() + trail;
+      el.classList.remove("ph");
     });
     // Whole-paragraph rewrites ("<key>@p"): used where a sentence holds the years-in-business number
     Object.keys(map).forEach(function (k) {

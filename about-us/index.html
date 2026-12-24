@@ -79,7 +79,7 @@
     <div class="topbar-group">
       <a data-bind-tel="office.phone_office" href="tel:+17036570344"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Office <span data-bind="office.phone_office">703-657-0344</span></a>
       <a data-bind-tel="office.phone_cell" href="tel:+12022880771">Cell <span data-bind="office.phone_cell">202-288-0771</span></a>
-      <a class="hide-sm" data-bind-maps href="https://www.google.com/maps/dir/?api=1&amp;destination=1020+Elden+St+Suite+203+Herndon+VA+20170" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="office.street">1020 Elden St, Suite 203</span>, Herndon, VA<span class="visually-hidden"> (opens Google Maps in a new tab)</span></a>
+      <a class="hide-sm" data-bind-maps href="https://www.google.com/maps/dir/?api=1&amp;destination=1020+Elden+St+Suite+203+Herndon+VA+20170" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-bind="office.street">1020 Elden St, Suite 203</span><span data-text="g#94accd8add">, Herndon, VA</span><span class="visually-hidden"> (opens Google Maps in a new tab)</span></a>
     </div>
     <div class="topbar-group">
       <span class="hide-sm"><span data-text="g#5c0a29f837">Hours:</span> <span class="ph" data-bind="office.hours" data-oneline>[OFFICE_HOURS]</span></span>
@@ -205,15 +205,15 @@
         </div>
         <div class="card">
           <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
-          <h3><span class="ph">[TEAM_MEMBER_NAME]</span></h3>
+          <h3><span class="ph" data-text="p/about-us#bf4b0d0cc3">[TEAM_MEMBER_NAME]</span></h3>
           <p class="muted"><strong data-text="p/about-us#7b7c20a88d">Tax Preparer</strong></p>
-          <p><span class="ph">[TEAM_MEMBER_BIO]</span></p>
+          <p><span class="ph" data-text="p/about-us#8010eecdaa">[TEAM_MEMBER_BIO]</span></p>
         </div>
         <div class="card">
           <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
-          <h3><span class="ph">[TEAM_MEMBER_NAME]</span></h3>
+          <h3><span class="ph" data-text="p/about-us#bf4b0d0cc3">[TEAM_MEMBER_NAME]</span></h3>
           <p class="muted"><strong data-text="p/about-us#d512357c21">Client Services</strong></p>
-          <p><span class="ph">[TEAM_MEMBER_BIO]</span></p>
+          <p><span class="ph" data-text="p/about-us#8010eecdaa">[TEAM_MEMBER_BIO]</span></p>
         </div>
       </div>
     </div>
@@ -281,9 +281,9 @@
         <h2 id="directions-title" data-text="p/about-us#bf83663bf5">Driving Directions &amp; Map</h2>
         <figure class="office-photo" data-office-photo hidden><img alt="" loading="lazy"><figcaption></figcaption></figure>
         <p><span data-text="p/about-us#7c965ab84d">Our office is at</span> <strong><span data-bind="office.street">1020 Elden St, Suite 203</span>, <span data-bind="office.city_state_zip">Herndon, VA 20170</span></strong><span data-text="p/about-us#e9ee75e119">, in the heart of Herndon and convenient to Reston, Sterling, Chantilly and the Dulles corridor.</span></p>
-        <p><span class="ph">[PARKING_AND_DIRECTIONS_NOTE]</span></p>
+        <p><span class="ph" data-text="p/about-us#bb335a79f4">[PARKING_AND_DIRECTIONS_NOTE]</span></p>
         <div class="btn-row">
-          <a class="btn btn-primary" data-bind-maps href="https://www.google.com/maps/dir/?api=1&amp;destination=1020+Elden+St+Suite+203+Herndon+VA+20170" target="_blank" rel="noopener">Get Driving Directions<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="btn btn-primary" data-bind-maps href="https://www.google.com/maps/dir/?api=1&amp;destination=1020+Elden+St+Suite+203+Herndon+VA+20170" target="_blank" rel="noopener"><span data-text="p/about-us#6c6c68b6d1">Get Driving Directions</span><span class="visually-hidden"> (opens in a new tab)</span></a>
           <a class="btn btn-outline" data-bind-tel="office.phone_office" href="tel:+17036570344">Call for Help Finding Us</a>
         </div>
       </div>
@@ -329,18 +329,18 @@
             <div class="field">
               <label for="appt-service"><span data-text="p/about-us#cb0a123b1b">Service needed</span> <span class="req" aria-hidden="true">*</span></label>
               <select id="appt-service" name="service" required aria-describedby="appt-service-err">
-                <option value="">Select a service…</option>
-                <option>Individual tax return (1040)</option>
-                <option>Small business tax return</option>
-                <option>Nonprofit / tax-exempt return (990)</option>
-                <option>eFiling only</option>
-                <option>Tax consultation / planning</option>
-                <option>IRS or state notice help</option>
-                <option>Amended or prior-year return</option>
-                <option>ITIN / EIN assistance</option>
-                <option>Bookkeeping</option>
-                <option>Tax Service Office Platform (for tax offices)</option>
-                <option>Other</option>
+                <option value="" data-text="p/about-us#107706d811">Select a service…</option>
+                <option data-text="p/about-us#2af7b442df">Individual tax return (1040)</option>
+                <option data-text="p/about-us#61f81618f1">Small business tax return</option>
+                <option data-text="p/about-us#86e3a448dc">Nonprofit / tax-exempt return (990)</option>
+                <option data-text="p/about-us#7ff80c747f">eFiling only</option>
+                <option data-text="p/about-us#df839b7f4d">Tax consultation / planning</option>
+                <option data-text="p/about-us#205bacd34e">IRS or state notice help</option>
+                <option data-text="p/about-us#73351d108d">Amended or prior-year return</option>
+                <option data-text="p/about-us#aa69ae6dbd">ITIN / EIN assistance</option>
+                <option data-text="p/about-us#d40cd0839e">Bookkeeping</option>
+                <option data-text="p/about-us#c1642f466d">Tax Service Office Platform (for tax offices)</option>
+                <option data-text="p/about-us#6e6a6f2086">Other</option>
               </select>
               <p class="error-msg" id="appt-service-err" aria-live="polite"></p>
             </div>
@@ -350,21 +350,21 @@
             <div class="field">
               <label for="appt-contact"><span data-text="p/about-us#619bf26599">Preferred contact method</span> <span class="req" aria-hidden="true">*</span></label>
               <select id="appt-contact" name="contact_method" required aria-describedby="appt-contact-err">
-                <option value="">Select…</option>
-                <option>Phone call</option>
-                <option>Text message</option>
-                <option>Email</option>
+                <option value="" data-text="p/about-us#349ac8fb67">Select…</option>
+                <option data-text="p/about-us#cac056598c">Phone call</option>
+                <option data-text="p/about-us#7cfcf842d6">Text message</option>
+                <option data-text="p/about-us#84add5b295">Email</option>
               </select>
               <p class="error-msg" id="appt-contact-err" aria-live="polite"></p>
             </div>
             <div class="field">
               <label for="appt-time" data-text="p/about-us#812fb5c6c1">Preferred appointment time (optional)</label>
               <select id="appt-time" name="preferred_time" aria-describedby="appt-time-hint appt-time-err">
-                <option value="">No preference</option>
-                <option>Morning</option>
-                <option>Afternoon</option>
-                <option>Evening</option>
-                <option>Remote (phone or app)</option>
+                <option value="" data-text="p/about-us#b2b3e46fac">No preference</option>
+                <option data-text="p/about-us#a0cf424734">Morning</option>
+                <option data-text="p/about-us#d682699b92">Afternoon</option>
+                <option data-text="p/about-us#6734e19790">Evening</option>
+                <option data-text="p/about-us#16abeeced5">Remote (phone or app)</option>
               </select>
               <p class="hint" id="appt-time-hint" data-text="p/about-us#3608aac5ec">We will confirm the exact day and time with you.</p>
               <p class="error-msg" id="appt-time-err" aria-live="polite"></p>
@@ -401,7 +401,7 @@
           <h3 id="app-book-title" data-text="p/about-us#bbf0680ceb">Prefer to book in the app?</h3>
           <p data-text="p/about-us#81ee3cdb12">Existing and new clients can book and manage appointments, scan and send documents securely, and review and sign forms in the free Master Tax Service app, our virtual office (iPhone now; Android coming soon).</p>
           <a class="card-link" href="../our-apps/master-tax-service-app/index.html" data-text="p/about-us#f21af31cd4">Get the Master Tax Service app</a>
-          <p class="mt-2"><span data-text="p/about-us#edfcd6955c">Or book online:</span> <span class="ph">[BOOKING_URL]</span></p>
+          <p class="mt-2"><span data-text="p/about-us#edfcd6955c">Or book online:</span> <span class="ph" data-text="p/about-us#e3397c5265">[BOOKING_URL]</span></p>
         </div>
         <div class="card mt-2">
           <h3 data-text="p/about-us#3a484b7aeb">Rather talk now?</h3>
@@ -420,7 +420,7 @@
       <div class="footer-brand">
         <a class="footer-logo" href="../index.html" aria-label="Master Tax Service, LLC home"><img data-bind-src="theme.logo_url" src="../assets/img/logo.png" alt="Master Tax Service, LLC" width="1351" height="649"></a>
         <p class="mt-2"><span data-text="g#2a15d22ecb">Individual, small business, and nonprofit tax returns for over</span> <span data-bind="about.years">18</span> <span data-text="g#861d85b7b4">years. Serving Northern Virginia, Maryland and Washington, DC, and filing for clients in all 50 states and U.S. territories.</span></p>
-        <p><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br><a data-bind-maps href="https://www.google.com/maps/dir/?api=1&amp;destination=1020+Elden+St+Suite+203+Herndon+VA+20170" target="_blank" rel="noopener">Get driving directions<span class="visually-hidden"> (opens Google Maps in a new tab)</span></a><br><span data-text="g#0e06bf04ec">Office:</span> <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a><br><span data-text="g#5f275311f3">Cell:</span> <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a><br><a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a></p>
+        <p><span data-bind="office.street">1020 Elden St, Suite 203</span><br><span data-bind="office.city_state_zip">Herndon, VA 20170</span><br><a data-bind-maps href="https://www.google.com/maps/dir/?api=1&amp;destination=1020+Elden+St+Suite+203+Herndon+VA+20170" target="_blank" rel="noopener"><span data-text="g#ff007b06f2">Get driving directions</span><span class="visually-hidden"> (opens Google Maps in a new tab)</span></a><br><span data-text="g#0e06bf04ec">Office:</span> <a data-bind-tel="office.phone_office" href="tel:+17036570344"><span data-bind="office.phone_office">703-657-0344</span></a><br><span data-text="g#5f275311f3">Cell:</span> <a data-bind-tel="office.phone_cell" href="tel:+12022880771"><span data-bind="office.phone_cell">202-288-0771</span></a><br><a data-bind-mail="office.email" href="mailto:info@imuleta.com"><span data-bind="office.email">info@imuleta.com</span></a></p>
       </div>
       <div>
         <h2 data-text="g#5cbd584046">Services</h2>
