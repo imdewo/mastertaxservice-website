@@ -715,9 +715,34 @@
         var k = n.getAttribute("data-text");
         if (!k || k.indexOf(prefix) !== 0 || seen[k]) return;
         seen[k] = true;
-        items.push({ key: k, kind: kindOf(n), context: n.closest("header, .topbar, footer, .main-nav") ? "" : heading, orig: normText(n.textContent) });
+        var blk = n.closest("p, li, h1, h2, h3, h4, h5, h6, dd, dt, td, th, figcaption, blockquote, small, .eyebrow");
+        items.push({ key: k, kind: kindOf(n), context: n.closest("header, .topbar, footer, .main-nav") ? "" : heading, orig: normText(n.textContent),
+          block: blk ? normText(blk.textContent) : "", node: n });
       });
-      pt.items = items;
+      // A sentence that holds the years-in-business number is split into pieces around it.
+      // Offer it as one paragraph (with {years}) so it can be found and rewritten whole.
+      var merged = [], done = {};
+      items.forEach(function (it) {
+        if (!it.node) { merged.push(it); return; }
+        var par = it.node.parentElement;
+        if (done[it.key]) return;
+        var kids = par ? Array.prototype.slice.call(par.children) : [];
+        var hasYears = kids.some(function (c) { return c.getAttribute("data-bind") === "about.years"; });
+        var simple = kids.length > 1 && kids.every(function (c) {
+          return c.tagName === "SPAN" && ((c.getAttribute("data-text") || "").indexOf(prefix) === 0 || c.getAttribute("data-bind") === "about.years") && !c.children.length;
+        });
+        if (!hasYears || !simple) { merged.push(it); return; }
+        var parts = [], tpl = "";
+        Array.prototype.forEach.call(par.childNodes, function (c) {
+          if (c.nodeType === 3) { tpl += c.textContent; return; }
+          if (c.getAttribute && c.getAttribute("data-bind") === "about.years") { tpl += "{years}"; parts.push({ years: true }); return; }
+          var pk = c.getAttribute("data-text"); done[pk] = true; parts.push({ key: pk, orig: c.textContent }); tpl += "\u0000" + pk + "\u0000";
+        });
+        merged.push({ key: it.key + "@p", kind: "Paragraph", context: it.context, block: it.block, parts: parts, tpl: tpl,
+          orig: normText(tpl.replace(/\u0000([^\u0000]+)\u0000/g, function (m, pk) { return parts.filter(function (x) { return x.key === pk; })[0].orig; })) });
+      });
+      merged.forEach(function (it) { delete it.node; });
+      pt.items = merged;
       loadPtValues();
     }).catch(function (err) {
       if (my !== pt.reqId) return;
@@ -727,7 +752,17 @@
   function loadPtValues() {
     var saved = state.content.page_text || {};
     pt.values = {};
-    pt.items.forEach(function (it) { pt.values[it.key] = typeof saved[it.key] === "string" && saved[it.key].trim() ? saved[it.key] : it.orig; });
+    pt.items.forEach(function (it) {
+      if (typeof saved[it.key] === "string" && saved[it.key].trim()) { pt.values[it.key] = saved[it.key]; return; }
+      if (it.tpl) { // show earlier piece-by-piece edits inside the sentence
+        pt.values[it.key] = normText(it.tpl.replace(/\u0000([^\u0000]+)\u0000/g, function (m, pk) {
+          var o = it.parts.filter(function (x) { return x.key === pk; })[0];
+          return typeof saved[pk] === "string" && saved[pk].trim() ? " " + saved[pk].trim() + " " : o.orig;
+        }));
+        return;
+      }
+      pt.values[it.key] = it.orig;
+    });
     setDirty("pagetext", false);
     savedMeta($("#meta-pagetext"), "page_text");
     renderPt();
@@ -740,7 +775,7 @@
       var cur = pt.values[it.key];
       var isChanged = normText(cur) !== it.orig;
       if (isChanged) changed++;
-      if (q && (it.orig + " " + cur + " " + it.kind + " " + it.context).toLowerCase().indexOf(q) === -1) return;
+      if (q && !ptMatches(it, cur, q)) return;
       shown++;
       if (it.context && it.context !== lastCtx) { list.appendChild(el("h2", { class: "adm-h2 adm-pt-ctx", text: it.context })); lastCtx = it.context; }
       var id = "pt-" + i;
@@ -752,6 +787,7 @@
       var row = el("div", { class: "adm-pt-item" + (isChanged ? " is-changed" : "") },
         el("div", { class: "adm-pt-head" }, el("label", { for: id, class: "adm-pt-kind", text: it.kind }), reset),
         ta,
+        it.tpl ? el("p", { class: "hint", text: "{years} shows the Years in business number (About Us tab) and updates by itself. You can keep it, move it, or type a number instead." }) : null,
         el("p", { class: "muted adm-small adm-pt-orig", hidden: !isChanged, text: "Original: " + it.orig }));
       function mark() {
         var ch = normText(pt.values[it.key]) !== it.orig;
@@ -763,6 +799,16 @@
     });
     if (!shown) list.appendChild(el("p", { class: "muted", text: q ? "No text on this page matches \u201c" + q + "\u201d." : "This page has no editable text." }));
     ptCount();
+  }
+  // Search matches typed or pasted text, including whole sentences pasted from the website
+  function ptMatches(it, cur, q) {
+    var yrs = String((state.content.about || {}).years || "18");
+    function n(t) { return normText(String(t || "").replace(/\{years\}/g, yrs)).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-"); }
+    var qq = n(q), own = n(it.orig) + " " + n(cur);
+    var hay = own + " " + n(it.kind) + " " + n(it.context) + " " + n(it.block);
+    if (hay.indexOf(qq) !== -1) return true;
+    // pasted a whole paragraph that contains this piece
+    return n(it.orig).length >= 25 && qq.indexOf(n(it.orig)) !== -1;
   }
   function ptCount() {
     var changed = pt.items.filter(function (it) { return normText(pt.values[it.key]) !== it.orig; }).length;
@@ -783,6 +829,15 @@
       var data = clone(state.content.page_text || {}) || {};
       pt.items.forEach(function (it) {
         var v = normText(pt.values[it.key]);
+        if (it.tpl) {
+          // unchanged from what the website shows now: keep any older piece edits as they are
+          var now = normText(it.tpl.replace(/\u0000([^\u0000]+)\u0000/g, function (m, pk) {
+            var o = it.parts.filter(function (x) { return x.key === pk; })[0];
+            return typeof data[pk] === "string" && data[pk].trim() ? " " + data[pk].trim() + " " : o.orig; }));
+          if (!v || v === it.orig) { delete data[it.key]; it.parts.forEach(function (x) { if (x.key) delete data[x.key]; }); }
+          else if (v !== now || data[it.key]) data[it.key] = v;
+          return;
+        }
         if (!v || v === it.orig) delete data[it.key]; else data[it.key] = v;
       });
       busy(btn, true);

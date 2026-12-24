@@ -90,7 +90,7 @@
     var logo = safeUrl(get(c, "theme.logo_url"));
     if (logo) document.querySelectorAll("[data-bind-src]").forEach(function (el) { el.setAttribute("src", logo); });
     applyTheme(c.theme || {});
-    applyPageText(c.page_text);
+    applyPageText(c.page_text, String(get(c, "about.years") || "18"));
     if (c.deadlines && c.deadlines.sections && typeof window.renderDeadlines === "function") {
       window.TAX_DEADLINES = c.deadlines;
       window.renderDeadlines(c.deadlines);
@@ -226,7 +226,7 @@
   }
 
   /* Owner's edits to page text (headings, paragraphs, menus, buttons). Plain text only. */
-  function applyPageText(map) {
+  function applyPageText(map, years) {
     if (!map || typeof map !== "object") return;
     document.querySelectorAll("[data-text]").forEach(function (el) {
       var v = map[el.getAttribute("data-text")];
@@ -235,6 +235,21 @@
       var orig = el.getAttribute("data-text-orig");
       var lead = (orig.match(/^\s*/) || [""])[0], trail = (orig.match(/\s*$/) || [""])[0];
       el.textContent = lead + v.trim() + trail;
+    });
+    // Whole-paragraph rewrites ("<key>@p"): used where a sentence holds the years-in-business number
+    Object.keys(map).forEach(function (k) {
+      if (k.slice(-2) !== "@p") return;
+      var v = map[k]; if (typeof v !== "string" || !v.trim()) return;
+      var base = k.slice(0, -2).replace(/["\\]/g, "");
+      var blk = document.querySelector('[data-text-block="' + base + '"]');
+      if (!blk) { var first = document.querySelector('[data-text="' + base + '"]'); blk = first && first.parentElement; }
+      if (!blk) return;
+      blk.setAttribute("data-text-block", base);
+      blk.textContent = "";
+      v.trim().split("{years}").forEach(function (part, i) {
+        if (i) { var y = document.createElement("span"); y.setAttribute("data-bind", "about.years"); y.textContent = years || "18"; blk.appendChild(y); }
+        blk.appendChild(document.createTextNode(part));
+      });
     });
     var page = document.querySelector('meta[name="mts-page"]');
     var t = page && map[page.getAttribute("content") + ":title"];
