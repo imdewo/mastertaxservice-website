@@ -95,6 +95,7 @@
     if (logo) document.querySelectorAll("[data-bind-src]").forEach(function (el) { el.setAttribute("src", logo); });
     applyTheme(c.theme || {});
     applyPageText(c.page_text, String(get(c, "about.years") || "18"));
+    applyStyles(c.page_styles);
     if (c.deadlines && c.deadlines.sections && typeof window.renderDeadlines === "function") {
       window.TAX_DEADLINES = c.deadlines;
       window.renderDeadlines(c.deadlines);
@@ -260,6 +261,60 @@
     var t = page && map[page.getAttribute("content") + ":title"];
     if (typeof t === "string" && t.trim()) document.title = t.trim() + " | Master Tax Service, LLC";
   }
+
+  /* Per-text styles set in the on-page editor (font, size, colors, width, alignment) */
+  var HEX = /^#[0-9a-f]{6}$/i;
+  function styleTarget(n) {
+    return n.closest("h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption, dd, dt, td, th, label, summary, .btn, .eyebrow, .lead, .tag") || n;
+  }
+  function styledNode(key) {
+    if (key.slice(-2) === "@p") {
+      var base = key.slice(0, -2).replace(/["\\]/g, "");
+      var b = document.querySelector('[data-text-block="' + base + '"]');
+      if (b) return b;
+      var f = document.querySelector('[data-text="' + base + '"]'); return f && f.parentElement;
+    }
+    return document.querySelector('[data-text="' + key.replace(/["\\]/g, "") + '"]');
+  }
+  var fontsLoaded = {};
+  function loadFont(f) {
+    if (!f || fontsLoaded[f] || f === "Inter" || f === "Source Serif 4") return;
+    fontsLoaded[f] = true;
+    var l = document.createElement("link"); l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=" + f.replace(/ /g, "+") + ":wght@400;600;700&display=swap";
+    document.head.appendChild(l);
+  }
+  function applyStyle(t, st) {
+    st = st || {};
+    var cs = t.style;
+    var font = FONTS.indexOf(st.font) !== -1 ? st.font : "";
+    if (font) { loadFont(font); cs.fontFamily = '"' + font + '", ' + (SERIF.indexOf(font) !== -1 ? "Georgia, serif" : "system-ui, sans-serif"); } else cs.fontFamily = "";
+    var size = +st.size;
+    cs.fontSize = "";
+    if (size >= 50 && size <= 300 && size !== 100) {
+      var base = parseFloat(getComputedStyle(t).fontSize) || 16;
+      cs.fontSize = (base * size / 100).toFixed(1) + "px";
+      t.setAttribute("data-mts-size", String(size));
+    } else t.removeAttribute("data-mts-size");
+    cs.color = HEX.test(st.color || "") ? st.color : "";
+    if (HEX.test(st.bg || "")) { cs.backgroundColor = st.bg; cs.padding = ".15em .35em"; cs.borderRadius = "6px"; }
+    else { cs.backgroundColor = ""; cs.padding = ""; cs.borderRadius = ""; }
+    var w = +st.width;
+    if (w >= 30 && w <= 100) { cs.maxWidth = "none"; cs.width = w + "%"; cs.boxSizing = "border-box"; } else { cs.maxWidth = ""; cs.width = ""; }
+    cs.textAlign = ["left", "center", "right"].indexOf(st.align) !== -1 ? st.align : "";
+  }
+  var lastStyles = null;
+  function applyStyles(map) {
+    lastStyles = map && typeof map === "object" ? map : null;
+    if (!lastStyles) return;
+    Object.keys(lastStyles).forEach(function (k) {
+      var n = styledNode(k); if (!n) return;
+      applyStyle(styleTarget(n), lastStyles[k]);
+    });
+  }
+  // keep sizes right when the screen size changes (headings shrink on phones)
+  var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (lastStyles) applyStyles(lastStyles); }, 200); });
+  window.MTS_STYLE = { apply: applyStyle, target: styleTarget, node: styledNode, fonts: FONTS };
 
   function applyTheme(t) {
     var root = document.documentElement.style;

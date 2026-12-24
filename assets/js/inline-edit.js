@@ -10,6 +10,8 @@
   var meta = document.querySelector('meta[name="mts-page"]');
   var PAGE = meta ? meta.getAttribute("content") : "";
   var targets = [], dirty = 0, sb = null, bar, countEl, saveBtn, msgEl;
+  var styles = {}, stylesStart = "{}", sel = null, sbar = null;
+  var ST = window.MTS_STYLE;
 
   function css() {
     var st = document.createElement("style");
@@ -30,7 +32,14 @@
       ".mts-pop h2{font-size:18px;margin:0 0 6px;color:#033b7f}.mts-pop p{margin:0 0 12px;color:#475569;font-size:14px}" +
       ".mts-pop input{display:block;width:100%;box-sizing:border-box;margin:0 0 8px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}" +
       ".mts-pop .mts-row{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.mts-pop button,.mts-pop a{font:inherit;font-weight:700;border-radius:999px;padding:8px 16px;border:2px solid #0454b6;background:#0454b6;color:#fff;cursor:pointer;text-decoration:none}" +
-      ".mts-pop .mts-ghost{background:#fff;color:#0454b6}.mts-shade{position:fixed;inset:0;background:rgba(3,30,70,.35);z-index:10000}";
+      ".mts-pop .mts-ghost{background:#fff;color:#0454b6}.mts-shade{position:fixed;inset:0;background:rgba(3,30,70,.35);z-index:10000}" +
+      ".mts-sbar{position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff;color:#0b1f33;border-top:3px solid #0454b6;box-shadow:0 -6px 24px rgba(3,30,70,.2);padding:10px 16px;font:500 13px/1.3 Inter,system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}" +
+      ".mts-sbar[hidden]{display:none}.mts-sbar .mts-sname{font-weight:700;color:#033b7f;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+      ".mts-sbar label{display:inline-flex;gap:6px;align-items:center;font-weight:600}.mts-sbar select{font:inherit;padding:4px 6px;border:1px solid #cbd5e1;border-radius:6px;max-width:150px}" +
+      ".mts-sbar input[type=color]{width:34px;height:28px;padding:0;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer}" +
+      ".mts-sbar button{font:inherit;font-weight:700;border:1px solid #0454b6;background:#fff;color:#0454b6;border-radius:6px;padding:4px 9px;cursor:pointer}" +
+      ".mts-sbar button[aria-pressed=true]{background:#0454b6;color:#fff}.mts-sbar .mts-sval{min-width:3.2em;text-align:center;font-weight:700}" +
+      ".mts-sbar input[type=range]{width:120px}";
     document.head.appendChild(st);
   }
   function el(tag, attrs, text) {
@@ -115,21 +124,107 @@
     });
   }
   function onInput(t) {
+    if (sbar && sel && sel.t === t) { var nm = sbar.querySelector(".mts-sname"); if (nm) nm.textContent = "Style: \u201c" + readText(sel.target).slice(0, 40) + "\u201d"; }
     var ch = readText(t.node) !== t.start;
     t.node.classList.toggle("mts-changed", ch);
-    dirty = targets.filter(function (x) { return readText(x.node) !== x.start; }).length;
+    dirty = targets.filter(function (x) { return readText(x.node) !== x.start; }).length + styleChanges();
     countEl.textContent = dirty ? dirty + " change" + (dirty === 1 ? "" : "s") + " not saved yet" : "No changes yet";
     saveBtn.disabled = !dirty;
     say("");
   }
+  function styleChanges() {
+    var a = JSON.parse(stylesStart), n = 0;
+    Object.keys(styles).concat(Object.keys(a)).forEach(function (k, i, all) {
+      if (all.indexOf(k) !== i) return;
+      if (JSON.stringify(clean(styles[k]) || null) !== JSON.stringify(clean(a[k]) || null)) n++;
+    });
+    return n;
+  }
+  function clean(st) {
+    if (!st) return null;
+    var o = {};
+    ["font", "size", "color", "bg", "width", "align"].forEach(function (k) { if (st[k] !== undefined && st[k] !== "" && st[k] !== null) o[k] = st[k]; });
+    if (o.size === 100) delete o.size;
+    return Object.keys(o).length ? o : null;
+  }
+  // ---- style bar: shown for the text you clicked
+  function buildStyleBar() {
+    if (!ST) return;
+    sbar = el("div", { class: "mts-sbar", role: "region", "aria-label": "Text style" }); sbar.hidden = true;
+    var name = el("span", { class: "mts-sname" });
+    var font = el("select", { "aria-label": "Font" });
+    font.appendChild(el("option", { value: "" }, "Font: as designed"));
+    ST.fonts.forEach(function (f) { font.appendChild(el("option", { value: f }, f)); });
+    var minus = el("button", { type: "button", "aria-label": "Smaller text" }, "A\u2212");
+    var sval = el("span", { class: "mts-sval" }, "100%");
+    var plus = el("button", { type: "button", "aria-label": "Larger text" }, "A+");
+    var color = el("input", { type: "color", "aria-label": "Text color" });
+    var colorX = el("button", { type: "button", title: "Use the designed text color" }, "Default");
+    var bg = el("input", { type: "color", "aria-label": "Background color" });
+    var bgX = el("button", { type: "button", title: "No background" }, "None");
+    var width = el("input", { type: "range", min: "30", max: "100", step: "5", "aria-label": "Width" });
+    var wval = el("span", { class: "mts-sval" }, "Auto");
+    var wX = el("button", { type: "button" }, "Auto");
+    var aligns = ["left", "center", "right"].map(function (a) { return el("button", { type: "button", "aria-pressed": "false", "aria-label": "Align " + a, "data-al": a }, a === "left" ? "\u2261 Left" : a === "center" ? "Center" : "Right"); });
+    var reset = el("button", { type: "button" }, "Reset style");
+    var close = el("button", { type: "button", "aria-label": "Close style bar" }, "\u2715");
+    function grp(label) { var l = el("label"); l.appendChild(document.createTextNode(label)); for (var i = 1; i < arguments.length; i++) l.appendChild(arguments[i]); return l; }
+    sbar.appendChild(name);
+    sbar.appendChild(font);
+    sbar.appendChild(grp("Size", minus, sval, plus));
+    sbar.appendChild(grp("Text color", color, colorX));
+    sbar.appendChild(grp("Background", bg, bgX));
+    sbar.appendChild(grp("Width", width, wval, wX));
+    var al = el("span"); aligns.forEach(function (b) { al.appendChild(b); al.appendChild(document.createTextNode(" ")); }); sbar.appendChild(al);
+    sbar.appendChild(reset); sbar.appendChild(close);
+    document.body.appendChild(sbar);
+    function cur() { return styles[sel.key] || (styles[sel.key] = {}); }
+    function apply() { ST.apply(sel.target, cur()); refresh(); onInput(sel.t); }
+    function refresh() {
+      var st = styles[sel.key] || {};
+      name.textContent = "Style: \u201c" + readText(sel.target).slice(0, 40) + "\u201d";
+      font.value = st.font || "";
+      sval.textContent = (st.size || 100) + "%";
+      var csx = getComputedStyle(sel.target);
+      color.value = st.color || toHex(csx.color);
+      bg.value = st.bg || "#ffffff";
+      bgX.setAttribute("aria-pressed", st.bg ? "false" : "true");
+      width.value = st.width || 100; wval.textContent = st.width ? st.width + "%" : "Auto";
+      aligns.forEach(function (b) { b.setAttribute("aria-pressed", String((st.align || "") === b.getAttribute("data-al"))); });
+    }
+    font.addEventListener("change", function () { cur().font = font.value; apply(); });
+    minus.addEventListener("click", function () { var v = (cur().size || 100) - 10; cur().size = Math.max(50, v); apply(); });
+    plus.addEventListener("click", function () { var v = (cur().size || 100) + 10; cur().size = Math.min(300, v); apply(); });
+    color.addEventListener("input", function () { cur().color = color.value; apply(); });
+    colorX.addEventListener("click", function () { delete cur().color; apply(); });
+    bg.addEventListener("input", function () { cur().bg = bg.value; apply(); });
+    bgX.addEventListener("click", function () { delete cur().bg; apply(); });
+    width.addEventListener("input", function () { cur().width = +width.value; apply(); });
+    wX.addEventListener("click", function () { delete cur().width; apply(); });
+    aligns.forEach(function (b) { b.addEventListener("click", function () { var a = b.getAttribute("data-al"); if (cur().align === a) delete cur().align; else cur().align = a; apply(); }); });
+    reset.addEventListener("click", function () { styles[sel.key] = {}; apply(); });
+    close.addEventListener("click", function () { sbar.hidden = true; document.body.style.paddingBottom = ""; });
+    sbar.addEventListener("mousedown", function (e) { if (e.target.tagName !== "SELECT" && e.target.tagName !== "INPUT") e.preventDefault(); });
+    sbar.show = function (t) {
+      sel = { t: t, key: t.key, target: ST.target(t.node) };
+      refresh(); sbar.hidden = false;
+      document.body.style.paddingBottom = sbar.offsetHeight + 20 + "px";
+    };
+  }
+  function toHex(rgb) {
+    var m = String(rgb).match(/\d+/g); if (!m) return "#000000";
+    return "#" + m.slice(0, 3).map(function (x) { return ("0" + (+x).toString(16)).slice(-2); }).join("");
+  }
   function enable() {
     collect();
+    buildStyleBar();
     targets.forEach(function (t) {
       if (t.kind === "option") { var sl = t.node.closest("select"); if (sl) sl.setAttribute("data-mts-sel", ""); return; }
       t.node.setAttribute("contenteditable", "true");
       t.node.setAttribute("data-mts-ed", "");
       t.node.setAttribute("spellcheck", "true");
       t.node.addEventListener("input", function () { t.node.classList.remove("ph"); onInput(t); });
+      t.node.addEventListener("focus", function () { if (sbar) sbar.show(t); });
       t.node.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); t.node.blur(); } });
       t.node.addEventListener("paste", function (e) {
         e.preventDefault();
@@ -226,7 +321,8 @@
 
   function save() {
     var changed = targets.filter(function (t) { return readText(t.node) !== t.start; });
-    if (!changed.length) return;
+    var stylesDirty = styleChanges() > 0;
+    if (!changed.length && !stylesDirty) return;
     var empty = changed.filter(function (t) { return !readText(t.node); })[0];
     if (empty) { say("A text can't be left empty. Type something or press Discard.", true); empty.node.focus(); return; }
     saveBtn.disabled = true; say("Saving\u2026");
@@ -238,10 +334,22 @@
         if (t.kind !== "block" && t.orig != null && v === t.orig) delete data[t.key];
         else data[t.key] = v;
       });
+      if (!changed.length) return { data: [1] };
       return sb.from("site_content").update({ data: data }).eq("key", "page_text").select("key");
     }).then(function (r) {
       if (r.error) throw r.error;
       if (!r.data || !r.data.length) throw new Error("Your account isn't allowed to save changes.");
+      if (!stylesDirty) return r;
+      return sb.from("site_content").select("data").eq("key", "page_styles").maybeSingle().then(function (q) {
+        if (q.error) throw q.error;
+        var all = (q.data && q.data.data) || {};
+        Object.keys(styles).forEach(function (k) { var c = clean(styles[k]); if (c) all[k] = c; else delete all[k]; });
+        return sb.from("site_content").update({ data: all }).eq("key", "page_styles").select("key");
+      });
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      if (!r.data || !r.data.length) throw new Error("Your account isn't allowed to save changes.");
+      stylesStart = JSON.stringify(styles);
       try { localStorage.removeItem("mts_live_v1"); } catch (x) { /* ignore */ }
       changed.forEach(function (t) { t.start = readText(t.node); t.node.classList.remove("mts-changed"); });
       dirty = 0; countEl.textContent = "All changes saved"; say("Saved \u2713 Visitors now see the new text.");
@@ -261,8 +369,17 @@
       return sb.from("admins").select("approved").eq("user_id", s.user.id).maybeSingle();
     }).then(function (r) {
       if (!r || r.error || !r.data || !r.data.approved) throw { signin: true };
-      var go = function () { enable(); };
-      if (window.MTS_LIVE_DONE) go(); else { document.addEventListener("mts:live-done", go, { once: true }); setTimeout(function () { if (!targets.length) go(); }, 5000); }
+      var started = false;
+      var go = function () {
+        if (started) return; started = true;
+        sb.from("site_content").select("data").eq("key", "page_styles").maybeSingle().then(function (q) {
+          var all = (q && q.data && q.data.data) || {};
+          styles = {}; Object.keys(all).forEach(function (k) { styles[k] = JSON.parse(JSON.stringify(all[k])); });
+          stylesStart = JSON.stringify(styles);
+          enable();
+        }, function () { enable(); });
+      };
+      if (window.MTS_LIVE_DONE) go(); else { document.addEventListener("mts:live-done", go, { once: true }); setTimeout(go, 5000); }
     }).catch(function (e) {
       say(e && e.signin ? "Please sign in to the website admin first, then open this page again." : "Couldn't check your sign-in. Reload to try again.", true);
       var a = el("a", { href: BASE + "admin/" }, "Sign in"); bar.insertBefore(a, countEl);
