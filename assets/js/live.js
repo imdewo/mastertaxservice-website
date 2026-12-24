@@ -37,7 +37,9 @@
     document.querySelectorAll("[data-bind]").forEach(function (el) {
       var v = get(c, el.getAttribute("data-bind"));
       if (typeof v === "string" && v.trim() !== "") {
-        el.textContent = v;
+        el.textContent = el.hasAttribute("data-oneline")
+          ? v.split(/\s*\n+\s*/).filter(Boolean).join(" \u00b7 ")
+          : v.replace(/\r/g, "").trim();
         el.classList.remove("ph");
       }
     });

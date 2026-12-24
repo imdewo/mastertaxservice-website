@@ -571,3 +571,5 @@ tr:last-child th { border-bottom: 0; }
 .container > .page-block-img:only-child { max-width: 900px; margin-inline: auto; }
 .page-block-body h2 { margin-top: 0; }
 @media (max-width: 900px) { .page-block-split.is-right .page-block-img { order: 0; } }
+
+.hours-lines { display: block; white-space: pre-line; }
