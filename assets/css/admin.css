@@ -270,3 +270,20 @@ td > strong + .adm-badge, .adm-badge + .adm-badge { margin-left: .4rem; }
 
 .adm-pt-links { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; margin: .4rem 0 .2rem; }
 .adm-bar-link#bar-edit { font-weight: 700; }
+
+/* Requests */
+.adm-badge { display: inline-block; margin: -.2rem 0 .4rem .9rem; padding: .05rem .5rem; border-radius: 999px; background: #c2410c; color: #fff; font-size: .75rem; font-weight: 700; }
+.adm-rq-bar { display: flex; gap: .4rem; flex-wrap: wrap; margin: 0 0 1rem; }
+.adm-rq-bar .btn { border: 1px solid var(--slate-200); background: #fff; color: var(--navy-900, #033b7f); }
+.adm-rq-bar .btn[aria-pressed="true"] { background: #0454b6; color: #fff; border-color: #0454b6; }
+.adm-rq-card { margin-bottom: .9rem; border-left: 4px solid #c2410c; }
+.adm-rq-card.is-contacted { border-left-color: #0454b6; }
+.adm-rq-card.is-done { border-left-color: #2a7d2e; opacity: .85; }
+.adm-rq-status { font-size: .8rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; background: #fde7dc; color: #9a3412; }
+.adm-rq-status.is-contacted { background: #e0ecfb; color: #033b7f; }
+.adm-rq-status.is-done { background: #e3f1e4; color: #1f5f22; }
+.adm-rq-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .35rem 1.5rem; margin: .6rem 0; }
+.adm-rq-row { display: flex; gap: .5rem; } .adm-rq-row dt { font-weight: 700; color: var(--navy-900); flex: 0 0 7.2rem; } .adm-rq-row dd { margin: 0; overflow-wrap: anywhere; }
+.adm-rq-msg { white-space: pre-wrap; background: #f6f8fb; border-radius: 8px; padding: .7rem .8rem; margin: .4rem 0 .8rem; }
+.adm-rq-card textarea { width: 100%; min-height: 3.4rem; height: 3.4rem; resize: vertical; }
+.adm-rq-actions { margin-top: .7rem; }

@@ -216,27 +216,37 @@
       const hp = form.querySelector(".hp-input");
       if (hp && hp.value) return;
 
-      const action = form.getAttribute("action") || "";
       const submitBtn = form.querySelector('[type="submit"]');
-      // Until the owner replaces the placeholder endpoint, explain instead of failing silently.
-      if (!action || action.indexOf("[") !== -1) {
-        if (status) {
-          status.className = "form-status is-error";
-          status.textContent = "Our online form isn't available right now. Please call 703-657-0344 or email info@imuleta.com.";
-          status.focus();
-          if (window.console) console.info("Site owner: replace [FORM_ENDPOINT_URL] in about-us/index.html (see Owner Quick-Edit Checklist).");
-        }
+      const cfg = window.MTS_CONFIG || {};
+      const office = (window.MTS_CONTENT && window.MTS_CONTENT.office) || {};
+      const phone = office.phone_office || "703-657-0344", mail = office.email || "info@imuleta.com";
+      function fail(msg) {
+        if (status) { status.className = "form-status is-error"; status.textContent = msg; }
+      }
+      if (!form.hasAttribute("data-request-form") || !cfg.supabaseUrl) {
+        fail("Our online form isn't available right now. Please call " + phone + " or email " + mail + ".");
+        if (status) status.focus();
         return;
       }
+      const data = {};
+      new FormData(form).forEach(function (v, k) { data[k] = typeof v === "string" ? v : ""; });
       if (submitBtn) { submitBtn.disabled = true; submitBtn.dataset.label = submitBtn.textContent; submitBtn.textContent = "Sending…"; }
-      fetch(action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
+      fetch(cfg.supabaseUrl.replace(/\/$/, "") + "/functions/v1/submit-request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: cfg.supabaseKey || "" },
+        body: JSON.stringify(data)
+      })
         .then(function (r) {
-          if (!r.ok) throw new Error("Network");
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || !j.ok) throw new Error(j && j.error && j.error.length > 8 ? j.error : "");
+          });
+        })
+        .then(function () {
           form.reset();
           if (status) { status.className = "form-status is-success"; status.textContent = "Thank you! Your request was sent. We will contact you within one business day."; }
         })
-        .catch(function () {
-          if (status) { status.className = "form-status is-error"; status.textContent = "Sorry, something went wrong. Please call or email our office directly."; }
+        .catch(function (err) {
+          fail((err && err.message) ? err.message : "Sorry, something went wrong. Please call " + phone + " or email " + mail + ".");
         })
         .finally(function () {
           if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitBtn.dataset.label || "Send"; }

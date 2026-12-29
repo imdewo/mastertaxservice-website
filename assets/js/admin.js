@@ -345,7 +345,7 @@
   }
 
   /* ---------------------------------------------------------------- dashboard shell */
-  var TABS = ["figures", "posts", "home", "pagetext", "blocks", "menus", "office", "about", "theme", "admins", "history"];
+  var TABS = ["requests", "figures", "posts", "home", "pagetext", "blocks", "menus", "office", "about", "theme", "admins", "history"];
   var loaders = {};
   function bindDashboard() {
     var be = $("#bar-edit"); if (be) be.setAttribute("href", siteRoot() + "?edit=1");
@@ -375,6 +375,7 @@
     });
     TABS.forEach(function (t) { $("#panel-" + t).hidden = t !== tab; });
     try { history.replaceState(null, "", "#" + tab); } catch (x) { /* ignore */ }
+    if (tab === "requests") loadRequests();
     if (tab === "admins") loadAdmins();
     if (tab === "history") loadHistory();
     if (tab === "posts" && $("#post-form").hidden) loadPosts();
@@ -392,6 +393,7 @@
     var initial = (location.hash || "").replace("#", "");
     selectTab(TABS.indexOf(initial) !== -1 ? initial : "figures", false);
     loadContent();
+    refreshRequestBadge();
   }
 
   function loadContent(onlyKey) {
@@ -859,6 +861,95 @@
         toast("Not saved: " + friendly(err), true);
       });
     });
+  }
+
+  /* ---------------------------------------------------------------- requests */
+  var rq = { filter: "new", bound: false };
+  var RQ_LABEL = { "new": "New", contacted: "Contacted", done: "Done" };
+  function refreshRequestBadge() {
+    sb.from("appointment_requests").select("id", { count: "exact", head: true }).eq("status", "new").then(function (res) {
+      var b = $("#rq-badge"); if (!b) return;
+      var n = res && !res.error ? res.count || 0 : 0;
+      b.textContent = n ? n + " new" : ""; b.hidden = !n;
+    });
+  }
+  function fmtWhen(iso) {
+    var d = new Date(iso);
+    return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric" }) + ", " + fmtTime(d);
+  }
+  function bindRequests() {
+    if (rq.bound) return; rq.bound = true;
+    $$("[data-rq-filter]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        rq.filter = b.getAttribute("data-rq-filter");
+        $$("[data-rq-filter]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        loadRequests();
+      });
+    });
+    $("#rq-refresh").addEventListener("click", loadRequests);
+  }
+  function loadRequests() {
+    bindRequests();
+    var list = $("#rq-list"); clear(list); list.appendChild(el("p", { class: "muted", text: "Loading requests\u2026" }));
+    var q = sb.from("appointment_requests").select("*").order("created_at", { ascending: false }).limit(300);
+    if (rq.filter !== "all") q = q.eq("status", rq.filter);
+    q.then(function (res) {
+      clear(list);
+      if (res.error) { list.appendChild(el("p", { class: "form-status is-error", text: "Couldn't load requests: " + friendly(res.error) })); return; }
+      var rows = res.data || [];
+      if (!rows.length) { list.appendChild(el("p", { class: "muted", text: rq.filter === "new" ? "No new requests. New requests from the website form appear here." : "Nothing here yet." })); return; }
+      rows.forEach(function (r) { list.appendChild(requestCard(r)); });
+    });
+    refreshRequestBadge();
+  }
+  function setRequestStatus(r, status, btn) {
+    var now = new Date().toISOString();
+    busy(btn, true);
+    sb.from("appointment_requests").update({ status: status, handled_at: status === "new" ? null : now, updated_at: now }).eq("id", r.id).select("id").then(function (res) {
+      busy(btn, false);
+      if (res.error || !res.data || !res.data.length) { toast("Not saved: " + friendly(res.error || { message: "permission" }), true); return; }
+      toast("Saved \u2713 Marked as " + RQ_LABEL[status].toLowerCase() + ".");
+      loadRequests();
+    });
+  }
+  function requestCard(r) {
+    var notes = el("textarea", { rows: 2, maxlength: 3000, "aria-label": "Notes for request from " + r.name, placeholder: "Your notes (only admins see these)" });
+    notes.value = r.notes || "";
+    var saveNotes = el("button", { type: "button", class: "btn btn-sm btn-outline", onclick: function () {
+      busy(saveNotes, true);
+      sb.from("appointment_requests").update({ notes: notes.value.trim().slice(0, 3000), updated_at: new Date().toISOString() }).eq("id", r.id).select("id").then(function (res) {
+        busy(saveNotes, false);
+        if (res.error || !res.data || !res.data.length) toast("Notes not saved: " + friendly(res.error || { message: "permission" }), true);
+        else toast("Saved \u2713 Notes updated.");
+      });
+    } }, "Save notes");
+    function act(label, status, cls) { var b = el("button", { type: "button", class: "btn btn-sm " + (cls || "btn-primary") }, label); b.addEventListener("click", function () { setRequestStatus(r, status, b); }); return b; }
+    var del = el("button", { type: "button", class: "btn btn-sm adm-btn-danger", onclick: function () {
+      if (!window.confirm("Delete the request from " + r.name + "? This can't be undone.")) return;
+      sb.from("appointment_requests").delete().eq("id", r.id).select("id").then(function (res) {
+        if (res.error || !res.data || !res.data.length) { toast("Not deleted: " + friendly(res.error || { message: "permission" }), true); return; }
+        toast("Deleted."); loadRequests();
+      });
+    } }, "Delete");
+    function row(k, v) { return el("div", { class: "adm-rq-row" }, el("dt", { text: k }), el("dd", null, v)); }
+    var tel = r.phone ? el("a", { href: "tel:" + String(r.phone).replace(/[^\d+]/g, ""), text: r.phone }) : "\u2014";
+    var mail = r.email ? el("a", { href: "mailto:" + encodeURIComponent(r.email).replace(/%40/g, "@") + "?subject=" + encodeURIComponent("Your appointment request with Master Tax Service"), text: r.email }) : "\u2014";
+    var actions = el("div", { class: "btn-row adm-rq-actions" });
+    if (r.status !== "contacted") actions.appendChild(act("Mark contacted", "contacted"));
+    if (r.status !== "done") actions.appendChild(act("Mark done", "done", r.status === "contacted" ? "btn-primary" : "btn-navy"));
+    if (r.status !== "new") actions.appendChild(act("Move back to New", "new", "btn-outline"));
+    actions.appendChild(del);
+    return el("article", { class: "adm-card-form adm-rq-card is-" + r.status, "aria-label": "Request from " + r.name },
+      el("div", { class: "adm-section-head" },
+        el("h2", { class: "adm-h3", text: r.name }),
+        el("span", { class: "adm-rq-status is-" + r.status, text: RQ_LABEL[r.status] || r.status })),
+      el("p", { class: "muted adm-small", text: "Received " + fmtWhen(r.created_at) + (r.handled_at ? " \u00b7 updated " + fmtWhen(r.handled_at) : "") + " \u00b7 " + (r.email_sent ? "Emailed to office \u2713" : "Not emailed (email sending not set up yet)") }),
+      el("dl", { class: "adm-rq-details" },
+        row("Phone", tel), row("Email", mail), row("Service", r.service || "\u2014"),
+        row("Contact by", r.contact_method || "\u2014"), row("Preferred time", r.preferred_time || "No preference")),
+      el("p", { class: "adm-rq-msg", text: r.message }),
+      el("div", { class: "field" }, notes), saveNotes,
+      actions);
   }
 
   /* ---------------------------------------------------------------- shared image upload */
@@ -1547,7 +1638,7 @@
 
   /* ---------------------------------------------------------------- 3 & 4. office / about */
   var SIMPLE = {
-    office: { fields: ["business_name", "street", "city_state_zip", "phone_office", "phone_cell", "email", "hours", "hours_note", "app_store_url", "play_store_url"], prefix: "of-", label: "Office & contact" },
+    office: { fields: ["business_name", "street", "city_state_zip", "phone_office", "phone_cell", "email", "hours", "hours_note", "app_store_url", "play_store_url", "request_email"], prefix: "of-", label: "Office & contact" },
     about: { fields: ["years", "year_founded", "owner_name", "owner_title", "owner_bio", "credentials"], prefix: "ab-", label: "About Us" }
   };
   function fillSimpleForm(key) {
@@ -1573,6 +1664,8 @@
       var asu = $("#of-app_store_url").value.trim(), psu = $("#of-play_store_url").value.trim();
       check("of-app_store_url", asu && !/^https:\/\/apps\.apple\.com\//i.test(asu) ? "This must be an Apple App Store link starting with https://apps.apple.com/" : "");
       check("of-play_store_url", psu && !/^https:\/\/play\.google\.com\//i.test(psu) ? "This must be a Google Play link starting with https://play.google.com/" : "");
+      var rqe = $("#of-request_email").value.trim();
+      check("of-request_email", rqe && !isEmail(rqe) ? "Please enter a valid email address, like name@example.com." : "");
       var em = $("#of-email").value.trim();
       check("of-email", em && !isEmail(em) ? "Please enter a valid email address, like name@example.com." : "");
       ["of-phone_office", "of-phone_cell"].forEach(function (id) {
